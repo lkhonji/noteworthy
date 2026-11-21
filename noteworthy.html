@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noteworthy – GCSE Music</title>
+<!-- Optional CDN fonts. The app still works offline with system fallbacks. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   THEME TOKENS
+   ===================================================================== */
+:root {
+  --bg: #f5f3ff;
+  --card: #ffffff;
+  --ink: #1f1b3a;
+  --muted: #5f5a7a;
+  --line: #e4e0f5;
+  --primary: #6c4cf1;
+  --primary-dark: #4f32c9;
+  --yellow: #ffc93c;
+  --yellow-dark: #e0a800;
+  --green: #22b35e;
+  --green-dark: #178a46;
+  --red: #ef4b55;
+  --red-dark: #c52f39;
+  --blue: #2f8cff;
+  --orange: #ff8a3d;
+  --pink: #ff5fa2;
+  --teal: #14b8a6;
+  --locked: #c9c5da;
+  --radius: 18px;
+  --shadow: 0 6px 20px rgba(60, 40, 140, .10);
+  --font-head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-music: "Noto Music", "Bravura Text", "Segoe UI Symbol", "Apple Symbols", "Symbola", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); margin: 0 0 .4em; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
+p { margin: 0 0 .8em; }
+a { color: var(--primary-dark); }
+button { font-family: inherit; font-size: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* =====================================================================
+   LAYOUT: top bar, side nav (desktop) / bottom nav (mobile), main
+   ===================================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 18px;
+  background: var(--card);
+  border-bottom: 2px solid var(--line);
+}
+.logo { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.logo span.note { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 1.1rem; }
+.topbar .spacer { flex: 1; }
+.stat-pill { display: flex; align-items: center; gap: 6px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: var(--bg); }
+.stat-pill.streak { color: var(--orange); }
+.stat-pill.points { color: var(--primary-dark); }
+
+.shell { display: flex; min-height: calc(100vh - 60px); }
+.sidenav {
+  width: 220px; flex-shrink: 0; padding: 16px 10px;
+  border-right: 2px solid var(--line); background: var(--card);
+  position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+}
+.navbtn {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 11px 14px; margin-bottom: 4px;
+  border: 2px solid transparent; border-radius: 14px; background: none;
+  font-weight: 800; color: var(--muted); text-align: left; text-decoration: none;
+  text-transform: uppercase; letter-spacing: .03em; font-size: .85rem;
+}
+.navbtn .ico { font-size: 1.4rem; width: 28px; text-align: center; }
+.navbtn:hover { background: var(--bg); }
+.navbtn.active { color: var(--primary); background: #efeaff; border-color: #cfc3ff; }
+main { flex: 1; min-width: 0; padding: 24px 28px 110px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+
+@media (max-width: 820px) {
+  .sidenav {
+    position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30;
+    width: auto; height: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    display: flex; justify-content: space-around;
+    border-right: none; border-top: 2px solid var(--line);
+  }
+  .navbtn { flex-direction: column; gap: 0; padding: 4px 2px; margin: 0; font-size: .58rem; letter-spacing: 0; justify-content: center; text-align: center; }
+  .navbtn .ico { font-size: 1.35rem; width: auto; }
+  main { padding: 16px 16px 100px; }
+  h1 { font-size: 1.6rem; }
+  .topbar { padding: 8px 12px; }
+  .logo { font-size: 1.2rem; }
+}
+@media (max-width: 400px) { .navbtn .lbl { display: none; } }
+
+/* =====================================================================
+   COMMON COMPONENTS
+   ===================================================================== */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 18px; border: 2px solid var(--line); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 14px; border: none;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .92rem;
+  color: #fff; background: var(--primary); box-shadow: 0 4px 0 var(--primary-dark);
+  transition: transform .08s, box-shadow .08s, filter .15s; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+.btn.green { background: var(--green); box-shadow: 0 4px 0 var(--green-dark); }
+.btn.yellow { background: var(--yellow); color: #4a3500; box-shadow: 0 4px 0 var(--yellow-dark); }
+.btn.red { background: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
+.btn.ghost { background: var(--card); color: var(--primary-dark); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
+.btn.big { padding: 16px 30px; font-size: 1.05rem; }
+.btn.block { width: 100%; }
+.btn:disabled { background: var(--locked); box-shadow: 0 4px 0 #aaa5c0; cursor: not-allowed; filter: none; transform: none; color: #fff; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: #efeaff; color: var(--primary-dark); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.bar { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 999px; background: var(--green); transition: width .5s ease; }
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Play button */
+.playbtn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+  border-radius: 999px; border: 2px solid #cfe3ff; background: #eaf3ff; color: #1560c4;
+  font-weight: 800; font-size: .9rem; margin: 6px 6px 6px 0;
+}
+.playbtn:hover { background: #dcebff; }
+.playbtn.playing { background: var(--blue); color: #fff; border-color: var(--blue); }
+.playbtn .tri { font-size: .8rem; }
+
+/* Notation */
+.notation { background: #fffdf6; border: 2px solid #f1e9cf; border-radius: 14px; padding: 8px; margin: 10px 0; overflow-x: auto; }
+.notation svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+.hero { background: linear-gradient(135deg, #6c4cf1, #9b5cff 55%, #ff5fa2); color: #fff; border: none; position: relative; overflow: hidden; }
+.hero h1 { font-size: 2.1rem; }
+.hero .deco { position: absolute; right: -10px; top: -20px; font-size: 9rem; opacity: .15; transform: rotate(14deg); pointer-events: none; }
+.statcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.statcard { text-align: center; padding: 16px 10px; }
+.statcard .big { font-family: var(--font-head); font-size: 2rem; font-weight: 700; }
+.statcard .lbl { font-size: .8rem; text-transform: uppercase; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+@media (max-width: 520px) { .statcards { gap: 8px; } .statcard .big { font-size: 1.5rem; } }
+.quicklinks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.quicklink { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 800; box-shadow: 0 4px 0 var(--line); transition: transform .1s; }
+.quicklink:hover { transform: translateY(-2px); }
+.quicklink .ico { font-size: 2rem; }
+
+/* =====================================================================
+   COURSE MAP (Duolingo-style path)
+   ===================================================================== */
+.path-section { margin-bottom: 34px; }
+.path-banner { border-radius: var(--radius); padding: 16px 20px; color: #fff; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); }
+.path-banner .ico { font-size: 2.2rem; }
+.path-banner h2 { margin: 0; font-size: 1.3rem; }
+.path-banner p { margin: 0; opacity: .92; font-size: .9rem; }
+.path { display: flex; flex-direction: column; align-items: center; padding: 18px 0 4px; }
+.node-wrap { display: flex; flex-direction: column; align-items: center; margin: 8px 0; transition: transform .3s; }
+.node {
+  width: 78px; height: 78px; border-radius: 50%; border: none;
+  display: grid; place-items: center; font-size: 2rem; color: #fff;
+  background: var(--c, var(--primary)); box-shadow: 0 7px 0 rgba(0,0,0,.22);
+  position: relative; transition: transform .1s;
+}
+.node:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.22); }
+.node.locked { background: var(--locked); box-shadow: 0 7px 0 #aaa5c0; color: #fff; }
+.node.completed::after { content: "★"; position: absolute; right: -6px; top: -6px; background: var(--yellow); color: #6b4c00; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; border: 3px solid #fff; }
+.node.current { animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 0 rgba(108,76,241,.45); } 70% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 16px rgba(108,76,241,0); } 100% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 0 rgba(108,76,241,0); } }
+.node-ring { padding: 6px; border-radius: 50%; background: conic-gradient(var(--c, var(--primary)) var(--pct, 0%), var(--line) 0); }
+.node-label { margin-top: 10px; font-weight: 800; font-size: .9rem; text-align: center; max-width: 160px; }
+.node-label .st { display: block; font-weight: 700; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+/* Topic sheet (modal) */
+.overlay { position: fixed; inset: 0; background: rgba(25, 18, 60, .45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .2s; }
+.sheet { background: var(--card); width: 100%; max-width: 560px; border-radius: 24px 24px 0 0; padding: 24px 22px calc(26px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; animation: slideUp .25s ease; }
+@media (min-width: 821px) { .overlay { align-items: center; } .sheet { border-radius: 24px; } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.lesson-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; margin-bottom: 10px; background: var(--card); width: 100%; text-align: left; font-weight: 700; color: var(--ink); }
+.lesson-item:hover { border-color: #cfc3ff; background: #faf8ff; }
+.lesson-item .chk { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: #fff; font-size: .9rem; flex-shrink: 0; }
+.lesson-item.done .chk { background: var(--green); }
+
+/* =====================================================================
+   LESSON + QUIZ
+   ===================================================================== */
+.progress-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.progress-head .bar { flex: 1; height: 16px; }
+.closebtn { border: none; background: none; font-size: 1.6rem; color: var(--muted); padding: 4px 8px; border-radius: 10px; }
+.closebtn:hover { background: var(--line); }
+.lesson-card { min-height: 300px; }
+.lesson-card h2 { color: var(--primary-dark); }
+.lesson-card .body { font-size: 1.08rem; }
+.lesson-card ul { padding-left: 1.2em; margin: 0 0 .8em; }
+.lesson-card li { margin-bottom: .3em; }
+.tip { background: #fff7dd; border-left: 6px solid var(--yellow); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
+.tip b:first-child { color: #8a6100; }
+.lesson-nav { display: flex; justify-content: space-between; gap: 12px; }
+.qtext { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; }
+.options { display: grid; gap: 10px; }
+.opt {
+  text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--line);
+  background: var(--card); font-weight: 700; color: var(--ink); box-shadow: 0 4px 0 var(--line);
+  transition: transform .08s, border-color .15s, background .15s; display: flex; gap: 12px; align-items: center;
+}
+.opt .key { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-size: .8rem; color: var(--muted); flex-shrink: 0; }
+.opt:hover:not(:disabled) { border-color: #cfc3ff; background: #faf8ff; }
+.opt.selected { border-color: var(--blue); background: #eaf3ff; box-shadow: 0 4px 0 #b6d4ff; }
+.opt.correct { border-color: var(--green); background: #e4f8ec; box-shadow: 0 4px 0 #a8e2bf; animation: pop .3s; }
+.opt.wrong { border-color: var(--red); background: #ffe9ea; box-shadow: 0 4px 0 #f6b3b7; animation: shake .3s; }
+.opt:disabled { cursor: default; }
+.short-input { width: 100%; padding: 14px 16px; font-size: 1.1rem; border-radius: 14px; border: 2px solid var(--line); font-family: inherit; }
+.short-input:focus { border-color: var(--primary); outline: none; }
+.feedback { border-radius: 16px; padding: 16px 18px; margin-top: 16px; animation: slideUp .25s; }
+.feedback.good { background: #e4f8ec; color: #11602f; }
+.feedback.bad { background: #ffe9ea; color: #8d1d24; }
+.feedback h3 { margin-bottom: .2em; }
+.result-big { text-align: center; padding: 30px 20px; }
+.result-big .emoji { font-size: 4rem; animation: pop .5s; }
+.result-big .score { font-family: var(--font-head); font-size: 3rem; font-weight: 700; color: var(--primary); }
+
+/* =====================================================================
+   EAR TRAINER
+   ===================================================================== */
+.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.mode { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font-weight: 800; color: var(--muted); }
+.mode.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.bigplay { width: 120px; height: 120px; border-radius: 50%; border: none; font-size: 3rem; background: var(--blue); color: #fff; box-shadow: 0 8px 0 #1866c9; display: grid; place-items: center; margin: 10px auto 20px; transition: transform .1s; }
+.bigplay:active { transform: translateY(5px); box-shadow: 0 3px 0 #1866c9; }
+.bigplay.playing { animation: pulse 1.2s infinite; }
+.ear-answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ear-answers .opt { justify-content: center; text-align: center; }
+.rhythm-opt { flex-direction: column; padding: 8px; }
+.rhythm-opt svg { width: auto; height: 64px; max-width: 100%; }
+.ear-answers.rhythms { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+/* =====================================================================
+   STUDY PIECES / GLOSSARY / PROGRESS / SETTINGS
+   ===================================================================== */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.setwork { border: 2px dashed #cfc3ff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #faf8ff; }
+.setwork h4 { margin-bottom: .2em; }
+.feature-list li { margin-bottom: .35em; }
+.search { width: 100%; padding: 14px 18px; border-radius: 999px; border: 2px solid var(--line); font-size: 1.05rem; font-family: inherit; margin-bottom: 14px; }
+.search:focus { border-color: var(--primary); outline: none; }
+.term { padding: 14px 18px; border-bottom: 2px solid var(--line); }
+.term:last-child { border-bottom: none; }
+.term dt { font-weight: 800; font-family: var(--font-head); font-size: 1.1rem; color: var(--primary-dark); }
+.term dd { margin: 2px 0 0; }
+mark { background: #ffe9a8; border-radius: 3px; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.badge { text-align: center; padding: 14px 8px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); }
+.badge .ico { font-size: 2.4rem; display: block; }
+.badge .nm { font-weight: 800; font-size: .9rem; }
+.badge .ds { font-size: .75rem; color: var(--muted); }
+.badge.locked { opacity: .45; filter: grayscale(1); }
+.badge.earned { border-color: var(--yellow); background: #fffbea; }
+.topic-score { display: grid; grid-template-columns: 1fr 120px 52px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.topic-score:last-child { border-bottom: none; }
+.weak-item { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-weight: 800; margin-bottom: 6px; }
+.field input[type=text], .field select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); font-size: 1rem; font-family: inherit; background: var(--card); color: var(--ink); }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.toggle { width: 56px; height: 32px; border-radius: 999px; border: none; background: var(--locked); position: relative; flex-shrink: 0; transition: background .2s; }
+.toggle::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .2s; }
+.toggle.on { background: var(--green); }
+.toggle.on::after { left: 28px; }
+
+/* Toasts + confetti */
+.toasts { position: fixed; top: 74px; right: 16px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.toast { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 800; box-shadow: var(--shadow); animation: toastIn .3s ease, toastOut .4s ease 2.6s forwards; }
+@keyframes toastIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes toastOut { to { transform: translateX(40px); opacity: 0; } }
+.confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 90; pointer-events: none; animation: fall linear forwards; border-radius: 2px; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#/home"><span class="note">♪</span> Noteworthy</a>
+  <div class="spacer"></div>
+  <div class="stat-pill streak" title="Daily streak">🔥 <span id="tb-streak">0</span></div>
+  <div class="stat-pill points" title="Total points">⭐ <span id="tb-points">0</span></div>
+</header>
+<div class="shell">
+  <nav class="sidenav" id="nav" aria-label="Main"></nav>
+  <main id="main"><div class="wrap"></div></main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* =========================================================================
+   ███  COURSE CONTENT  ███
+   -------------------------------------------------------------------------
+   Everything a student learns lives in COURSE_PACKS. The app logic below
+   never hard-codes content, so to add a course (e.g. A-level) you add a
+   new pack object here, with the same shape.
+
+   SHAPE OF A PACK
+   {
+     id, title, board, code, description,
+     paths: [                       // shown as sections on the course map
+       { id, title, subtitle, icon, color,
+         topics: [                  // nodes on the path, unlocked in order
+           { id, title, icon,
+             comingSoon: true?,     // optional placeholder node
+             lessons: [ { id, title, cards: [CARD, ...] } ],
+             questions: [ QUESTION, ... ] } ] } ],
+     studyPieces: { [pathId]: { intro, strands, setWorks, keyFeatures, links } },
+     glossary: [ { term, def } ]
+   }
+
+   CARD      { h: "Heading", html: "Text (simple HTML allowed)",
+               notation?: NOTATION, play?: PLAY | [PLAY, ...], tip?: "..." }
+   QUESTION  { type: "mc", q, options: [...], answer: <index of correct>, explain }
+             { type: "short", q, accept: ["answer", "alt answer"], explain }
+             Both may include notation and/or play (listening questions).
+             Question IDs are generated as "<topicId>-q<n>" unless you give
+             an explicit id – give one if you ever reorder questions.
+
+   NOTATION  { clef: "treble"|"bass"|"perc", key: <-7..7, +sharps/-flats>,
+               time: "4/4", seq: MUSIC, labels: ["I","V", ...] }
+   PLAY      { label?, seq: MUSIC | voices: [MUSIC, MUSIC], bpm?, bpmEnd?,
+               timbre?: piano|strings|flute|clarinet|brass|organ|harpsichord|pluck|bass|wood }
+             play: true on a card means "play the notation shown".
+
+   MUSIC strings – one compact format drives both drawing and sound:
+     C4/1        note C4 lasting 1 crotchet beat (C4 = middle C)
+     F#4/0.5     sharps (#) and flats (b), 0.5 = quaver, 0.25 = semiquaver
+     G4/1.5      dotted crotchet (2 = minim, 3 = dotted minim, 4 = semibreve)
+     [C4,E4,G4]/2  chord
+     r/1         rest      x/1  percussion hit (rhythm work)
+     C4/1@0.3    optional volume 0–1 (for dynamics demos)
+     |           bar line
+   ========================================================================= */
+const COURSE_PACKS = {
+
+  "gcse-aqa-8271": {
+    id: "gcse-aqa-8271",
+    title: "GCSE Music",
+    board: "AQA",
+    code: "8271",
+    description: "Theory and listening for AQA GCSE Music (8271).",
+
+    paths: [
+      /* ------------------------------------------------------------------
+         CORE THEORY
+         ------------------------------------------------------------------ */
+      {
+        id: "core", title: "Core theory", subtitle: "The building blocks of every exam question",
+        icon: "🎼", color: "#6c4cf1",
+        topics: [
+          /* ---------------- NOTATION ---------------- */
+          {
+            id: "core-notation", title: "Notation", icon: "🎵",
+            lessons: [
+              {
+                id: "core-notation-1", title: "The stave and clefs",
+                cards: [
+                  { h: "The stave", html: "Music is written on a <b>stave</b> (or staff): <b>5 lines</b> and <b>4 spaces</b>. The higher a note sits on the stave, the higher it sounds. A <b>clef</b> at the start tells you which notes the lines stand for." },
+                  { h: "Treble clef lines", html: "The treble clef is used for higher instruments like the violin, flute and right hand of the piano. The notes on the <b>lines</b>, bottom to top, are <b>E G B D F</b> – <i>Every Good Boy Deserves Football</i>.",
+                    notation: { clef: "treble", seq: "E4/1 G4/1 B4/1 D5/1 F5/1", labels: ["E", "G", "B", "D", "F"] }, play: true },
+                  { h: "Treble clef spaces", html: "The notes in the <b>spaces</b> spell <b>F A C E</b> – easy!",
+                    notation: { clef: "treble", seq: "F4/1 A4/1 C5/1 E5/1", labels: ["F", "A", "C", "E"] }, play: true },
+                  { h: "Bass clef", html: "The bass clef is used for low instruments like the cello, bassoon, bass guitar and the left hand of the piano. Lines: <b>G B D F A</b> (<i>Good Boys Deserve Fun Always</i>). Spaces: <b>A C E G</b> (<i>All Cows Eat Grass</i>).",
+                    notation: { clef: "bass", seq: "G2/1 B2/1 D3/1 F3/1 A3/1", labels: ["G", "B", "D", "F", "A"] }, play: true },
+                  { h: "Middle C and ledger lines", html: "Notes too high or low for the stave use short extra lines called <b>ledger lines</b>. <b>Middle C</b> sits on one ledger line <b>below</b> the treble stave, or one ledger line <b>above</b> the bass stave – it is the same pitch.",
+                    notation: { clef: "treble", seq: "C4/2 D4/2 | A5/2 C6/2", labels: ["Middle C", "D", "A", "C"] }, play: true,
+                    tip: "<b>Exam tip:</b> In the reading-and-writing questions you may be asked to name notes or fill in missing notes – practise both clefs." }
+                ]
+              },
+              {
+                id: "core-notation-2", title: "Note values, rests and accidentals",
+                cards: [
+                  { h: "Note values", html: "AQA uses British names. In crotchet beats:<ul><li><b>Semibreve</b> = 4</li><li><b>Minim</b> = 2</li><li><b>Crotchet</b> = 1</li><li><b>Quaver</b> = ½</li><li><b>Semiquaver</b> = ¼</li></ul>",
+                    notation: { clef: "treble", seq: "B4/4 | B4/2 B4/2 | B4/1 B4/1 B4/0.5 B4/0.5 B4/0.25 B4/0.25 B4/0.25 B4/0.25", labels: ["semibreve", "minim", "", "crotchet", "", "quaver", "", "semiquaver"] }, play: true },
+                  { h: "Dotted notes", html: "A <b>dot</b> after a note adds <b>half its value</b> again. A dotted minim = 2 + 1 = <b>3 beats</b>. A dotted crotchet = 1 + ½ = <b>1½ beats</b>, usually followed by a quaver to make a <b>dotted rhythm</b>.",
+                    notation: { clef: "treble", time: "4/4", seq: "G4/3 G4/1 | G4/1.5 A4/0.5 B4/2" }, play: true },
+                  { h: "Rests", html: "Every note value has a matching <b>rest</b> – a silence of the same length. A semibreve rest hangs from the 4th line; a minim rest sits on the middle line.",
+                    notation: { clef: "treble", time: "4/4", seq: "C5/1 r/1 C5/1 r/1 | C5/2 r/2 | r/4" }, play: true },
+                  { h: "Accidentals", html: "<ul><li><b>Sharp ♯</b> raises a note by a semitone.</li><li><b>Flat ♭</b> lowers a note by a semitone.</li><li><b>Natural ♮</b> cancels a sharp or flat.</li></ul>A semitone is the smallest step on a keyboard – from one key to the very next, black or white.",
+                    notation: { clef: "treble", seq: "F4/1 F#4/1 B4/1 Bb4/1", labels: ["F", "F♯", "B", "B♭"] }, play: true }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "How many lines are there on a stave?", options: ["4", "5", "6", "7"], answer: 1, explain: "A stave has 5 lines and 4 spaces." },
+              { type: "mc", q: "In the treble clef, what are the notes on the lines from bottom to top?", options: ["E G B D F", "F A C E G", "G B D F A", "A C E G B"], answer: 0, explain: "Every Good Boy Deserves Football. (G B D F A is the bass clef lines.)" },
+              { type: "mc", q: "In the bass clef, what are the notes in the spaces from bottom to top?", options: ["F A C E", "A C E G", "G B D F", "E G B D"], answer: 1, explain: "All Cows Eat Grass: A C E G." },
+              { type: "mc", q: "Where is middle C written in the treble clef?", options: ["On the bottom line", "In the bottom space", "On one ledger line below the stave", "On the middle line"], answer: 2, explain: "Middle C sits on one ledger line below the treble stave." },
+              { type: "mc", q: "Name this note.", notation: { clef: "treble", seq: "G4/2" }, options: ["E", "F", "G", "A"], answer: 2, explain: "The treble clef curls around the G line – the second line up." },
+              { type: "mc", q: "Name this note.", notation: { clef: "bass", seq: "F3/2" }, options: ["D", "F", "A", "C"], answer: 1, explain: "Bass clef lines are G B D F A, so the 4th line is F. The two dots of the bass (F) clef sit either side of this line." },
+              { type: "mc", q: "How many crotchet beats does a dotted minim last?", options: ["2", "2½", "3", "4"], answer: 2, explain: "Minim (2) + dot (half of 2 = 1) = 3 beats." },
+              { type: "short", q: "How many semiquavers fit into one crotchet? (Type a number)", accept: ["4", "four"], explain: "Crotchet = 1 beat, semiquaver = ¼ beat, so 4 semiquavers make a crotchet." },
+              { type: "mc", q: "What does a flat sign (♭) do?", options: ["Raises a note by a semitone", "Lowers a note by a semitone", "Cancels a sharp", "Makes the note shorter"], answer: 1, explain: "A flat lowers a note by one semitone. A natural cancels a sharp or flat." },
+              { type: "short", q: "What is the British name for a note worth 2 crotchet beats?", accept: ["minim", "a minim"], explain: "A minim lasts 2 beats (American name: half note)." },
+              { type: "mc", q: "Which note value is worth half a crotchet?", options: ["Minim", "Semibreve", "Quaver", "Semiquaver"], answer: 2, explain: "A quaver = ½ beat. A semiquaver = ¼ beat." },
+              { type: "mc", q: "What are the short extra lines above or below the stave called?", options: ["Bar lines", "Ledger lines", "Tie lines", "Clef lines"], answer: 1, explain: "Ledger lines extend the stave for very high or low notes." }
+            ]
+          },
+
+          /* ---------------- RHYTHM & METRE ---------------- */
+          {
+            id: "core-rhythm", title: "Rhythm and metre", icon: "🥁",
+            lessons: [
+              {
+                id: "core-rhythm-1", title: "Beat, metre and time signatures",
+                cards: [
+                  { h: "Beat and metre", html: "The <b>beat</b> (or pulse) is the steady heartbeat of the music. <b>Metre</b> is how beats are grouped into bars:<ul><li><b>Duple</b> – 2 beats per bar (marches)</li><li><b>Triple</b> – 3 beats per bar (waltzes, minuets)</li><li><b>Quadruple</b> – 4 beats per bar (most pop music)</li></ul>" },
+                  { h: "Time signatures", html: "The <b>top number</b> tells you how many beats are in each bar. The <b>bottom number</b> tells you the type of beat: 4 = crotchet, 2 = minim, 8 = quaver. So <b>3/4</b> means 3 crotchet beats per bar.",
+                    notation: { clef: "treble", time: "3/4", seq: "C5/1 E5/1 G5/1 | G5/2 E5/1 | C5/3" }, play: { bpm: 120 } },
+                  { h: "Common time", html: "<b>4/4</b> is so common it is called <b>common time</b> and is sometimes written as a big <b>C</b>. Listen for the stronger first beat of every bar.",
+                    notation: { clef: "treble", time: "4/4", seq: "C5/1 D5/1 E5/1 C5/1 | E5/1 F5/1 G5/2" }, play: true },
+                  { h: "Simple and compound time", html: "In <b>simple time</b> each beat splits into <b>2</b> (2/4, 3/4, 4/4). In <b>compound time</b> each beat splits into <b>3</b>, so the beat is a dotted crotchet. <b>6/8</b> = 2 dotted-crotchet beats per bar (<b>compound duple</b>) – it has a lilting, skipping feel.",
+                    notation: { clef: "treble", time: "6/8", seq: "C5/0.5 D5/0.5 E5/0.5 F5/1 D5/0.5 | E5/1.5 C5/1.5" }, play: { bpm: 140 } }
+                ]
+              },
+              {
+                id: "core-rhythm-2", title: "Rhythmic devices",
+                cards: [
+                  { h: "Syncopation", html: "<b>Syncopation</b> puts accents <b>off the beat</b> – between the main beats – which makes music feel jumpy and exciting. It is everywhere in jazz, Latin and pop music.",
+                    notation: { clef: "treble", time: "4/4", seq: "C5/0.5 E5/1 G5/0.5 E5/1 C5/1 | C5/0.5 E5/1 G5/1.5 r/1" }, play: true },
+                  { h: "Dotted rhythms", html: "A <b>dotted rhythm</b> is a long-short pattern (dotted quaver + semiquaver, or dotted crotchet + quaver). It sounds jaunty or majestic.",
+                    notation: { clef: "treble", time: "4/4", seq: "G4/0.75 G4/0.25 C5/0.75 C5/0.25 E5/0.75 E5/0.25 G5/1 | E5/0.75 C5/0.25 G4/3" }, play: true },
+                  { h: "Ostinato and triplets", html: "An <b>ostinato</b> is a short pattern repeated over and over (in rock music it is called a <b>riff</b>). A <b>triplet</b> squeezes <b>3 notes into the time of 2</b>.",
+                    play: [{ label: "Ostinato", seq: "C4/0.5 G4/0.5 Eb4/0.5 G4/0.5 C4/0.5 G4/0.5 Eb4/0.5 G4/0.5 C4/0.5 G4/0.5 Eb4/0.5 G4/0.5 C4/0.5 G4/0.5 Eb4/0.5 G4/0.5", timbre: "pluck", bpm: 120 },
+                           { label: "Triplets", seq: "C5/0.5 C5/0.5 C5/0.333 C5/0.333 C5/0.334 C5/0.5 C5/0.5 C5/0.333 C5/0.333 C5/0.334 C5/2", bpm: 90 }] },
+                  { h: "More rhythm words", html: "<ul><li><b>Anacrusis</b> – an upbeat: note(s) before the first full bar.</li><li><b>Hemiola</b> – two bars of 3/4 that sound like three bars of 2/4; common at Baroque cadences.</li><li><b>Swing</b> – quavers played long-short, as in jazz and blues.</li><li><b>Cross-rhythm / polyrhythm</b> – two different rhythms played against each other, common in African music.</li></ul>",
+                    play: { label: "Hemiola", seq: "C5/1 E5/1 G5/1 | C5/2 B4/1 | A4/2 G4/2 F4/2 | E4/3", bpm: 150 } }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "In 3/4 time, how many crotchet beats are there in each bar?", options: ["2", "3", "4", "6"], answer: 1, explain: "Top number 3 = three beats; bottom number 4 = crotchet beats." },
+              { type: "mc", q: "What does the bottom number of a time signature tell you?", options: ["How many bars in the piece", "The type of beat", "The speed", "The key"], answer: 1, explain: "The bottom number gives the beat type: 4 = crotchet, 2 = minim, 8 = quaver." },
+              { type: "mc", q: "6/8 is an example of…", options: ["Simple duple", "Simple triple", "Compound duple", "Compound triple"], answer: 2, explain: "6/8 has 2 dotted-crotchet beats, each split into 3 quavers – compound duple." },
+              { type: "mc", q: "What is syncopation?", options: ["Playing very quietly", "Accenting notes off the main beat", "Repeating a pattern", "Speeding up gradually"], answer: 1, explain: "Syncopation places accents off the beat, giving an offbeat, jumpy feel." },
+              { type: "short", q: "What is the word for a short musical pattern repeated many times?", accept: ["ostinato", "an ostinato", "riff", "a riff", "ostinati"], explain: "An ostinato (called a riff in pop and rock) is a repeated pattern." },
+              { type: "mc", q: "A triplet fits how many notes into the time of two?", options: ["2", "3", "4", "6"], answer: 1, explain: "A triplet = three notes in the time of two of the same kind." },
+              { type: "mc", q: "Which time signature would you expect for a waltz?", options: ["2/4", "3/4", "4/4", "6/8"], answer: 1, explain: "Waltzes are in triple time – 3/4." },
+              { type: "mc", q: "What is an anacrusis?", options: ["A long final note", "An upbeat before the first full bar", "A type of rest", "A change of time signature"], answer: 1, explain: "An anacrusis (upbeat) is a note or notes before the first strong beat." },
+              { type: "mc", q: "Which time signature is called 'common time'?", options: ["2/2", "3/4", "4/4", "6/8"], answer: 2, explain: "4/4 is common time, sometimes shown as C." },
+              { type: "mc", q: "Two bars of 3/4 that sound like three bars of 2/4 is called…", options: ["Syncopation", "Hemiola", "Rubato", "Swing"], answer: 1, explain: "Hemiola – very common at cadences in Baroque music." },
+              { type: "mc", q: "Look at the time signature. How many beats per bar?", notation: { clef: "treble", time: "2/4", seq: "C5/1 G4/1 | C5/2" }, options: ["2", "3", "4", "6"], answer: 0, explain: "2/4 = two crotchet beats per bar (simple duple)." },
+              { type: "mc", q: "In 'swing' rhythm, pairs of quavers are played…", options: ["Exactly equal", "Long-short", "Short-long", "As triplets of semiquavers"], answer: 1, explain: "Swung quavers are played unevenly, long-short – typical of jazz and blues." }
+            ]
+          },
+
+          /* ---------------- KEYS & SCALES ---------------- */
+          {
+            id: "core-keys", title: "Keys and scales", icon: "🔑",
+            lessons: [
+              {
+                id: "core-keys-1", title: "Major scales and key signatures",
+                cards: [
+                  { h: "Tones and semitones", html: "A <b>semitone</b> is the smallest step (one key to the next on a piano). A <b>tone</b> is two semitones. Every <b>major scale</b> follows the same pattern: <b>T T S T T T S</b>.",
+                    notation: { clef: "treble", seq: "C4/0.5 D4/0.5 E4/0.5 F4/0.5 G4/0.5 A4/0.5 B4/0.5 C5/1", labels: ["C", "T", "T", "S", "T", "T", "T", "S"] }, play: true },
+                  { h: "Key signatures", html: "To keep that pattern starting on other notes we need sharps or flats. Instead of writing them every time, we put a <b>key signature</b> at the start. G major has <b>one sharp (F♯)</b>.",
+                    notation: { clef: "treble", key: 1, seq: "G4/0.5 A4/0.5 B4/0.5 C5/0.5 D5/0.5 E5/0.5 F#5/0.5 G5/1" }, play: true },
+                  { h: "Keys to know", html: "<ul><li>C major / A minor – no sharps or flats</li><li>G major / E minor – 1 sharp (F♯)</li><li>D major / B minor – 2 sharps (F♯, C♯)</li><li>A major / F♯ minor – 3 sharps</li><li>F major / D minor – 1 flat (B♭)</li><li>B♭ major / G minor – 2 flats (B♭, E♭)</li><li>E♭ major / C minor – 3 flats</li></ul>Sharps are added in the order <b>F C G D A E B</b>; flats in reverse: <b>B E A D G C F</b>." },
+                  { h: "Degrees of the scale", html: "Each note of a scale has a name and number. The most important: <b>tonic</b> (1st – home note), <b>subdominant</b> (4th) and <b>dominant</b> (5th). In C major: tonic C, subdominant F, dominant G.",
+                    tip: "<b>Remember:</b> the dominant key is a 5th above the tonic. Music in a major key often <b>modulates</b> (changes key) to the dominant or to the relative minor." }
+                ]
+              },
+              {
+                id: "core-keys-2", title: "Minor and other scales",
+                cards: [
+                  { h: "Relative minor", html: "Every major key shares its key signature with a <b>relative minor</b>, which starts <b>3 semitones lower</b>. C major ↔ A minor. Minor keys often sound sadder or darker.",
+                    notation: { clef: "treble", seq: "A4/0.5 B4/0.5 C5/0.5 D5/0.5 E5/0.5 F5/0.5 G5/0.5 A5/1" }, play: true },
+                  { h: "Harmonic minor", html: "The <b>harmonic minor</b> raises the <b>7th note</b> by a semitone. In A minor that means <b>G♯</b>. It gives a strong pull back to the tonic and an exotic gap between the 6th and 7th notes.",
+                    notation: { clef: "treble", seq: "A4/0.5 B4/0.5 C5/0.5 D5/0.5 E5/0.5 F5/0.5 G#5/0.5 A5/1" }, play: true },
+                  { h: "Pentatonic and chromatic", html: "A <b>pentatonic</b> scale has just <b>5 notes</b> (e.g. C D E G A). It is used in folk music around the world. A <b>chromatic</b> scale moves entirely in <b>semitones</b> – all 12 notes.",
+                    play: [{ label: "Pentatonic", seq: "C4/0.5 D4/0.5 E4/0.5 G4/0.5 A4/0.5 C5/1" },
+                           { label: "Chromatic", seq: "C4/0.25 C#4/0.25 D4/0.25 D#4/0.25 E4/0.25 F4/0.25 F#4/0.25 G4/0.25 G#4/0.25 A4/0.25 A#4/0.25 B4/0.25 C5/1" }] },
+                  { h: "Modes, blues and whole-tone", html: "<ul><li><b>Modes</b> – older scales such as the <b>Dorian</b> (D to D on white notes) heard in folk music.</li><li><b>Blues scale</b> – adds 'blue notes' such as a flattened 3rd, 5th and 7th.</li><li><b>Whole-tone</b> scale – only tones; sounds dreamy (Debussy).</li></ul>",
+                    play: [{ label: "Dorian", seq: "D4/0.5 E4/0.5 F4/0.5 G4/0.5 A4/0.5 B4/0.5 C5/0.5 D5/1" },
+                           { label: "Blues", seq: "C4/0.5 Eb4/0.5 F4/0.5 Gb4/0.5 G4/0.5 Bb4/0.5 C5/1", timbre: "pluck" },
+                           { label: "Whole-tone", seq: "C4/0.5 D4/0.5 E4/0.5 F#4/0.5 G#4/0.5 A#4/0.5 C5/1" }] }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "What is the pattern of tones (T) and semitones (S) in a major scale?", options: ["T T S T T T S", "T S T T S T T", "T T T S T T S", "S T T T S T T"], answer: 0, explain: "Major scale: T T S T T T S." },
+              { type: "mc", q: "What is the relative minor of C major?", options: ["C minor", "E minor", "A minor", "D minor"], answer: 2, explain: "The relative minor starts 3 semitones below the major tonic: C → A." },
+              { type: "mc", q: "Which major key has one sharp?", options: ["D major", "F major", "G major", "C major"], answer: 2, explain: "G major has F♯. (F major has one flat.)" },
+              { type: "mc", q: "Which major key has two flats?", options: ["F major", "B♭ major", "E♭ major", "D major"], answer: 1, explain: "B♭ major has B♭ and E♭." },
+              { type: "mc", q: "In a harmonic minor scale, which note is raised?", options: ["3rd", "5th", "6th", "7th"], answer: 3, explain: "The harmonic minor raises the 7th, e.g. G♯ in A minor." },
+              { type: "short", q: "How many different notes are in a pentatonic scale? (Type a number)", accept: ["5", "five"], explain: "'Penta' means five." },
+              { type: "mc", q: "A scale that moves entirely in semitones is called…", options: ["Pentatonic", "Chromatic", "Diatonic", "Whole-tone"], answer: 1, explain: "Chromatic = all 12 semitones." },
+              { type: "mc", q: "What is the relative major of D minor?", options: ["F major", "D major", "B♭ major", "A major"], answer: 0, explain: "Go up 3 semitones from D: F. Both have one flat (B♭)." },
+              { type: "short", q: "What is the name for the 5th note of a scale?", accept: ["dominant", "the dominant"], explain: "Tonic (1st), subdominant (4th), dominant (5th)." },
+              { type: "mc", q: "What is the word for changing key during a piece?", options: ["Transposition", "Modulation", "Inversion", "Sequence"], answer: 1, explain: "Modulation is moving to a new key during the music." },
+              { type: "mc", q: "What is the dominant key of C major?", options: ["F major", "G major", "A minor", "D major"], answer: 1, explain: "The dominant is the 5th note: G." },
+              { type: "mc", q: "What key is this? (Major key with this key signature)", notation: { clef: "treble", key: 2, seq: "D5/2 F#5/2" }, options: ["G major", "D major", "A major", "F major"], answer: 1, explain: "Two sharps (F♯ and C♯) = D major (or its relative, B minor)." },
+              { type: "mc", q: "Listen. Is this scale major or minor?", play: { seq: "A3/0.5 B3/0.5 C4/0.5 D4/0.5 E4/0.5 F4/0.5 G4/0.5 A4/1" }, options: ["Major", "Minor"], answer: 1, explain: "This is A natural minor – the 3rd note is only 3 semitones above the tonic." }
+            ]
+          },
+
+          /* ---------------- INTERVALS ---------------- */
+          {
+            id: "core-intervals", title: "Intervals", icon: "📏",
+            lessons: [
+              {
+                id: "core-intervals-1", title: "Measuring intervals",
+                cards: [
+                  { h: "What is an interval?", html: "An <b>interval</b> is the distance between two notes. To find its <b>number</b>, count the letter names from the bottom note to the top note, <b>including both</b>. C up to E: C(1) D(2) E(3) = a <b>3rd</b>.",
+                    notation: { clef: "treble", seq: "C4/1 E4/1 | C4/1 G4/1 | C4/1 C5/1", labels: ["", "3rd", "", "5th", "", "octave"] }, play: true },
+                  { h: "Melodic and harmonic", html: "A <b>melodic</b> interval: notes played one after the other. A <b>harmonic</b> interval: notes played together.",
+                    notation: { clef: "treble", seq: "C4/1 G4/1 | [C4,G4]/2", labels: ["melodic", "", "harmonic"] }, play: true },
+                  { h: "Conjunct and disjunct", html: "A melody that moves mostly by step is <b>conjunct</b> (smooth). One that moves by leaps is <b>disjunct</b> (jumpy). These are useful words for describing melody in the listening exam.",
+                    play: [{ label: "Conjunct", seq: "C4/0.5 D4/0.5 E4/0.5 F4/0.5 E4/0.5 D4/0.5 E4/0.5 C4/1" },
+                           { label: "Disjunct", seq: "C4/0.5 A4/0.5 E4/0.5 C5/0.5 G4/0.5 D5/0.5 B3/0.5 C4/1" }] }
+                ]
+              },
+              {
+                id: "core-intervals-2", title: "Interval quality",
+                cards: [
+                  { h: "Major, minor, perfect", html: "Intervals also have a <b>quality</b>. Count the semitones:<ul><li>minor 2nd = 1, major 2nd = 2</li><li>minor 3rd = 3, major 3rd = 4</li><li><b>perfect 4th = 5</b>, tritone = 6, <b>perfect 5th = 7</b></li><li>minor 6th = 8, major 6th = 9</li><li>minor 7th = 10, major 7th = 11, <b>octave = 12</b></li></ul>" },
+                  { h: "Major vs minor 3rd", html: "C to E is a <b>major 3rd</b> (4 semitones). C to E♭ is a <b>minor 3rd</b> (3 semitones). The 3rd decides whether a chord sounds major or minor.",
+                    notation: { clef: "treble", seq: "[C4,E4]/2 [C4,Eb4]/2", labels: ["major 3rd", "minor 3rd"] }, play: true },
+                  { h: "Consonance and dissonance", html: "<b>Consonant</b> intervals (3rds, 6ths, perfect 5ths, octaves) sound stable. <b>Dissonant</b> intervals (2nds, 7ths, the tritone) sound clashing and want to move. Composers use dissonance to create tension.",
+                    play: [{ label: "Consonant (5th)", seq: "[C4,G4]/2" }, { label: "Dissonant (tritone)", seq: "[C4,F#4]/2" }, { label: "Dissonant (major 7th)", seq: "[C4,B4]/2" }],
+                    tip: "<b>Song trick:</b> link intervals to tunes you know – e.g. the opening of 'Happy Birthday' to the next new note is a major 2nd." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "What is the interval from C up to G?", options: ["Perfect 4th", "Perfect 5th", "Major 6th", "Major 3rd"], answer: 1, explain: "C D E F G = 5 letter names, 7 semitones: a perfect 5th." },
+              { type: "mc", q: "What is the interval from C up to E?", options: ["Minor 3rd", "Major 3rd", "Perfect 4th", "Major 2nd"], answer: 1, explain: "4 semitones = major 3rd." },
+              { type: "mc", q: "What is the interval from C up to E♭?", options: ["Minor 3rd", "Major 3rd", "Minor 2nd", "Augmented 2nd"], answer: 0, explain: "3 semitones = minor 3rd." },
+              { type: "short", q: "How many semitones are in an octave? (Type a number)", accept: ["12", "twelve"], explain: "There are 12 semitones in an octave." },
+              { type: "mc", q: "What is the interval from C up to F?", options: ["Major 3rd", "Perfect 4th", "Perfect 5th", "Tritone"], answer: 1, explain: "C D E F = 4 letter names, 5 semitones: perfect 4th." },
+              { type: "mc", q: "How many semitones are in a tritone?", options: ["5", "6", "7", "8"], answer: 1, explain: "A tritone = 3 whole tones = 6 semitones (e.g. C to F♯)." },
+              { type: "mc", q: "Two notes played at the same time form a…", options: ["Melodic interval", "Harmonic interval", "Scale", "Sequence"], answer: 1, explain: "Played together = harmonic; one after another = melodic." },
+              { type: "mc", q: "What is the interval from E up to G?", options: ["Major 3rd", "Minor 3rd", "Major 2nd", "Perfect 4th"], answer: 1, explain: "E–F–F♯–G = 3 semitones: minor 3rd." },
+              { type: "mc", q: "What is the interval from D up to B?", options: ["Minor 6th", "Major 6th", "Perfect 5th", "Minor 7th"], answer: 1, explain: "D E F G A B = 6 letter names, 9 semitones: major 6th." },
+              { type: "mc", q: "A melody that moves mainly by step is described as…", options: ["Disjunct", "Conjunct", "Chromatic", "Atonal"], answer: 1, explain: "Conjunct = stepwise; disjunct = leaping." },
+              { type: "mc", q: "Name this interval.", notation: { clef: "treble", seq: "[G4,D5]/2" }, options: ["Perfect 4th", "Perfect 5th", "Major 6th", "Octave"], answer: 1, explain: "G A B C D = 5 letter names, 7 semitones: perfect 5th." },
+              { type: "mc", q: "Listen. Which interval do you hear?", play: { seq: "C4/1 C5/1 [C4,C5]/2" }, options: ["Perfect 5th", "Major 3rd", "Octave", "Major 2nd"], answer: 2, explain: "The two notes have the same name, 12 semitones apart – an octave." }
+            ]
+          },
+
+          /* ---------------- CHORDS ---------------- */
+          {
+            id: "core-chords", title: "Chords", icon: "🎹",
+            lessons: [
+              {
+                id: "core-chords-1", title: "Building triads",
+                cards: [
+                  { h: "Triads", html: "A <b>triad</b> is a chord of three notes built in 3rds: the <b>root</b>, the <b>3rd</b> and the <b>5th</b>. The C major triad is <b>C – E – G</b>.",
+                    notation: { clef: "treble", seq: "C4/1 E4/1 G4/1 [C4,E4,G4]/2" }, play: true },
+                  { h: "Major and minor triads", html: "<b>Major</b> = major 3rd + minor 3rd (bright). <b>Minor</b> = minor 3rd + major 3rd (darker). <b>Diminished</b> = two minor 3rds (tense). <b>Augmented</b> = two major 3rds (strange, unsettled).",
+                    notation: { clef: "treble", seq: "[C4,E4,G4]/2 [C4,Eb4,G4]/2 [B4,D5,F5]/2 [C4,E4,G#4]/2", labels: ["major", "minor", "diminished", "augmented"] }, play: true },
+                  { h: "Roman numerals", html: "We can build a triad on every note of a scale and number them with Roman numerals. In C major: <b>I</b> = C, <b>ii</b> = Dm, <b>iii</b> = Em, <b>IV</b> = F, <b>V</b> = G, <b>vi</b> = Am, <b>vii°</b> = B dim. Capitals = major, lower case = minor.",
+                    notation: { clef: "treble", seq: "[C4,E4,G4]/1 [D4,F4,A4]/1 [E4,G4,B4]/1 [F4,A4,C5]/1 [G4,B4,D5]/1 [A4,C5,E5]/1 [B4,D5,F5]/1", labels: ["I", "ii", "iii", "IV", "V", "vi", "vii°"] }, play: true },
+                  { h: "Primary chords", html: "Chords <b>I, IV and V</b> are the <b>primary chords</b>. Between them they contain every note of the major scale, so you can harmonise lots of simple melodies with just these three.",
+                    notation: { clef: "treble", seq: "[C4,E4,G4]/2 [F4,A4,C5]/2 [G4,B4,D5]/2 [C4,E4,G4]/2", labels: ["I", "IV", "V", "I"] }, play: true }
+                ]
+              },
+              {
+                id: "core-chords-2", title: "Sevenths, inversions and pedals",
+                cards: [
+                  { h: "Seventh chords", html: "Add another 3rd on top of a triad to get a <b>seventh chord</b>. The <b>dominant 7th</b> (V7) in C major is <b>G – B – D – F</b>. It pulls strongly towards chord I.",
+                    notation: { clef: "treble", seq: "[G4,B4,D5,F5]/2 [C5,E5,G5]/2", labels: ["V7", "I"] }, play: true },
+                  { h: "Inversions", html: "A chord is in <b>root position</b> when the root is the lowest note. <b>First inversion</b> (b) has the <b>3rd</b> in the bass; <b>second inversion</b> (c) has the <b>5th</b> in the bass.",
+                    notation: { clef: "treble", seq: "[C4,E4,G4]/2 [E4,G4,C5]/2 [G4,C5,E5]/2", labels: ["root (Ia)", "1st (Ib)", "2nd (Ic)"] }, play: true },
+                  { h: "Pedals and drones", html: "A <b>pedal</b> is a note held or repeated (usually in the bass) while the chords above change. A <b>drone</b> is a continuous sustained note or notes, often the tonic and 5th – think bagpipes and folk music.",
+                    play: { label: "Tonic pedal", voices: ["[C4,E4,G4]/2 [F4,A4,C5]/2 [G4,B4,D5]/2 [C4,E4,G4]/2", "C3/2 C3/2 C3/2 C3/2"] } },
+                  { h: "Chords in pop music", html: "Pop and rock often use <b>power chords</b> (just root + 5th, great with distortion) and repeated <b>chord progressions</b> such as I–V–vi–IV. A chord sequence that repeats under a whole song is sometimes called a <b>loop</b>.",
+                    play: { label: "I–V–vi–IV", seq: "[C3,C4,E4,G4]/2 [G2,B3,D4,G4]/2 [A2,C4,E4,A4]/2 [F2,C4,F4,A4]/2 [C3,C4,E4,G4]/2", bpm: 110 } }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which notes make the C major triad?", options: ["C E G", "C E♭ G", "C F A", "C D E"], answer: 0, explain: "Root C, major 3rd E, perfect 5th G." },
+              { type: "mc", q: "In C major, which chord is chord V?", options: ["F major", "G major", "A minor", "D minor"], answer: 1, explain: "Count up 5 notes from C: G. Chord V = G B D." },
+              { type: "mc", q: "In G major, which chord is chord IV?", options: ["C major", "D major", "E minor", "A minor"], answer: 0, explain: "G A B C – the 4th note is C, so IV = C major." },
+              { type: "mc", q: "A minor triad is built from…", options: ["Major 3rd + minor 3rd", "Minor 3rd + major 3rd", "Two minor 3rds", "Two major 3rds"], answer: 1, explain: "Minor triad: minor 3rd on the bottom, major 3rd on top (perfect 5th overall)." },
+              { type: "mc", q: "A chord in first inversion has which note in the bass?", options: ["Root", "3rd", "5th", "7th"], answer: 1, explain: "1st inversion = 3rd in the bass; 2nd inversion = 5th in the bass." },
+              { type: "mc", q: "Which notes make the dominant 7th chord in C major?", options: ["C E G B", "G B D F", "G B D F♯", "F A C E"], answer: 1, explain: "V7 in C = G B D + the 7th, F." },
+              { type: "mc", q: "In C major, chord vi is…", options: ["A minor", "E minor", "D minor", "B diminished"], answer: 0, explain: "The 6th note is A, and the triad A C E is minor." },
+              { type: "short", q: "What is the name for the three chords I, IV and V together?", accept: ["primary chords", "the primary chords", "primary", "primary triads"], explain: "I, IV and V are the primary chords." },
+              { type: "mc", q: "A note sustained in the bass while chords above change is a…", options: ["Riff", "Pedal", "Sequence", "Cadence"], answer: 1, explain: "That's a pedal (a tonic pedal or dominant pedal, for example)." },
+              { type: "mc", q: "A power chord contains…", options: ["Root and 3rd", "Root and 5th", "Root, 3rd and 7th", "Every note of the scale"], answer: 1, explain: "Power chords use just the root and 5th (often doubled at the octave)." },
+              { type: "mc", q: "What type of triad is this?", notation: { clef: "treble", seq: "[A4,C5,E5]/2" }, options: ["Major", "Minor", "Diminished", "Augmented"], answer: 1, explain: "A–C is a minor 3rd and C–E is a major 3rd: A minor." },
+              { type: "mc", q: "Listen. Is this chord major or minor?", play: { seq: "D4/0.5 F4/0.5 A4/0.5 [D4,F4,A4]/2" }, options: ["Major", "Minor"], answer: 1, explain: "D – F – A is D minor (minor 3rd at the bottom)." }
+            ]
+          },
+
+          /* ---------------- CADENCES ---------------- */
+          {
+            id: "core-cadences", title: "Cadences", icon: "🛑",
+            lessons: [
+              {
+                id: "core-cadences-1", title: "The four cadences",
+                cards: [
+                  { h: "Musical punctuation", html: "A <b>cadence</b> is the two chords at the end of a phrase. Like punctuation in writing, cadences can sound <b>finished</b> (a full stop) or <b>unfinished</b> (a comma)." },
+                  { h: "Perfect cadence: V – I", html: "The <b>perfect cadence</b> goes from chord <b>V to I</b>. It sounds completely finished – a musical <b>full stop</b>. In C major: G → C.",
+                    notation: { clef: "treble", seq: "[G4,B4,D5]/2 [G4,C5,E5]/2", labels: ["V", "I"] },
+                    play: { seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [C3,E4,G4,C5]/2" } },
+                  { h: "Plagal cadence: IV – I", html: "The <b>plagal cadence</b> goes from <b>IV to I</b>. It also sounds finished, but softer – it's the <b>'Amen'</b> at the end of hymns. In C major: F → C.",
+                    notation: { clef: "treble", seq: "[F4,A4,C5]/2 [E4,G4,C5]/2", labels: ["IV", "I"] },
+                    play: { seq: "[C3,E4,G4,C5]/1 [A2,E4,A4,C5]/1 [F3,F4,A4,C5]/1 [C3,E4,G4,C5]/2" } },
+                  { h: "Imperfect cadence: ? – V", html: "The <b>imperfect cadence</b> ends on chord <b>V</b> (from any chord, often I, II or IV). It sounds <b>unfinished</b> – like a comma or a question.",
+                    notation: { clef: "treble", seq: "[E4,G4,C5]/2 [D4,G4,B4]/2", labels: ["I", "V"] },
+                    play: { seq: "[C3,E4,G4,C5]/1 [A2,E4,A4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/2" } },
+                  { h: "Interrupted cadence: V – vi", html: "The <b>interrupted cadence</b> goes from <b>V</b> to an unexpected chord, usually <b>vi</b>. You expect the home chord … and get a <b>surprise</b>. In C major: G → A minor.",
+                    notation: { clef: "treble", seq: "[G4,B4,D5]/2 [A4,C5,E5]/2", labels: ["V", "vi"] },
+                    play: { seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [A2,E4,A4,C5]/2" } }
+                ]
+              },
+              {
+                id: "core-cadences-2", title: "Hearing cadences",
+                cards: [
+                  { h: "Finished or unfinished?", html: "First ask: <b>does the phrase sound finished?</b><ul><li>Finished → <b>perfect</b> (strong) or <b>plagal</b> (gentle 'Amen').</li><li>Unfinished → <b>imperfect</b> (hangs in the air) or <b>interrupted</b> (surprise, often sounds sad).</li></ul>" },
+                  { h: "Compare them", html: "Listen to each cadence in turn and say the 'feeling' out loud: <i>full stop, Amen, comma, surprise!</i>",
+                    play: [
+                      { label: "Perfect", seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [C3,E4,G4,C5]/2" },
+                      { label: "Plagal", seq: "[C3,E4,G4,C5]/1 [A2,E4,A4,C5]/1 [F3,F4,A4,C5]/1 [C3,E4,G4,C5]/2" },
+                      { label: "Imperfect", seq: "[C3,E4,G4,C5]/1 [A2,E4,A4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/2" },
+                      { label: "Interrupted", seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [A2,E4,A4,C5]/2" }] },
+                  { h: "Tierce de Picardie", html: "A <b>tierce de Picardie</b> is when a piece in a <b>minor key</b> ends on a <b>major</b> chord – the 3rd is raised. It was popular in the Baroque period.",
+                    play: { label: "Ends in major", seq: "[A2,E4,A4,C5]/1 [D3,F4,A4,D5]/1 [E3,E4,G#4,B4]/1 [A2,E4,A4,C#5]/2" },
+                    tip: "<b>Exam tip:</b> In the listening paper, name the cadence <i>and</i> say which chords it uses – e.g. 'perfect cadence, V–I'." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which chords make a perfect cadence?", options: ["IV – I", "V – I", "I – V", "V – vi"], answer: 1, explain: "Perfect = V → I." },
+              { type: "mc", q: "Which chords make a plagal cadence?", options: ["IV – I", "V – I", "II – V", "V – vi"], answer: 0, explain: "Plagal = IV → I, the 'Amen' cadence." },
+              { type: "mc", q: "An imperfect cadence ends on which chord?", options: ["I", "IV", "V", "vi"], answer: 2, explain: "Imperfect cadences end on V and sound unfinished." },
+              { type: "mc", q: "Which chords usually make an interrupted cadence?", options: ["V – I", "IV – I", "V – vi", "I – IV"], answer: 2, explain: "Interrupted = V → vi (a surprise instead of I)." },
+              { type: "short", q: "Which cadence is nicknamed the 'Amen' cadence?", accept: ["plagal", "plagal cadence", "the plagal cadence"], explain: "The plagal cadence (IV–I) is sung to 'A-men' at the end of hymns." },
+              { type: "mc", q: "Which two cadences sound finished?", options: ["Perfect and imperfect", "Perfect and plagal", "Plagal and interrupted", "Imperfect and interrupted"], answer: 1, explain: "Perfect and plagal both end on I, so they sound finished." },
+              { type: "mc", q: "In G major, a perfect cadence uses which chords?", options: ["C → G", "D → G", "G → D", "D → Em"], answer: 1, explain: "V in G major is D, so V–I = D → G." },
+              { type: "mc", q: "In C major, an interrupted cadence would usually be…", options: ["G → C", "F → C", "G → A minor", "C → G"], answer: 2, explain: "V (G) → vi (A minor)." },
+              { type: "mc", q: "What is a tierce de Picardie?", options: ["A French dance", "A major chord ending a minor-key piece", "A cadence from IV to V", "A type of ornament"], answer: 1, explain: "The 3rd of the final tonic chord is raised, so a minor piece ends in major." },
+              { type: "mc", q: "Listen. Which cadence ends this phrase?", play: { seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [C3,E4,G4,C5]/2" }, options: ["Perfect", "Plagal", "Imperfect", "Interrupted"], answer: 0, explain: "V → I: strong and final – a perfect cadence." },
+              { type: "mc", q: "Listen. Which cadence ends this phrase?", play: { seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [A2,E4,A4,C5]/2" }, options: ["Perfect", "Plagal", "Imperfect", "Interrupted"], answer: 3, explain: "V → vi: you expected home but got a minor chord – interrupted." },
+              { type: "short", q: "Which cadence sounds unfinished, like a comma, and ends on chord V?", accept: ["imperfect", "imperfect cadence", "the imperfect cadence", "half cadence"], explain: "The imperfect cadence ends on V." }
+            ]
+          },
+
+          /* ---------------- TEXTURE ---------------- */
+          {
+            id: "core-texture", title: "Texture", icon: "🧶",
+            lessons: [
+              {
+                id: "core-texture-1", title: "The four main textures",
+                cards: [
+                  { h: "What is texture?", html: "<b>Texture</b> describes how many layers of sound there are and how they fit together. Think of it like fabric: thin or thick, simple or woven." },
+                  { h: "Monophonic", html: "<b>Monophonic</b> = a single melody line with <b>no accompaniment</b>. Several people singing the same tune in unison is still monophonic.",
+                    play: { label: "Monophonic", seq: "D4/1 F4/0.5 G4/0.5 A4/1 G4/0.5 F4/0.5 | E4/1 D4/1 D4/2", timbre: "flute" } },
+                  { h: "Homophonic", html: "<b>Homophonic</b> = a melody with chords, where the parts move <b>together</b> in the same rhythm (like a hymn), or a clear melody with accompaniment.",
+                    play: { label: "Homophonic", seq: "[C3,E4,G4,C5]/1 [F3,F4,A4,C5]/1 [G3,D4,G4,B4]/1 [C3,E4,G4,C5]/1 [A2,E4,A4,C5]/1 [D3,F4,A4,D5]/1 [G3,D4,G4,B4]/2" } },
+                  { h: "Polyphonic (contrapuntal)", html: "<b>Polyphonic</b> or <b>contrapuntal</b> = two or more <b>independent melodies</b> weaving together at the same time. Very common in Baroque music (e.g. fugues).",
+                    play: { label: "Polyphonic", voices: ["C5/1 D5/0.5 E5/0.5 F5/1 E5/0.5 D5/0.5 | E5/1 C5/1 D5/2", "C4/0.5 E4/0.5 G4/1 A4/0.5 G4/0.5 F4/1 | G4/0.5 F4/0.5 E4/1 G3/2"] } },
+                  { h: "Heterophonic", html: "<b>Heterophonic</b> = two or more performers play <b>versions of the same melody</b> at the same time, with slight differences or decorations. Common in folk and world music.",
+                    play: { label: "Heterophonic", voices: ["D4/1 F4/1 G4/1 A4/1 | G4/1 F4/1 D4/2", "D5/1 E5/0.5 F5/0.5 G5/0.5 F5/0.5 A5/1 | G5/0.5 A5/0.5 F5/1 D5/2"], timbre: "flute" } }
+                ]
+              },
+              {
+                id: "core-texture-2", title: "More texture words",
+                cards: [
+                  { h: "Melody and accompaniment", html: "The most common texture in pop and Classical music: a clear tune on top with chords, broken chords or a bass line underneath. (This is a type of homophonic texture.)",
+                    play: { voices: ["E5/1 D5/0.5 C5/0.5 D5/1 E5/1 | E5/1 E5/1 E5/2", "C3/0.5 G3/0.5 E4/0.5 G3/0.5 G2/0.5 G3/0.5 D4/0.5 G3/0.5 | C3/0.5 G3/0.5 E4/0.5 G3/0.5 C3/2"] } },
+                  { h: "Imitation and canon", html: "<b>Imitation</b> – one part copies a phrase just played by another part. A <b>canon</b> is strict imitation all the way through, like a round.",
+                    play: { label: "Canon", voices: ["C5/1 D5/1 E5/1 C5/1 | C5/1 D5/1 E5/1 C5/1 | E5/1 F5/1 G5/2 | E5/1 F5/1 G5/2", "r/4 | C4/1 D4/1 E4/1 C4/1 | C4/1 D4/1 E4/1 C4/1 | E4/1 F4/1 G4/2"] } },
+                  { h: "Other useful words", html: "<ul><li><b>Unison</b> – everyone plays the same notes.</li><li><b>Octaves</b> – the same melody doubled an octave apart.</li><li><b>Thick / thin</b> (or dense / sparse) – how many layers.</li><li><b>Layered</b> – parts added one at a time (common in minimalism and dance music).</li><li><b>Call and response</b> – a leader's phrase is answered by a group.</li><li><b>Antiphonal</b> – two groups alternate.</li></ul>",
+                    tip: "<b>Exam tip:</b> Describe <i>changes</i> in texture: 'begins monophonic, then becomes homophonic when the strings enter'." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "A single melody line with no accompaniment is…", options: ["Monophonic", "Homophonic", "Polyphonic", "Heterophonic"], answer: 0, explain: "Mono = one. A single unaccompanied line is monophonic." },
+              { type: "mc", q: "Parts moving together in the same rhythm, like a hymn, is…", options: ["Monophonic", "Homophonic", "Contrapuntal", "Heterophonic"], answer: 1, explain: "Chordal, hymn-like textures are homophonic." },
+              { type: "mc", q: "Another word for polyphonic is…", options: ["Chordal", "Contrapuntal", "Unison", "Monophonic"], answer: 1, explain: "Polyphonic and contrapuntal both mean independent interweaving melodies." },
+              { type: "mc", q: "Two performers playing slightly different versions of the same melody together creates a…", options: ["Homophonic texture", "Polyphonic texture", "Heterophonic texture", "Monophonic texture"], answer: 2, explain: "Hetero = different: variations of one melody at once." },
+              { type: "short", q: "What is the word for one part copying a phrase just played by another part?", accept: ["imitation", "imitative", "canon"], explain: "Imitation – and when it is strict throughout, a canon." },
+              { type: "mc", q: "Everyone playing exactly the same notes is called…", options: ["Unison", "Harmony", "Counterpoint", "Ostinato"], answer: 0, explain: "Unison = the same notes at the same pitch." },
+              { type: "mc", q: "A leader sings a phrase and a group answers. This is…", options: ["Canon", "Call and response", "Heterophony", "Fugue"], answer: 1, explain: "Call and response – very common in blues, gospel and African music." },
+              { type: "mc", q: "Which period is famous for contrapuntal textures such as fugues?", options: ["Baroque", "Classical", "Romantic", "Minimalist"], answer: 0, explain: "Baroque composers like Bach wrote lots of fugues and counterpoint." },
+              { type: "mc", q: "Listen. What is the texture?", play: { seq: "D4/1 F4/0.5 G4/0.5 A4/1 G4/0.5 F4/0.5 | E4/1 D4/1 D4/2", timbre: "flute" }, options: ["Monophonic", "Homophonic", "Polyphonic", "Melody and accompaniment"], answer: 0, explain: "Just one unaccompanied line – monophonic." },
+              { type: "mc", q: "A texture with only a few layers can be described as…", options: ["Thick", "Dense", "Thin", "Tutti"], answer: 2, explain: "Thin or sparse = few layers; thick or dense = many." },
+              { type: "mc", q: "Strict imitation throughout, like a round, is a…", options: ["Canon", "Drone", "Riff", "Cadence"], answer: 0, explain: "A canon is strict imitation. 'London's Burning' is a round." }
+            ]
+          },
+
+          /* ---------------- DYNAMICS ---------------- */
+          {
+            id: "core-dynamics", title: "Dynamics", icon: "🔊",
+            lessons: [
+              {
+                id: "core-dynamics-1", title: "Dynamic markings",
+                cards: [
+                  { h: "Loud and soft", html: "<b>Dynamics</b> means how loud or quiet the music is. Composers use Italian words:<ul><li><b>pp</b> pianissimo – very quiet</li><li><b>p</b> piano – quiet</li><li><b>mp</b> mezzo piano – moderately quiet</li><li><b>mf</b> mezzo forte – moderately loud</li><li><b>f</b> forte – loud</li><li><b>ff</b> fortissimo – very loud</li></ul>" },
+                  { h: "Hear the difference", html: "Here is the same phrase at different dynamic levels.",
+                    play: [{ label: "pp", seq: "C4/0.5@0.12 E4/0.5@0.12 G4/0.5@0.12 C5/1.5@0.12" },
+                           { label: "mf", seq: "C4/0.5@0.5 E4/0.5@0.5 G4/0.5@0.5 C5/1.5@0.5" },
+                           { label: "ff", seq: "C4/0.5@1 E4/0.5@1 G4/0.5@1 C5/1.5@1" }] },
+                  { h: "Terraced dynamics", html: "In the <b>Baroque</b> period, instruments like the harpsichord could not change volume gradually, so music often jumps suddenly between loud and soft. This is called <b>terraced dynamics</b> – often heard as a loud phrase followed by a quiet 'echo'.",
+                    play: { label: "Loud, then echo", seq: "G4/0.5@1 A4/0.5@1 B4/0.5@1 C5/0.5@1 D5/1@1 G4/1@1 | G4/0.5@0.25 A4/0.5@0.25 B4/0.5@0.25 C5/0.5@0.25 D5/1@0.25 G4/1@0.25", timbre: "harpsichord" } }
+                ]
+              },
+              {
+                id: "core-dynamics-2", title: "Changing dynamics and articulation",
+                cards: [
+                  { h: "Gradual changes", html: "<b>Crescendo</b> (cresc.) – gradually getting louder. <b>Diminuendo</b> or <b>decrescendo</b> (dim.) – gradually getting quieter. They are often written as 'hairpins': &lt; and &gt;.",
+                    play: [{ label: "Crescendo", seq: "C4/0.5@0.08 D4/0.5@0.15 E4/0.5@0.25 F4/0.5@0.35 G4/0.5@0.5 A4/0.5@0.65 B4/0.5@0.8 C5/1@1", timbre: "strings" },
+                           { label: "Diminuendo", seq: "C5/0.5@1 B4/0.5@0.8 A4/0.5@0.65 G4/0.5@0.5 F4/0.5@0.35 E4/0.5@0.25 D4/0.5@0.15 C4/1@0.08", timbre: "strings" }] },
+                  { h: "Sudden changes", html: "<ul><li><b>sfz</b> sforzando – a sudden strong accent on one note.</li><li><b>fp</b> fortepiano – loud then immediately soft.</li><li><b>subito</b> – suddenly (e.g. <i>subito piano</i>).</li></ul>",
+                    play: { label: "Sforzando", seq: "C4/1@0.25 E4/1@0.25 G4/1@1 E4/1@0.25 | C4/2@0.25", timbre: "strings" } },
+                  { h: "Articulation", html: "<b>Articulation</b> is how notes are attacked and joined:<ul><li><b>Legato</b> – smooth and joined (shown by a slur).</li><li><b>Staccato</b> – short and detached (a dot above or below the note).</li><li><b>Accent</b> – emphasise the note (&gt;).</li></ul>",
+                    play: [{ label: "Legato", seq: "C4/1 E4/1 G4/1 E4/1 C4/2", timbre: "strings" },
+                           { label: "Staccato", seq: "C4/0.25 r/0.75 E4/0.25 r/0.75 G4/0.25 r/0.75 E4/0.25 r/0.75 C4/0.25 r/1.75" }] }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "What does 'p' (piano) mean?", options: ["Loud", "Quiet", "Very quiet", "Moderately loud"], answer: 1, explain: "Piano = quiet. Pianissimo (pp) = very quiet." },
+              { type: "mc", q: "What does 'ff' mean?", options: ["Fairly loud", "Loud", "Very loud", "Suddenly loud"], answer: 2, explain: "ff = fortissimo, very loud." },
+              { type: "mc", q: "Which marking is quieter?", options: ["mf", "mp"], answer: 1, explain: "mp (mezzo piano) is moderately quiet; mf (mezzo forte) is moderately loud." },
+              { type: "short", q: "What is the Italian term for gradually getting louder?", accept: ["crescendo", "cresc", "cresc."], explain: "Crescendo (cresc.), shown by the hairpin <." },
+              { type: "mc", q: "Diminuendo means…", options: ["Gradually getting quieter", "Gradually slowing down", "Suddenly quiet", "Very short notes"], answer: 0, explain: "Diminuendo (or decrescendo) = gradually getting quieter." },
+              { type: "mc", q: "Sudden changes between loud and soft in Baroque music are called…", options: ["Hairpins", "Terraced dynamics", "Sforzando", "Rubato"], answer: 1, explain: "Terraced dynamics – often a loud phrase then a quiet echo." },
+              { type: "mc", q: "What does 'sfz' (sforzando) mean?", options: ["Smoothly", "A sudden strong accent", "Gradually louder", "Very quietly"], answer: 1, explain: "Sforzando = forced, a sudden accent." },
+              { type: "mc", q: "Notes played short and detached are…", options: ["Legato", "Staccato", "Tenuto", "Sostenuto"], answer: 1, explain: "Staccato (shown by a dot) = short and detached." },
+              { type: "mc", q: "Legato means…", options: ["Smooth and joined", "Short and detached", "Loudly", "Slowly"], answer: 0, explain: "Legato = smooth, often shown with a slur." },
+              { type: "mc", q: "Put these in order from quietest to loudest:", options: ["pp, p, mp, mf, f, ff", "p, pp, mp, mf, ff, f", "pp, mp, p, mf, f, ff", "mp, pp, p, f, mf, ff"], answer: 0, explain: "pp < p < mp < mf < f < ff." },
+              { type: "mc", q: "Listen. What is happening to the dynamics?", play: { seq: "C4/0.5@0.08 D4/0.5@0.15 E4/0.5@0.25 F4/0.5@0.35 G4/0.5@0.5 A4/0.5@0.65 B4/0.5@0.8 C5/1@1", timbre: "strings" }, options: ["Crescendo", "Diminuendo", "Terraced", "It stays the same"], answer: 0, explain: "It gets gradually louder – a crescendo." }
+            ]
+          },
+
+          /* ---------------- TEMPO ---------------- */
+          {
+            id: "core-tempo", title: "Tempo", icon: "⏱️",
+            lessons: [
+              {
+                id: "core-tempo-1", title: "Tempo markings",
+                cards: [
+                  { h: "What is tempo?", html: "<b>Tempo</b> is the speed of the music. It can be shown with a <b>metronome mark</b> (e.g. ♩ = 120 means 120 crotchet beats per minute, BPM) or with Italian words." },
+                  { h: "From slow to fast", html: "<ul><li><b>Largo</b> – very slow and broad</li><li><b>Adagio</b> – slow</li><li><b>Andante</b> – at a walking pace</li><li><b>Moderato</b> – at a moderate speed</li><li><b>Allegro</b> – fast and lively</li><li><b>Presto</b> – very fast</li></ul>",
+                    play: [{ label: "Largo (♩=50)", seq: "C4/1 E4/1 G4/1 C5/1 G4/1 E4/1 C4/2", bpm: 50 },
+                           { label: "Andante (♩=80)", seq: "C4/1 E4/1 G4/1 C5/1 G4/1 E4/1 C4/2", bpm: 80 },
+                           { label: "Allegro (♩=132)", seq: "C4/1 E4/1 G4/1 C5/1 G4/1 E4/1 C4/2", bpm: 132 },
+                           { label: "Presto (♩=180)", seq: "C4/1 E4/1 G4/1 C5/1 G4/1 E4/1 C4/2", bpm: 180 }] },
+                  { h: "Tempo and mood", html: "Tempo has a huge effect on mood. Slow tempos often feel calm, sad or serious; fast tempos feel exciting, happy or tense. In the exam, describe the tempo <i>and</i> whether it changes." }
+                ]
+              },
+              {
+                id: "core-tempo-2", title: "Changing tempo",
+                cards: [
+                  { h: "Speeding up and slowing down", html: "<ul><li><b>Accelerando</b> (accel.) – gradually getting faster</li><li><b>Rallentando</b> (rall.) or <b>ritardando</b> (rit.) – gradually getting slower</li><li><b>A tempo</b> – return to the original speed</li></ul>",
+                    play: [{ label: "Accelerando", seq: "C4/1 D4/1 E4/1 F4/1 G4/1 A4/1 B4/1 C5/1 B4/1 A4/1 G4/1 F4/1 E4/1 D4/1 C4/2", bpm: 70, bpmEnd: 200 },
+                           { label: "Rallentando", seq: "C5/1 B4/1 A4/1 G4/1 F4/1 E4/1 D4/1 C4/2", bpm: 160, bpmEnd: 50 }] },
+                  { h: "Rubato and pauses", html: "<b>Rubato</b> ('robbed time') – the performer pushes and pulls the tempo for expression. Typical of <b>Romantic</b> piano music. A <b>pause</b> or <b>fermata</b> (𝄐) means hold the note for longer than its value." },
+                  { h: "Metre and tempo are different!", html: "Don't mix up <b>tempo</b> (how fast the beats go) with <b>metre</b> (how many beats in a bar) or <b>rhythm</b> (the pattern of long and short notes). A piece can be in 3/4 and be slow <i>or</i> fast.",
+                    tip: "<b>Exam tip:</b> 'The tempo is fast' is OK, but 'Allegro, around 130 BPM, with a rallentando at the end' gets more marks." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "What does 'tempo' mean?", options: ["Loudness", "Speed", "Pitch", "Texture"], answer: 1, explain: "Tempo = the speed of the beat." },
+              { type: "mc", q: "Which marking means 'slow'?", options: ["Allegro", "Presto", "Adagio", "Moderato"], answer: 2, explain: "Adagio = slow." },
+              { type: "mc", q: "Andante means…", options: ["Very fast", "At a walking pace", "Very slow", "Getting faster"], answer: 1, explain: "Andante = at a walking pace." },
+              { type: "mc", q: "Which is the fastest?", options: ["Allegro", "Moderato", "Presto", "Andante"], answer: 2, explain: "Presto = very fast." },
+              { type: "short", q: "What is the Italian term for gradually getting faster?", accept: ["accelerando", "accel", "accel."], explain: "Accelerando (accel.)." },
+              { type: "mc", q: "Rallentando means…", options: ["Gradually slowing down", "Gradually speeding up", "Return to the original speed", "Hold the note"], answer: 0, explain: "Rallentando (rall.) = gradually getting slower, like ritardando." },
+              { type: "mc", q: "What does 'a tempo' mean?", options: ["Speed up", "Slow down", "Return to the original speed", "In strict time with a metronome"], answer: 2, explain: "A tempo = back to the original speed." },
+              { type: "mc", q: "The performer pushing and pulling the tempo for expression is called…", options: ["Rubato", "Staccato", "Legato", "Sforzando"], answer: 0, explain: "Rubato – common in Romantic piano music such as Chopin." },
+              { type: "mc", q: "♩ = 60 means…", options: ["60 bars per minute", "60 crotchet beats per minute", "60 notes in the piece", "Play at volume 60"], answer: 1, explain: "A metronome mark: 60 crotchet beats per minute (BPM)." },
+              { type: "mc", q: "Largo means…", options: ["Very slow and broad", "Loud", "Lively", "Moderately fast"], answer: 0, explain: "Largo = very slow and broad." },
+              { type: "mc", q: "Listen. What happens to the tempo?", play: { seq: "C5/1 B4/1 A4/1 G4/1 F4/1 E4/1 D4/1 C4/2", bpm: 160, bpmEnd: 50 }, options: ["Accelerando", "Rallentando", "Stays the same", "Rubato then a tempo"], answer: 1, explain: "It gradually slows down – rallentando." },
+              { type: "mc", q: "A fermata (pause sign) tells the player to…", options: ["Stop completely", "Hold the note longer than its value", "Play the note staccato", "Repeat the section"], answer: 1, explain: "A pause/fermata = hold the note for longer." }
+            ]
+          },
+
+          /* ---------------- INSTRUMENTS ---------------- */
+          {
+            id: "core-instruments", title: "Instruments", icon: "🎻",
+            lessons: [
+              {
+                id: "core-instruments-1", title: "The orchestra",
+                cards: [
+                  { h: "Four families", html: "The orchestra has four families:<ul><li><b>Strings</b> – violin, viola, cello, double bass (and harp)</li><li><b>Woodwind</b> – flute, piccolo, oboe, clarinet, bassoon</li><li><b>Brass</b> – trumpet, French horn, trombone, tuba</li><li><b>Percussion</b> – timpani, snare drum, cymbals, xylophone, glockenspiel…</li></ul>Within each family, the bigger the instrument, the lower it plays." },
+                  { h: "Timbre", html: "<b>Timbre</b> (say 'tam-ber') is the tone colour of a sound – why a flute and a trumpet sound different even on the same note. Listen to these synthesised examples:",
+                    play: [{ label: "Strings", seq: "G4/1 B4/1 D5/2", timbre: "strings" }, { label: "Flute", seq: "G4/1 B4/1 D5/2", timbre: "flute" },
+                           { label: "Clarinet", seq: "G4/1 B4/1 D5/2", timbre: "clarinet" }, { label: "Brass", seq: "G4/1 B4/1 D5/2", timbre: "brass" }] },
+                  { h: "Keyboards", html: "<ul><li><b>Harpsichord</b> – plucked strings, bright and jangly; used in the <b>Baroque</b> continuo.</li><li><b>Piano</b> – hammered strings; can play loud and soft (piano-forte).</li><li><b>Organ</b> – pipes; sustained sound, used in churches.</li></ul>",
+                    play: [{ label: "Harpsichord", seq: "C4/0.5 E4/0.5 G4/0.5 C5/0.5 [C4,E4,G4,C5]/2", timbre: "harpsichord" },
+                           { label: "Piano", seq: "C4/0.5 E4/0.5 G4/0.5 C5/0.5 [C4,E4,G4,C5]/2", timbre: "piano" },
+                           { label: "Organ", seq: "C4/0.5 E4/0.5 G4/0.5 C5/0.5 [C4,E4,G4,C5]/2", timbre: "organ" }] },
+                  { h: "Voices", html: "From highest to lowest: <b>soprano</b>, <b>alto</b>, <b>tenor</b>, <b>bass</b> (SATB). A choir singing without instruments is <b>a cappella</b>." }
+                ]
+              },
+              {
+                id: "core-instruments-2", title: "Playing techniques",
+                cards: [
+                  { h: "String techniques", html: "<ul><li><b>Arco</b> – played with the bow</li><li><b>Pizzicato</b> – plucked with the fingers</li><li><b>Tremolo</b> – rapid repeated bowing on one note (creates tension)</li><li><b>Double stopping</b> – playing two strings at once</li><li><b>Con sordino</b> – with a mute</li><li><b>Vibrato</b> – small wobble in pitch for a warmer sound</li></ul>",
+                    play: [{ label: "Arco", seq: "D4/1 F#4/1 A4/1 D5/1", timbre: "strings" }, { label: "Pizzicato", seq: "D4/1 F#4/1 A4/1 D5/1", timbre: "pluck" },
+                           { label: "Tremolo", seq: "D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125 D4/0.125", timbre: "strings" }] },
+                  { h: "Wind, brass and percussion", html: "<ul><li><b>Tonguing</b> – starting notes cleanly; <b>flutter-tonguing</b> – rolling the tongue</li><li><b>Muted</b> brass – a mute changes the timbre</li><li><b>Glissando</b> – sliding between notes (trombone, harp, voice)</li><li><b>Roll</b> – rapid strokes on a drum or timpani</li></ul>" },
+                  { h: "Bands and technology", html: "A typical <b>rock band</b>: lead guitar, rhythm guitar, bass guitar, drum kit, vocals, often keyboards. Guitar effects include <b>distortion</b>, <b>wah-wah</b> and <b>reverb</b>. Studio techniques include <b>panning</b>, <b>looping</b>, <b>sampling</b> and <b>multi-tracking</b>.",
+                    play: { label: "Bass + drums groove", voices: ["E2/0.5 E2/0.5 G2/0.5 A2/0.5 E2/0.5 E2/0.5 D2/0.5 B1/0.5", "x/1 x/0.5 x/0.5 x/1 x/1"], timbre: "bass", bpm: 110 } }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which family does the clarinet belong to?", options: ["Strings", "Woodwind", "Brass", "Percussion"], answer: 1, explain: "The clarinet is woodwind (it uses a single reed)." },
+              { type: "mc", q: "Which is the lowest-pitched member of the string family?", options: ["Viola", "Cello", "Double bass", "Violin"], answer: 2, explain: "Double bass is the biggest and lowest string instrument." },
+              { type: "mc", q: "Which instrument is part of the brass family?", options: ["Oboe", "French horn", "Bassoon", "Saxophone"], answer: 1, explain: "French horn is brass. (Saxophone is made of brass but is a woodwind instrument – it uses a reed.)" },
+              { type: "short", q: "What is the Italian word for plucking the strings of a violin?", accept: ["pizzicato", "pizz", "pizz."], explain: "Pizzicato = plucked. Arco = with the bow." },
+              { type: "mc", q: "Arco means…", options: ["Plucked", "With the bow", "With a mute", "Very fast"], answer: 1, explain: "Arco = played with the bow." },
+              { type: "mc", q: "Rapid repeated bowing on one note is called…", options: ["Vibrato", "Tremolo", "Glissando", "Legato"], answer: 1, explain: "Tremolo – often used to build tension." },
+              { type: "mc", q: "Which keyboard instrument is typical of the Baroque continuo?", options: ["Synthesiser", "Harpsichord", "Electric piano", "Celesta"], answer: 1, explain: "Harpsichord – often with cello playing the bass line in the basso continuo." },
+              { type: "mc", q: "'Timbre' means…", options: ["The speed", "The tone colour of a sound", "The volume", "The number of layers"], answer: 1, explain: "Timbre = tone colour, the quality of a sound." },
+              { type: "mc", q: "Voices in order from highest to lowest:", options: ["Soprano, alto, tenor, bass", "Alto, soprano, bass, tenor", "Tenor, soprano, alto, bass", "Bass, tenor, alto, soprano"], answer: 0, explain: "SATB: soprano, alto, tenor, bass." },
+              { type: "short", q: "What term means singing without instrumental accompaniment?", accept: ["a cappella", "acappella", "a capella", "acapella"], explain: "A cappella = unaccompanied voices." },
+              { type: "mc", q: "Sliding between notes is called…", options: ["Glissando", "Pizzicato", "Staccato", "Trill"], answer: 0, explain: "Glissando – e.g. a trombone slide or a harp sweep." },
+              { type: "mc", q: "Listen. Is this played arco or pizzicato?", play: { seq: "D4/1 F#4/1 A4/1 D5/1", timbre: "pluck" }, options: ["Arco", "Pizzicato"], answer: 1, explain: "Short, plucked, quickly-dying sounds = pizzicato." }
+            ]
+          }
+        ]
+      },
+
+      /* ------------------------------------------------------------------
+         AREA OF STUDY 1: Western classical tradition 1650–1910
+         ------------------------------------------------------------------ */
+      {
+        id: "aos1", title: "AoS1: Western classical tradition 1650–1910", subtitle: "Baroque, Classical and Romantic music",
+        icon: "🏛️", color: "#2f8cff",
+        topics: [
+          {
+            id: "aos1-intro", title: "Three periods", icon: "🎻",
+            lessons: [
+              {
+                id: "aos1-intro-1", title: "Baroque, Classical and Romantic",
+                cards: [
+                  { h: "Baroque (c.1600–1750)", html: "Bach, Handel and Vivaldi. Listen for:<ul><li><b>Basso continuo</b> – harpsichord/organ + cello playing chords and bass line</li><li><b>Terraced dynamics</b></li><li><b>Ornaments</b> such as trills</li><li><b>Contrapuntal</b> textures and <b>sequences</b></li><li>Forms: <b>concerto grosso</b>, <b>solo concerto</b>, <b>oratorio</b>, <b>ritornello</b> form</li></ul>",
+                    play: { label: "Baroque-style", voices: ["D5/0.25 C#5/0.25 D5/0.25 A4/0.25 F4/0.25 A4/0.25 D4/0.25 F4/0.25 G4/0.25 E4/0.25 G4/0.25 Bb4/0.25 A4/1", "D3/1 F3/1 E3/1 A2/1"], timbre: "harpsichord", bpm: 90 } },
+                  { h: "Classical (c.1750–1820)", html: "Haydn, Mozart, early Beethoven. Listen for:<ul><li><b>Balanced, regular phrases</b> (e.g. 4 + 4 bars)</li><li>Mostly <b>homophonic</b> – melody and accompaniment</li><li><b>Alberti bass</b> – broken chords in the left hand</li><li>The <b>piano</b> replacing the harpsichord; clarinet joins the orchestra</li><li>Forms: <b>sonata form</b>, symphony, concerto, rondo</li></ul>",
+                    play: { label: "Alberti bass", voices: ["E5/1 G5/1 D5/1.5 E5/0.25 F5/0.25 | E5/2 r/2", "C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/0.25 G4/0.25 E4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 | C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/1"], bpm: 100 } },
+                  { h: "Romantic (c.1820–1910)", html: "Chopin, Schumann, Verdi, Brahms. Listen for:<ul><li><b>Bigger orchestras</b> and wider dynamic range (ppp to fff)</li><li><b>Chromatic</b> harmony and expressive melodies</li><li><b>Rubato</b></li><li><b>Programme music</b> that tells a story</li><li>Virtuoso piano music: nocturnes, mazurkas, character pieces</li></ul>",
+                    play: { label: "Romantic-style", voices: ["E5/1.5 D#5/0.5 E5/1 G5/1 | F#5/1 C5/1 B4/2", "[E3,B3,G4]/2 [E3,C4,G4]/2 | [D#3,A3,F#4]/2 [E3,G3,B3]/2"], timbre: "strings", bpm: 66 } },
+                  { h: "The strands", html: "AQA's AoS1 includes strands such as the <b>Baroque solo concerto</b>, <b>Baroque oratorio</b>, <b>Mozart's piano concertos</b>, <b>Haydn's London symphonies</b>, <b>piano music of Chopin and Schumann</b> and <b>the Requiem of the late Romantic period</b>. One of these contains the study piece for your exam year.",
+                    tip: "<b>Check:</b> Your teacher will confirm which study piece you need – see the <i>Study pieces</i> page." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which period featured the basso continuo?", options: ["Baroque", "Classical", "Romantic", "20th century"], answer: 0, explain: "Basso continuo (keyboard + bass instrument) is a Baroque feature." },
+              { type: "mc", q: "An Alberti bass is most typical of which period?", options: ["Baroque", "Classical", "Romantic", "Minimalist"], answer: 1, explain: "Alberti bass (broken chords) is a Classical feature, e.g. Mozart." },
+              { type: "mc", q: "Which composer is from the Romantic period?", options: ["Vivaldi", "Haydn", "Chopin", "Handel"], answer: 2, explain: "Chopin (1810–1849) wrote Romantic piano music." },
+              { type: "mc", q: "Balanced, regular phrases and mostly homophonic texture are features of…", options: ["Baroque", "Classical", "Romantic", "Minimalism"], answer: 1, explain: "The Classical style values balance and clarity." },
+              { type: "short", q: "What is the word for music that tells a story or describes a scene?", accept: ["programme music", "program music", "programmatic", "programmatic music"], explain: "Programme music – very popular in the Romantic period." },
+              { type: "mc", q: "Rubato is especially typical of…", options: ["Baroque harpsichord music", "Romantic piano music", "Minimalism", "Rock music"], answer: 1, explain: "Romantic pianists like Chopin used lots of rubato." }
+            ]
+          },
+          { id: "aos1-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+        ]
+      },
+
+      /* ------------------------------------------------------------------
+         AREA OF STUDY 2: Popular music
+         ------------------------------------------------------------------ */
+      {
+        id: "aos2", title: "AoS2: Popular music", subtitle: "Musicals, rock, film & game music, pop",
+        icon: "🎸", color: "#ff5fa2",
+        topics: [
+          {
+            id: "aos2-intro", title: "Pop essentials", icon: "🎤",
+            lessons: [
+              {
+                id: "aos2-intro-1", title: "How popular music works",
+                cards: [
+                  { h: "The strands", html: "AQA's popular music strands are: <b>Music of Broadway 1950s–1990s</b>, <b>Rock music of the 1960s and 1970s</b>, <b>Film and computer gaming music 1990s–present</b>, and <b>Pop music 1990s–present</b>." },
+                  { h: "Song structure", html: "Most songs use <b>verse–chorus</b> structure: <i>intro, verse, chorus, verse, chorus, bridge (middle 8), chorus, outro</i>. The <b>chorus</b> repeats the same lyrics and contains the <b>hook</b> – the catchy bit you remember. Some songs are <b>strophic</b> (same music for every verse)." },
+                  { h: "Riffs and grooves", html: "A <b>riff</b> is a short repeated pattern, often played by guitar or bass. The bass and drums lock together to create the <b>groove</b>. Drum kits usually play a <b>backbeat</b> – snare on beats 2 and 4.",
+                    play: { label: "Riff", seq: "E3/0.5 E3/0.5 G3/0.5 E3/0.5 A3/0.5 E3/0.5 G3/0.5 F#3/0.5 E3/0.5 E3/0.5 G3/0.5 E3/0.5 A3/0.5 E3/0.5 B3/1", timbre: "bass", bpm: 120 } },
+                  { h: "Studio and voice", html: "<ul><li><b>Music technology</b>: reverb, delay, distortion, panning, auto-tune, looping, sampling, synthesisers.</li><li><b>Vocal techniques</b>: falsetto, belt, riffs and runs (melisma), backing vocals, harmonies.</li><li><b>Musicals</b>: solo songs, duets, chorus numbers; songs move the story on.</li><li><b>Film & game music</b>: <b>leitmotifs</b> (themes for characters), music that builds tension, loops that adapt to gameplay.</li></ul>" }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "The catchy, memorable part of a song is called the…", options: ["Hook", "Bridge", "Outro", "Verse"], answer: 0, explain: "The hook is usually in the chorus." },
+              { type: "mc", q: "A 'middle 8' is another name for the…", options: ["Intro", "Bridge", "Chorus", "Coda"], answer: 1, explain: "The bridge or middle 8 adds contrast before the final choruses." },
+              { type: "mc", q: "In a rock backbeat, the snare drum plays on beats…", options: ["1 and 3", "2 and 4", "1 only", "Every quaver"], answer: 1, explain: "The backbeat accents beats 2 and 4." },
+              { type: "short", q: "What name is given to a short repeated pattern played by guitar or bass in rock music?", accept: ["riff", "a riff", "ostinato"], explain: "A riff – the rock word for an ostinato." },
+              { type: "mc", q: "A musical theme linked to a character in a film is a…", options: ["Leitmotif", "Cadenza", "Ritornello", "Drone"], answer: 0, explain: "Leitmotif – used a lot in film and game music." },
+              { type: "mc", q: "Spreading sounds between the left and right speakers is called…", options: ["Reverb", "Panning", "Sampling", "Looping"], answer: 1, explain: "Panning places sounds in the stereo field." }
+            ]
+          },
+          { id: "aos2-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+        ]
+      },
+
+      /* ------------------------------------------------------------------
+         AREA OF STUDY 3: Traditional music
+         ------------------------------------------------------------------ */
+      {
+        id: "aos3", title: "AoS3: Traditional music", subtitle: "Blues, fusion, Latin and folk",
+        icon: "🪘", color: "#ff8a3d",
+        topics: [
+          {
+            id: "aos3-intro", title: "Traditions", icon: "🌍",
+            lessons: [
+              {
+                id: "aos3-intro-1", title: "Music from traditions",
+                cards: [
+                  { h: "The strands", html: "AQA's traditional music strands are: <b>Blues music from 1920–1950</b>, <b>Fusion music incorporating African and/or Caribbean music</b>, <b>Contemporary Latin music</b>, and <b>Contemporary folk music of the British Isles</b>." },
+                  { h: "The blues", html: "The blues uses the <b>12-bar blues</b> chord pattern: <b>I I I I | IV IV I I | V IV I I</b>. Listen for <b>blue notes</b> (flattened 3rd, 5th and 7th), <b>call and response</b>, <b>swing</b> rhythms, <b>improvisation</b> and lyrics in an AAB pattern.",
+                    play: { label: "12-bar blues", seq: "[C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [F3,A3,C4,Eb4]/2 [F3,A3,C4,Eb4]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [G3,B3,D4,F4]/2 [F3,A3,C4,Eb4]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2", bpm: 200 } },
+                  { h: "Latin and African rhythms", html: "Latin music (salsa, samba, son) is built on <b>syncopated</b> rhythms and patterns such as the <b>clave</b>. African music uses <b>polyrhythm</b> (several rhythms at once), <b>call and response</b> and drums such as the <b>djembe</b>. <b>Fusion</b> mixes these with other styles.",
+                    notation: { clef: "perc", time: "4/4", seq: "x/0.75 x/0.75 x/1 x/0.5 x/1 | x/0.75 x/0.75 x/1 x/0.5 x/1" }, play: { bpm: 100 } },
+                  { h: "Folk of the British Isles", html: "Folk music often uses <b>modes</b> and <b>pentatonic</b> melodies, <b>drones</b>, <b>strophic</b> songs that tell stories, and instruments like the fiddle, accordion, tin whistle, bodhrán, guitar and bagpipes. Dance tunes include <b>jigs</b> (in 6/8) and <b>reels</b>.",
+                    play: { label: "Jig with drone", voices: ["D5/0.5 E5/0.5 F#5/0.5 A5/1 F#5/0.5 | G5/0.5 F#5/0.5 E5/0.5 D5/1.5", "[D3,A3]/3 | [D3,A3]/3"], timbre: "flute", bpm: 120 } }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which chord pattern is the 12-bar blues?", options: ["I I I I | IV IV I I | V IV I I", "I IV V I | I IV V I | I IV V I", "I V vi IV | I V vi IV | I V I I", "I I IV IV | V V I I | IV V I I"], answer: 0, explain: "12-bar blues: I I I I | IV IV I I | V IV I I." },
+              { type: "short", q: "What are the flattened notes (3rd, 5th, 7th) in the blues called?", accept: ["blue notes", "blue note", "bluenotes"], explain: "Blue notes give the blues its expressive sound." },
+              { type: "mc", q: "Several different rhythms played at the same time is called…", options: ["Polyrhythm", "Monophony", "Rubato", "Unison"], answer: 0, explain: "Polyrhythm – a key feature of African drumming." },
+              { type: "mc", q: "The clave is a rhythm pattern associated with…", options: ["Latin music", "Baroque music", "Minimalism", "British folk"], answer: 0, explain: "The clave rhythm underpins much Latin American music." },
+              { type: "mc", q: "A jig is usually in which time signature?", options: ["2/4", "3/4", "4/4", "6/8"], answer: 3, explain: "Jigs are in compound time, usually 6/8." },
+              { type: "mc", q: "A song where every verse uses the same music is…", options: ["Through-composed", "Strophic", "Ternary", "Rondo"], answer: 1, explain: "Strophic – very common in folk songs." }
+            ]
+          },
+          { id: "aos3-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+        ]
+      },
+
+      /* ------------------------------------------------------------------
+         AREA OF STUDY 4: Western classical tradition since 1910
+         ------------------------------------------------------------------ */
+      {
+        id: "aos4", title: "AoS4: Western classical tradition since 1910", subtitle: "Copland, British composers, Kodály & Bartók, minimalism",
+        icon: "🌀", color: "#14b8a6",
+        topics: [
+          {
+            id: "aos4-intro", title: "Modern sounds", icon: "🚀",
+            lessons: [
+              {
+                id: "aos4-intro-1", title: "Music since 1910",
+                cards: [
+                  { h: "The strands", html: "AQA's strands are: <b>the orchestral music of Copland</b>, <b>British music of Arnold, Britten, Maxwell Davies and Tavener</b>, <b>orchestral music of Kodály and Bartók</b>, and <b>minimalist music of Adams, Reich and Riley</b>." },
+                  { h: "New harmonies", html: "20th-century composers stretched harmony: <b>dissonance</b> used freely, <b>clusters</b> (notes bunched together), <b>bitonality</b> (two keys at once), <b>atonality</b> (no key) and modes or folk scales.",
+                    play: [{ label: "Dissonant chord", seq: "[C3,F#3,B3,F4,Bb4]/3", timbre: "strings" }, { label: "Cluster", seq: "[C4,C#4,D4,D#4,E4]/2" }] },
+                  { h: "Folk influences", html: "Copland used American folk tunes and wide open intervals (4ths and 5ths) to create an 'American' sound. Kodály and Bartók collected Hungarian folk songs and used their <b>modes</b>, <b>irregular rhythms</b> and <b>changing time signatures</b>.",
+                    play: { label: "Open 5ths", seq: "[C3,G3,D4]/2 [F3,C4,G4]/2 [C3,G3,D4,A4]/3", timbre: "brass", bpm: 70 } },
+                  { h: "Minimalism", html: "Minimalist music (from the 1960s) uses short <b>repeated cells</b>, slowly changing over time. Listen for <b>ostinato</b>, <b>layering</b>, <b>phasing</b> (two parts drifting out of sync), <b>note addition</b>, and steady pulse with simple diatonic harmony.",
+                    play: { label: "Minimalist loop", voices: ["E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25",
+                      "r/2 C#5/0.25 B4/0.25 r/0.5 r/1 C#5/0.25 B4/0.25 F#4/0.25 r/0.25 r/1 C#5/0.25 B4/0.25 F#4/0.25 A4/0.25"], timbre: "piano", bpm: 132 } }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Short repeated patterns that slowly change are typical of…", options: ["Minimalism", "Baroque opera", "Romantic symphonies", "Blues"], answer: 0, explain: "Minimalism builds music from repeated cells that change gradually." },
+              { type: "mc", q: "Two identical parts gradually drifting out of sync is called…", options: ["Phasing", "Panning", "Canon", "Hemiola"], answer: 0, explain: "Phasing – a technique made famous by Steve Reich." },
+              { type: "mc", q: "Music with no key centre is…", options: ["Atonal", "Diatonic", "Modal", "Pentatonic"], answer: 0, explain: "Atonal = no tonic/key." },
+              { type: "mc", q: "Which composers collected Hungarian folk music?", options: ["Kodály and Bartók", "Reich and Riley", "Haydn and Mozart", "Britten and Tavener"], answer: 0, explain: "Kodály and Bartók collected and used Hungarian folk songs." },
+              { type: "short", q: "What is the name for a chord made of notes next to each other, bunched together?", accept: ["cluster", "a cluster", "note cluster", "tone cluster"], explain: "A (tone) cluster." },
+              { type: "mc", q: "Which composer is American?", options: ["Copland", "Britten", "Kodály", "Tavener"], answer: 0, explain: "Aaron Copland – known for an 'American' sound." }
+            ]
+          },
+          { id: "aos4-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+        ]
+      }
+    ],
+
+    /* ----------------------------------------------------------------------
+       STUDY PIECES – one guide per area of study.
+       Replace the placeholder set works with the current AQA study pieces.
+       ---------------------------------------------------------------------- */
+    studyPieces: {
+      aos1: {
+        intro: "Music from the Baroque, Classical and Romantic periods. You will study one set work in depth and need to recognise features of the wider strands.",
+        setWorks: [
+          { title: "[Set work title]", composer: "[Composer]", year: "[Year]", movement: "[Movement]", notes: "Add the key facts here: instrumentation, structure, key, tonality, melody, harmony, texture and any context your teacher gives you.", links: [] }
+        ],
+        keyFeatures: [
+          "Baroque: basso continuo, terraced dynamics, ornamentation, sequences, ritornello form",
+          "Classical: balanced phrases, Alberti bass, homophonic texture, sonata form",
+          "Romantic: large orchestra, chromatic harmony, rubato, wide dynamic range, programme music",
+          "Vocabulary: concerto, soloist, tutti, cadenza, recitative, aria, chorus"
+        ],
+        links: [
+          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
+          { label: "Search: Baroque concerto listening", url: "https://www.youtube.com/results?search_query=baroque+solo+concerto" },
+          { label: "Search: Haydn London symphonies", url: "https://www.youtube.com/results?search_query=haydn+london+symphony" },
+          { label: "Search: Chopin nocturne", url: "https://www.youtube.com/results?search_query=chopin+nocturne" }
+        ]
+      },
+      aos2: {
+        intro: "Popular music from Broadway, rock, film and game soundtracks, and modern pop.",
+        setWorks: [
+          { title: "[Set work title]", composer: "[Artist / composer]", year: "[Year]", movement: "[Songs or tracks]", notes: "Add structure, instrumentation, vocal techniques, music technology, harmony and context.", links: [] }
+        ],
+        keyFeatures: [
+          "Verse–chorus structure, hooks, riffs, middle 8",
+          "Rock band line-up, backbeat, guitar effects",
+          "Music technology: reverb, panning, looping, sampling, synths",
+          "Film and game music: leitmotifs, mood, adaptive loops"
+        ],
+        links: [
+          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
+          { label: "Search: 1970s rock classics", url: "https://www.youtube.com/results?search_query=1970s+rock+classics" },
+          { label: "Search: video game orchestral soundtrack", url: "https://www.youtube.com/results?search_query=video+game+orchestral+soundtrack" }
+        ]
+      },
+      aos3: {
+        intro: "Blues, fusion with African and Caribbean music, contemporary Latin music and contemporary British folk.",
+        setWorks: [
+          { title: "[Set work title]", composer: "[Artist]", year: "[Year]", movement: "[Tracks]", notes: "Add instruments, rhythms, structure, scales/modes, texture and cultural context.", links: [] }
+        ],
+        keyFeatures: [
+          "Blues: 12-bar blues, blue notes, call and response, swing, improvisation",
+          "African/Caribbean: polyrhythm, syncopation, call and response, djembe, steel pans",
+          "Latin: clave, syncopated rhythms, brass sections, Latin percussion",
+          "Folk: modes, drones, strophic songs, fiddle, accordion, jigs and reels"
+        ],
+        links: [
+          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
+          { label: "Search: Delta blues 1930s", url: "https://www.youtube.com/results?search_query=delta+blues+1930s" },
+          { label: "Search: salsa clave explained", url: "https://www.youtube.com/results?search_query=salsa+clave+explained" }
+        ]
+      },
+      aos4: {
+        intro: "Orchestral, British and minimalist music written since 1910.",
+        setWorks: [
+          { title: "[Set work title]", composer: "[Composer]", year: "[Year]", movement: "[Movement]", notes: "Add orchestration, harmony, rhythm, structure, techniques and context.", links: [] }
+        ],
+        keyFeatures: [
+          "Dissonance, clusters, bitonality and atonality",
+          "Folk influences, modes and irregular metres (Kodály, Bartók, Copland)",
+          "Minimalism: repetition, layering, phasing, note addition",
+          "Large and varied orchestration with unusual percussion"
+        ],
+        links: [
+          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
+          { label: "Search: Copland Appalachian Spring", url: "https://www.youtube.com/results?search_query=copland+appalachian+spring" },
+          { label: "Search: Steve Reich minimalism", url: "https://www.youtube.com/results?search_query=steve+reich+minimalism" }
+        ]
+      }
+    },
+
+    /* ----------------------------------------------------------------------
+       GLOSSARY
+       ---------------------------------------------------------------------- */
+    glossary: [
+      { term: "A cappella", def: "Singing without instrumental accompaniment." },
+      { term: "A tempo", def: "Return to the original speed." },
+      { term: "Accelerando", def: "Gradually getting faster." },
+      { term: "Accent", def: "Emphasis on a note, shown by >." },
+      { term: "Alberti bass", def: "A broken-chord accompaniment pattern (low–high–middle–high), typical of the Classical period." },
+      { term: "Anacrusis", def: "An upbeat: note(s) before the first strong beat of the first full bar." },
+      { term: "Arco", def: "Played with the bow (string instruments)." },
+      { term: "Arpeggio", def: "The notes of a chord played one after another." },
+      { term: "Atonal", def: "Music with no key or tonal centre." },
+      { term: "Basso continuo", def: "Baroque accompaniment of a keyboard (harpsichord/organ) and a bass instrument playing the bass line and chords." },
+      { term: "Binary form", def: "A two-part structure: AB, each section often repeated." },
+      { term: "Blue notes", def: "Flattened 3rd, 5th and 7th notes of the scale, used in blues and jazz." },
+      { term: "Cadence", def: "Two chords at the end of a phrase – perfect, plagal, imperfect or interrupted." },
+      { term: "Call and response", def: "A phrase from a leader answered by a group or another instrument." },
+      { term: "Canon", def: "Strict imitation, where one part exactly copies another after a delay (like a round)." },
+      { term: "Chromatic", def: "Moving in semitones, or using notes outside the key." },
+      { term: "Cluster", def: "A chord of notes next to each other, e.g. C, C♯, D, D♯." },
+      { term: "Coda", def: "An ending section of a piece." },
+      { term: "Compound time", def: "Time signature where each beat divides into three, e.g. 6/8, 9/8, 12/8." },
+      { term: "Concerto", def: "A piece for a soloist (or soloists) and orchestra." },
+      { term: "Conjunct", def: "A melody that moves by step." },
+      { term: "Contrapuntal", def: "Another word for polyphonic: independent melodies combined." },
+      { term: "Crescendo", def: "Gradually getting louder." },
+      { term: "Diatonic", def: "Using only the notes of the key." },
+      { term: "Diminuendo", def: "Gradually getting quieter (also decrescendo)." },
+      { term: "Disjunct", def: "A melody that moves by leaps." },
+      { term: "Dissonance", def: "Notes that clash, creating tension." },
+      { term: "Dominant", def: "The 5th note of a scale, or the chord built on it (V)." },
+      { term: "Drone", def: "A long sustained note or notes, often tonic and dominant together." },
+      { term: "Dynamics", def: "How loud or quiet the music is." },
+      { term: "Fugue", def: "A contrapuntal piece built on a subject that enters in imitation in each voice." },
+      { term: "Glissando", def: "A slide between notes." },
+      { term: "Hemiola", def: "Two bars of triple time sounding like three bars of duple time." },
+      { term: "Homophonic", def: "Texture of melody with chords, or parts moving in the same rhythm." },
+      { term: "Hook", def: "The catchy, memorable part of a pop song." },
+      { term: "Imitation", def: "One part copying a phrase previously played by another." },
+      { term: "Interval", def: "The distance between two notes." },
+      { term: "Legato", def: "Smooth and joined." },
+      { term: "Leitmotif", def: "A short musical idea representing a character, place or idea (film, opera, games)." },
+      { term: "Melisma", def: "Several notes sung to one syllable." },
+      { term: "Minimalism", def: "A style built from short repeated patterns that change gradually." },
+      { term: "Modulation", def: "Changing key during a piece." },
+      { term: "Monophonic", def: "A single unaccompanied melody line." },
+      { term: "Ornament", def: "A decoration of a melody, e.g. trill, mordent, turn, appoggiatura." },
+      { term: "Ostinato", def: "A short pattern repeated many times." },
+      { term: "Panning", def: "Placing sounds between the left and right speakers." },
+      { term: "Pedal", def: "A note sustained or repeated, usually in the bass, while the harmony changes." },
+      { term: "Pentatonic", def: "A five-note scale, e.g. C D E G A." },
+      { term: "Phasing", def: "Two identical parts gradually moving out of sync (minimalism)." },
+      { term: "Pizzicato", def: "Plucking the strings of a string instrument." },
+      { term: "Polyphonic", def: "Texture of two or more independent melodies at once." },
+      { term: "Polyrhythm", def: "Two or more different rhythms played at the same time." },
+      { term: "Programme music", def: "Instrumental music that tells a story or describes a scene." },
+      { term: "Rallentando", def: "Gradually getting slower (also ritardando)." },
+      { term: "Riff", def: "A short repeated pattern in pop, rock or jazz." },
+      { term: "Ritornello", def: "A recurring orchestral section in a Baroque concerto." },
+      { term: "Rondo", def: "A structure where a main theme returns between contrasting sections: ABACA." },
+      { term: "Rubato", def: "Flexible tempo, pushing and pulling for expression." },
+      { term: "Sampling", def: "Recording a sound and reusing it in a new piece." },
+      { term: "Sequence", def: "A melodic or harmonic phrase repeated at a higher or lower pitch." },
+      { term: "Sforzando", def: "A sudden, strong accent (sfz)." },
+      { term: "Simple time", def: "Time signature where each beat divides into two, e.g. 2/4, 3/4, 4/4." },
+      { term: "Sonata form", def: "A Classical structure: exposition, development, recapitulation." },
+      { term: "Staccato", def: "Short and detached." },
+      { term: "Strophic", def: "A song where each verse uses the same music." },
+      { term: "Syllabic", def: "One note per syllable." },
+      { term: "Syncopation", def: "Accenting notes off the beat." },
+      { term: "Tempo", def: "The speed of the music." },
+      { term: "Ternary form", def: "A three-part structure: ABA." },
+      { term: "Terraced dynamics", def: "Sudden changes between loud and soft (Baroque)." },
+      { term: "Texture", def: "How layers of sound are combined." },
+      { term: "Through-composed", def: "A song with different music for each verse." },
+      { term: "Tierce de Picardie", def: "A major chord at the end of a minor-key piece." },
+      { term: "Timbre", def: "The tone colour of a sound." },
+      { term: "Tonic", def: "The first note of a scale – the home note." },
+      { term: "Tremolo", def: "Rapid repetition of a note, or rapid alternation between two notes." },
+      { term: "Trill", def: "An ornament: rapid alternation between a note and the note above." },
+      { term: "Tutti", def: "Everyone plays." },
+      { term: "Unison", def: "Everyone playing or singing the same notes." },
+      { term: "Verse–chorus", def: "Song structure alternating verses (changing lyrics) and choruses (repeated lyrics)." },
+      { term: "Vibrato", def: "A slight, rapid wobble in pitch to enrich the tone." },
+      { term: "Word painting", def: "Music that reflects the meaning of the words, e.g. a rising melody on 'heaven'." }
+    ]
+  }
+
+  /* To add a new course, add another pack here, e.g.
+  ,"alevel-aqa-7272": { id: "alevel-aqa-7272", title: "A-level Music", board: "AQA", code: "7272", paths: [...], studyPieces: {...}, glossary: [...] }
+  */
+};
+
+/* =========================================================================
+   ███  APP LOGIC  ███
+   Nothing below this line contains course content. Sections:
+     1. Utilities
+     2. Music  – parses MUSIC strings (shared by audio + notation)
+     3. AudioEngine – Web Audio synth (no audio files)
+     4. Notation – SVG stave renderer
+     5. ProgressStore – persistence adapter (localStorage today; swap for
+        an API client later to add accounts / teacher dashboards)
+     6. App state, points, streaks, badges
+     7. Router + screens
+   ========================================================================= */
+
+/* ---------------------------------------------------------------------------
+   1. UTILITIES
+   --------------------------------------------------------------------------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function daysBetween(a, b) {
+  const [y1, m1, d1] = a.split("-").map(Number), [y2, m2, d2] = b.split("-").map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+}
+/* Normalise a typed answer so "Crescendo!", " crescendo " and "CRESC." compare sensibly. */
+const normalise = s => String(s).toLowerCase().replace(/♯/g, "#").replace(/♭/g, "b").replace(/[^a-z0-9#\s]/g, "").replace(/\s+/g, " ").trim();
+
+/* ---------------------------------------------------------------------------
+   2. MUSIC – the shared music string parser
+   --------------------------------------------------------------------------- */
+const Music = (() => {
+  const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+  const NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+
+  function parsePitch(s) {
+    const m = /^([A-G])(##|#|bb|b)?(-?\d)$/.exec(s.trim());
+    if (!m) throw new Error("Bad note name: " + s);
+    const acc = { "#": 1, "##": 2, "b": -1, "bb": -2 }[m[2]] || 0;
+    const oct = Number(m[3]);
+    return { letter: m[1], acc, oct, midi: 12 * (oct + 1) + PC[m[1]] + acc, step: oct * 7 + STEP[m[1]] };
+  }
+  const midiToName = m => NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+  const transpose = (name, semis) => midiToName(parsePitch(name).midi + semis);
+
+  /* Returns a list of events: {bar} | {beats, vel, rest|perc|pitches} */
+  function parse(seq) {
+    const events = [];
+    for (const tok of String(seq).trim().split(/\s+/)) {
+      if (!tok) continue;
+      if (tok === "|") { events.push({ bar: true }); continue; }
+      const m = /^(.+?)\/([\d.]+)(?:@([\d.]+))?$/.exec(tok);
+      if (!m) throw new Error("Bad music token: " + tok);
+      const [, head, beats, vel] = m;
+      const ev = { beats: parseFloat(beats), vel: vel === undefined ? 0.7 : parseFloat(vel) };
+      if (head === "r") ev.rest = true;
+      else if (head === "x" || head === "X") { ev.perc = true; if (head === "X") ev.vel = 1; }
+      else if (head === "c") { ev.perc = true; ev.click = true; ev.vel = 0.35; }   // count-in tick
+      else if (head.startsWith("[")) ev.pitches = head.slice(1, -1).split(",").map(parsePitch);
+      else ev.pitches = [parsePitch(head)];
+      events.push(ev);
+    }
+    return events;
+  }
+  return { parse, parsePitch, midiToName, transpose };
+})();
+
+/* ---------------------------------------------------------------------------
+   3. AUDIO ENGINE – small subtractive/additive synth on the Web Audio API
+   --------------------------------------------------------------------------- */
+const AudioEngine = (() => {
+  let ctx = null, master = null, current = null;
+  let enabled = true;
+
+  /* Timbre recipes: waves = [type, frequency ratio, level]. */
+  const TIMBRES = {
+    piano:       { waves: [["triangle", 1, 1], ["sine", 2, 0.35], ["sine", 3, 0.1]], attack: 0.005, sustain: 0.18, decay: 0.45, release: 0.25 },
+    harpsichord: { waves: [["sawtooth", 1, 0.55], ["square", 2, 0.12]], filter: 4200, attack: 0.002, sustain: 0.05, decay: 0.3, release: 0.12 },
+    pluck:       { waves: [["triangle", 1, 1], ["sine", 2, 0.25]], attack: 0.003, sustain: 0, decay: 0.2, release: 0.08 },
+    strings:     { waves: [["sawtooth", 1, 0.5], ["sawtooth", 1.004, 0.4]], filter: 2200, attack: 0.09, sustain: 0.85, decay: 0.2, release: 0.25, vibrato: [5.5, 0.004, 0.2] },
+    flute:       { waves: [["sine", 1, 1], ["sine", 2, 0.12], ["triangle", 1, 0.15]], attack: 0.06, sustain: 0.9, decay: 0.2, release: 0.15, vibrato: [5, 0.005, 0.15] },
+    clarinet:    { waves: [["square", 1, 0.55], ["sine", 1, 0.3]], filter: 1700, attack: 0.03, sustain: 0.9, decay: 0.1, release: 0.1 },
+    brass:       { waves: [["sawtooth", 1, 0.75]], filter: 2600, attack: 0.04, sustain: 0.85, decay: 0.15, release: 0.12 },
+    organ:       { waves: [["sine", 1, 0.8], ["sine", 2, 0.45], ["sine", 3, 0.25], ["sine", 4, 0.15]], attack: 0.01, sustain: 1, decay: 0.1, release: 0.08 },
+    bass:        { waves: [["triangle", 1, 1], ["sawtooth", 1, 0.3]], filter: 900, attack: 0.005, sustain: 0.5, decay: 0.3, release: 0.1 }
+  };
+
+  function init() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.55;
+      const comp = ctx.createDynamicsCompressor();
+      master.connect(comp); comp.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return true;
+  }
+  const freq = midi => 440 * Math.pow(2, (midi - 69) / 12);
+
+  function tone(out, t, dur, midi, vel, timbreName) {
+    const tb = TIMBRES[timbreName] || TIMBRES.piano;
+    const f = freq(midi);
+    const g = ctx.createGain();
+    let dest = g;
+    if (tb.filter) { const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = tb.filter; lp.connect(g); dest = lp; }
+    g.connect(out);
+    const peak = 0.22 * vel;
+    const attack = Math.min(tb.attack, dur * 0.3);
+    const end = t + Math.max(dur * 0.92, 0.03);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + attack);
+    g.gain.setTargetAtTime(peak * tb.sustain + 0.0001, t + attack, tb.decay / 3);
+    g.gain.setTargetAtTime(0.0001, end, tb.release / 3);
+    const stopAt = end + tb.release + 0.2;
+    tb.waves.forEach(([type, ratio, level]) => {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = f * ratio;
+      const lg = ctx.createGain(); lg.gain.value = level;
+      o.connect(lg); lg.connect(dest);
+      if (tb.vibrato) {
+        const [rate, depth, delay] = tb.vibrato;
+        const lfo = ctx.createOscillator(); lfo.frequency.value = rate;
+        const lfoGain = ctx.createGain(); lfoGain.gain.setValueAtTime(0, t); lfoGain.gain.linearRampToValueAtTime(f * ratio * depth, t + delay + 0.1);
+        lfo.connect(lfoGain); lfoGain.connect(o.frequency);
+        lfo.start(t); lfo.stop(stopAt);
+      }
+      o.start(t); o.stop(stopAt);
+    });
+  }
+
+  /* Woodblock-style percussion hit (x / X) or count-in tick (c). */
+  function perc(out, t, vel, click) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(click ? 1900 : 1050, t);
+    o.frequency.exponentialRampToValueAtTime(click ? 1600 : 650, t + 0.06);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.6 * vel, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    o.connect(g); g.connect(out);
+    o.start(t); o.stop(t + 0.15);
+  }
+
+  /* Play a PLAY spec: {seq | voices, bpm, bpmEnd, timbre}. onEnd fires when finished or stopped. */
+  function play(spec, onEnd) {
+    stop();
+    if (!enabled) { onEnd && onEnd(); return false; }
+    if (!init()) { onEnd && onEnd(); return false; }
+    const voices = (spec.voices || [spec.seq]).map(Music.parse);
+    const bpm = spec.bpm || 100, bpmEnd = spec.bpmEnd || bpm;
+    const totalBeats = Math.max(...voices.map(v => v.reduce((s, e) => s + (e.beats || 0), 0)));
+    const t0 = ctx.currentTime + 0.06;
+    // Linear tempo change (for accelerando/rallentando demos): integrate 60/bpm(b) over beats.
+    const k = totalBeats > 0 ? (bpmEnd - bpm) / totalBeats : 0;
+    const timeAt = b => t0 + (Math.abs(k) < 1e-9 ? 60 * b / bpm : (60 / k) * Math.log((bpm + k * b) / bpm));
+    const out = ctx.createGain(); out.connect(master);
+    voices.forEach(events => {
+      let beat = 0;
+      events.forEach(ev => {
+        if (ev.bar) return;
+        const t = timeAt(beat), d = timeAt(beat + ev.beats) - t;
+        if (ev.perc) perc(out, t, ev.vel, ev.click);
+        else if (ev.pitches) {
+          const v = ev.vel / Math.sqrt(ev.pitches.length);
+          ev.pitches.forEach(p => tone(out, t, d, p.midi, v, spec.timbre));
+        }
+        beat += ev.beats;
+      });
+    });
+    const endTime = timeAt(totalBeats) + 0.35;
+    current = { out, onEnd, timer: setTimeout(() => finish(), (endTime - ctx.currentTime) * 1000) };
+    return true;
+  }
+  function finish() {
+    if (!current) return;
+    const c = current; current = null;
+    clearTimeout(c.timer);
+    try {
+      c.out.gain.setTargetAtTime(0, ctx.currentTime, 0.02);
+      setTimeout(() => c.out.disconnect(), 200);
+    } catch (e) { /* already gone */ }
+    c.onEnd && c.onEnd();
+  }
+  function stop() { finish(); }
+  return { play, stop, set enabled(v) { enabled = v; if (!v) stop(); }, get enabled() { return enabled; } };
+})();
+
+/* ---------------------------------------------------------------------------
+   4. NOTATION – draws a NOTATION spec as SVG
+   --------------------------------------------------------------------------- */
+const Notation = (() => {
+  const LG = 10;                 // distance between stave lines
+  const TOP = 30, BOT = TOP + 4 * LG;
+  const INK = "#1f1b3a", PAPER = "#fffdf6";
+  const REF = { treble: 30, bass: 18 };   // diatonic step of the bottom line: E4 / G2
+  const SHARP_STEPS = [38, 35, 39, 36, 33, 37, 34], FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31]; // treble positions
+  const SHARP_ORDER = "FCGDAEB", FLAT_ORDER = "BEADGCF";
+  const GLYPH = { "1": "♯", "-1": "♭", "0": "♮", "2": "♯♯", "-2": "♭♭" };
+
+  function durInfo(b) {
+    const table = [[4, "w", 0, false], [3, "h", 0, true], [2, "h", 0, false], [1.5, "q", 0, true], [1, "q", 0, false],
+                   [0.75, "q", 1, true], [0.5, "q", 1, false], [0.25, "q", 2, false], [0.125, "q", 3, false]];
+    let best = table[0], diff = Infinity;
+    for (const r of table) { const d = Math.abs(r[0] - b); if (d < diff) { diff = d; best = r; } }
+    return { head: best[1], flags: best[2], dot: best[3] };
+  }
+  const acc = (x, y, a) => `<text x="${x}" y="${y + 7}" font-size="24" font-family="'Segoe UI Symbol','Apple Symbols','DejaVu Sans',sans-serif" text-anchor="middle" fill="${INK}">${GLYPH[String(a)]}</text>`;
+
+  function clef(kind, x) {
+    if (kind === "bass") {
+      return `<g transform="translate(${x + 2},${TOP})" fill="${INK}" stroke="${INK}" stroke-linecap="round">
+        <path d="M3 10 C3 2 19 -1 21 11 C22 24 11 33 1 39" fill="none" stroke-width="2.8"/>
+        <circle cx="5" cy="10" r="3.8" stroke="none"/><circle cx="27" cy="5" r="1.9" stroke="none"/><circle cx="27" cy="15" r="1.9" stroke="none"/></g>`;
+    }
+    return `<g transform="translate(${x + 3},${TOP})" fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 52 C11 40 13 14 12 2 C11 -8 17 -13 18 -5 C19 3 5 12 3 24 C1 34 9 41 15 38 C21 35 21 26 14 25 C8 24 6 30 9 33" stroke-width="2.4"/>
+      <path d="M9 52 C9 57 3 58 3 54" stroke-width="2.2"/><circle cx="4.6" cy="53.4" r="2.8" fill="${INK}" stroke="none"/></g>`;
+  }
+  function head(x, y, type) {
+    if (type === "w") return `<ellipse cx="${x}" cy="${y}" rx="7.4" ry="4.8" fill="${INK}"/><ellipse cx="${x}" cy="${y}" rx="3" ry="2.9" transform="rotate(50 ${x} ${y})" fill="${PAPER}"/>`;
+    const filled = `<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${y})" fill="${INK}"/>`;
+    if (type === "h") return filled + `<ellipse cx="${x}" cy="${y}" rx="4.4" ry="1.9" transform="rotate(-30 ${x} ${y})" fill="${PAPER}"/>`;
+    return filled;
+  }
+  function rest(x, d, beats) {
+    let s;
+    if (beats >= 4) s = `<rect x="${x - 6}" y="${TOP + LG}" width="12" height="5" fill="${INK}"/>`;
+    else if (beats >= 2) s = `<rect x="${x - 6}" y="${TOP + 2 * LG - 5}" width="12" height="5" fill="${INK}"/>`;
+    else if (beats >= 1) s = `<path d="M${x - 3} ${TOP + 8} l6 8 l-6 6 l6 7 c-5 -2 -8 2 -3 6" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    else {
+      const n = beats >= 0.5 ? 1 : 2;
+      s = "";
+      for (let i = 0; i < n; i++) s += `<circle cx="${x - 3 - i * 2}" cy="${TOP + 15 + i * 8}" r="2.6" fill="${INK}"/><path d="M${x - 3 - i * 2} ${TOP + 16 + i * 8} q4 2 7 -2" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+      s += `<line x1="${x + 4}" y1="${TOP + 14}" x2="${x - 2}" y2="${TOP + 32 + (n - 1) * 6}" stroke="${INK}" stroke-width="1.6"/>`;
+    }
+    if (d.dot) s += `<circle cx="${x + 10}" cy="${TOP + LG * 1.5}" r="1.9" fill="${INK}"/>`;
+    return s;
+  }
+
+  function render(spec) {
+    const clefName = spec.clef || "treble";
+    const perc = clefName === "perc";
+    const ref = REF[clefName] ?? 30;
+    const yOf = step => perc ? TOP + 2 * LG : BOT - (step - ref) * LG / 2;
+    const key = perc ? 0 : (spec.key || 0);
+    const keyAlter = {};
+    for (let i = 0; i < Math.abs(key); i++) keyAlter[(key > 0 ? SHARP_ORDER : FLAT_ORDER)[i]] = key > 0 ? 1 : -1;
+    const accToShow = p => { const k = keyAlter[p.letter] || 0; return p.acc === k ? null : p.acc; };
+    const events = Music.parse(spec.seq);
+    const labels = spec.labels || [];
+    const parts = [];
+    let x = 6;
+
+    // Clef
+    if (perc) { parts.push(`<rect x="${x + 6}" y="${TOP + LG}" width="3.5" height="${2 * LG}" fill="${INK}"/><rect x="${x + 13}" y="${TOP + LG}" width="3.5" height="${2 * LG}" fill="${INK}"/>`); x += 28; }
+    else { parts.push(clef(clefName, x)); x += 36; }
+    // Key signature
+    if (key) {
+      const steps = key > 0 ? SHARP_STEPS : FLAT_STEPS, off = clefName === "bass" ? -14 : 0;
+      for (let i = 0; i < Math.abs(key); i++) parts.push(acc(x + 5 + i * 9, yOf(steps[i] + off), key > 0 ? 1 : -1));
+      x += Math.abs(key) * 9 + 6;
+    }
+    // Time signature
+    if (spec.time) {
+      const [a, b] = spec.time.split("/");
+      const ts = `font-size="22" font-weight="700" font-family="Georgia,'Times New Roman',serif" text-anchor="middle" fill="${INK}"`;
+      parts.push(`<text x="${x + 10}" y="${TOP + 2 * LG - 2}" ${ts}>${a}</text><text x="${x + 10}" y="${TOP + 4 * LG - 2}" ${ts}>${b}</text>`);
+      x += 26;
+    }
+    x += 6;
+
+    let noteIdx = 0;
+    for (const ev of events) {
+      if (ev.bar) { x += 2; parts.push(`<line x1="${x}" y1="${perc ? TOP + LG : TOP}" x2="${x}" y2="${perc ? TOP + 3 * LG : BOT}" stroke="${INK}" stroke-width="1.3"/>`); x += 14; continue; }
+      const label = labels[noteIdx++] || "";
+      const d = durInfo(ev.beats);
+      const hasAcc = ev.pitches && ev.pitches.some(p => accToShow(p) !== null);
+      const accW = hasAcc ? 12 : 0;
+      const w = Math.max(22 + 18 * Math.sqrt(ev.beats), label.length * 6.4 + 10);
+      const nx = x + accW + 10;
+
+      if (ev.rest) parts.push(rest(nx, d, ev.beats));
+      else {
+        const pitches = ev.perc ? [{ step: ref + 4, acc: 0, letter: "B" }] : ev.pitches.slice().sort((a, b) => a.step - b.step);
+        const steps = pitches.map(p => p.step);
+        const minS = steps[0], maxS = steps[steps.length - 1];
+        // Ledger lines
+        if (!perc) {
+          for (let s = ref - 2; s >= minS; s -= 2) parts.push(`<line x1="${nx - 10}" x2="${nx + 10}" y1="${yOf(s)}" y2="${yOf(s)}" stroke="${INK}" stroke-width="1.3"/>`);
+          for (let s = ref + 10; s <= maxS; s += 2) parts.push(`<line x1="${nx - 10}" x2="${nx + 10}" y1="${yOf(s)}" y2="${yOf(s)}" stroke="${INK}" stroke-width="1.3"/>`);
+        }
+        // Heads (+ accidentals, dots); adjacent seconds get nudged sideways
+        let prevStep = -99, prevShift = false;
+        pitches.forEach(p => {
+          const shift = !prevShift && p.step - prevStep === 1;
+          prevShift = shift; prevStep = p.step;
+          const hx = nx + (shift ? 12 : 0), y = yOf(p.step);
+          const a = perc ? null : accToShow(p);
+          if (a !== null) parts.push(acc(nx - 15, y, a));
+          parts.push(head(hx, y, d.head));
+          if (d.dot) { const onLine = (((p.step - ref) % 2) + 2) % 2 === 0; parts.push(`<circle cx="${hx + 11}" cy="${y - (onLine ? LG / 2 : 0)}" r="1.9" fill="${INK}"/>`); }
+        });
+        // Stem + flags
+        if (d.head !== "w") {
+          const mid = ref + 4;
+          const down = !perc && (minS + maxS) / 2 >= mid;
+          let sx, y1, y2;
+          if (down) { sx = nx - 5.6; y1 = yOf(maxS); y2 = Math.max(yOf(minS) + 34, yOf(mid)); }
+          else { sx = nx + 5.6; y1 = yOf(minS); y2 = Math.min(yOf(maxS) - 34, yOf(mid)); }
+          parts.push(`<line x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}" stroke="${INK}" stroke-width="1.5"/>`);
+          for (let f = 0; f < d.flags; f++) {
+            parts.push(down
+              ? `<path d="M${sx} ${y2 - f * 7} c0 -6 9 -8 8 -19" fill="none" stroke="${INK}" stroke-width="2.2"/>`
+              : `<path d="M${sx} ${y2 + f * 7} c0 6 9 8 8 19" fill="none" stroke="${INK}" stroke-width="2.2"/>`);
+          }
+        }
+      }
+      if (label) parts.push(`<text x="${nx}" y="${BOT + 38}" font-size="11.5" font-weight="700" font-family="Nunito,system-ui,sans-serif" text-anchor="middle" fill="#5f5a7a">${esc(label)}</text>`);
+      x += accW + w;
+    }
+    // Final double bar when a time signature is shown
+    if (spec.time) {
+      const t = perc ? TOP + LG : TOP, b = perc ? TOP + 3 * LG : BOT;
+      parts.push(`<line x1="${x}" x2="${x}" y1="${t}" y2="${b}" stroke="${INK}" stroke-width="1.3"/><rect x="${x + 4}" y="${t}" width="4" height="${b - t}" fill="${INK}"/>`);
+      x += 10;
+    }
+    const width = Math.round(x + 8);
+    const height = labels.length ? BOT + 48 : BOT + 30;
+    let staff = "";
+    if (perc) staff = `<line x1="0" x2="${width}" y1="${TOP + 2 * LG}" y2="${TOP + 2 * LG}" stroke="${INK}" stroke-width="1.2"/>`;
+    else for (let i = 0; i < 5; i++) staff += `<line x1="0" x2="${width}" y1="${TOP + i * LG}" y2="${TOP + i * LG}" stroke="${INK}" stroke-width="1.1"/>`;
+    return `<svg viewBox="0 0 ${width} ${height}" width="${Math.round(width * 1.35)}" role="img" aria-label="Music notation" xmlns="http://www.w3.org/2000/svg">${staff}${parts.join("")}</svg>`;
+  }
+  return { render };
+})();
+
+/* ---------------------------------------------------------------------------
+   5. PROGRESS STORE – the only place that touches storage.
+   To move to a hosted app, replace these three methods with API calls
+   (e.g. GET/PUT /api/progress) – the rest of the app is unchanged.
+   --------------------------------------------------------------------------- */
+const ProgressStore = {
+  KEY: "noteworthy.progress.v1",
+  load() { try { const raw = localStorage.getItem(this.KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } },
+  save(state) { try { localStorage.setItem(this.KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ } },
+  clear() { try { localStorage.removeItem(this.KEY); } catch (e) { /* ignore */ } }
+};
+
+/* ---------------------------------------------------------------------------
+   6. APP STATE, POINTS, STREAKS, BADGES
+   --------------------------------------------------------------------------- */
+const POINTS = { lesson: 20, lessonReview: 5, correct: 10, perfectBonus: 50, ear: 5 };
+const PASS_MARK = 70;   // quiz % needed to complete a topic
+
+function defaultState() {
+  return {
+    version: 1,
+    profile: { name: "", sound: true, courseId: Object.keys(COURSE_PACKS)[0], unlockAll: false },
+    streak: { count: 0, last: null, best: 0 },
+    courses: {}   // per-course progress, keyed by pack id
+  };
+}
+let state = (() => {
+  const saved = ProgressStore.load(), base = defaultState();
+  if (!saved) return base;
+  return { ...base, ...saved, profile: { ...base.profile, ...saved.profile }, streak: { ...base.streak, ...saved.streak }, courses: saved.courses || {} };
+})();
+const save = () => ProgressStore.save(state);
+
+/* Progress for the current course (created on demand). */
+function CP() {
+  const id = state.profile.courseId;
+  if (!state.courses[id]) state.courses[id] = { points: 0, lessons: {}, quizzes: {}, questions: {}, ear: {}, badges: {} };
+  return state.courses[id];
+}
+
+/* Current pack + lookup index */
+let pack, index;
+function loadPack(id) {
+  if (!COURSE_PACKS[id]) id = Object.keys(COURSE_PACKS)[0];
+  state.profile.courseId = id;
+  pack = COURSE_PACKS[id];
+  const topics = {}, lessons = {};
+  pack.paths.forEach(path => path.topics.forEach((topic, ti) => {
+    (topic.questions || []).forEach((q, qi) => { if (!q.id) q.id = `${topic.id}-q${qi + 1}`; });
+    topics[topic.id] = { topic, path, ti };
+    (topic.lessons || []).forEach((lesson, li) => { lessons[lesson.id] = { lesson, topic, path, li }; });
+  }));
+  index = { topics, lessons };
+}
+
+function topicStats(topic) {
+  const cp = CP();
+  const total = topic.lessons.length;
+  const done = topic.lessons.filter(l => cp.lessons[l.id]).length;
+  const quiz = cp.quizzes[topic.id];
+  const best = quiz ? quiz.best : 0;
+  const hasQuiz = topic.questions.length > 0;
+  const quizPassed = !hasQuiz || best >= PASS_MARK;
+  const completed = !topic.comingSoon && total + topic.questions.length > 0 && done === total && quizPassed;
+  const started = done > 0 || !!quiz;
+  const pct = Math.round(100 * (done + (hasQuiz && quizPassed ? 1 : 0)) / Math.max(1, total + (hasQuiz ? 1 : 0)));
+  // Accuracy across every question ever answered in this topic
+  let c = 0, a = 0;
+  topic.questions.forEach(q => { const r = cp.questions[q.id]; if (r) { c += r.c; a += r.a; } });
+  return { total, done, best, completed, started, pct, accuracy: a ? Math.round(100 * c / a) : null, answered: a };
+}
+function isUnlocked(path, ti) {
+  const topic = path.topics[ti];
+  if (topic.comingSoon) return false;
+  if (state.profile.unlockAll || ti === 0) return true;
+  return topicStats(path.topics[ti - 1]).completed;
+}
+
+function touchStreak() {
+  const t = todayStr(), s = state.streak;
+  if (s.last === t) return;
+  s.count = s.last && daysBetween(s.last, t) === 1 ? s.count + 1 : 1;
+  s.last = t;
+  s.best = Math.max(s.best || 0, s.count);
+}
+const currentStreak = () => (state.streak.last && daysBetween(state.streak.last, todayStr()) <= 1) ? state.streak.count : 0;
+
+function addPoints(n) {
+  CP().points += n;
+  touchStreak(); save(); updateTopbar(); checkBadges();
+}
+
+/* Badges are app-level rules, so they work for any course pack. */
+const BADGES = [
+  { id: "first-lesson", icon: "🎉", name: "First steps", desc: "Complete your first lesson", test: cp => Object.keys(cp.lessons).length >= 1 },
+  { id: "five-lessons", icon: "📚", name: "Bookworm", desc: "Complete 5 lessons", test: cp => Object.keys(cp.lessons).length >= 5 },
+  { id: "first-quiz", icon: "✅", name: "Quiz starter", desc: "Finish a quiz", test: cp => Object.keys(cp.quizzes).length >= 1 },
+  { id: "perfect", icon: "💯", name: "Perfectionist", desc: "Score 100% in a quiz", test: cp => Object.values(cp.quizzes).some(q => q.best === 100) },
+  { id: "points-100", icon: "⭐", name: "Rising star", desc: "Earn 100 points", test: cp => cp.points >= 100 },
+  { id: "points-500", icon: "🌟", name: "Superstar", desc: "Earn 500 points", test: cp => cp.points >= 500 },
+  { id: "points-1500", icon: "🏆", name: "Legend", desc: "Earn 1500 points", test: cp => cp.points >= 1500 },
+  { id: "streak-3", icon: "🔥", name: "On fire", desc: "3-day streak", test: () => (state.streak.best || 0) >= 3 },
+  { id: "streak-7", icon: "☄️", name: "Unstoppable", desc: "7-day streak", test: () => (state.streak.best || 0) >= 7 },
+  { id: "ear-10", icon: "👂", name: "Good ears", desc: "10 correct in the ear trainer", test: cp => earTotal(cp) >= 10 },
+  { id: "ear-50", icon: "🎧", name: "Golden ears", desc: "50 correct in the ear trainer", test: cp => earTotal(cp) >= 50 },
+  { id: "explorer", icon: "🧭", name: "Explorer", desc: "Finish a lesson in every area of study", test: cp => pack.paths.filter(p => p.id !== pack.paths[0].id).every(p => p.topics.some(t => t.lessons.some(l => cp.lessons[l.id]))) },
+  { id: "theory-master", icon: "🎓", name: "Theory master", desc: "Complete every topic on the first path", test: () => pack.paths[0].topics.every(t => t.comingSoon || topicStats(t).completed) }
+];
+const earTotal = cp => Object.values(cp.ear || {}).reduce((s, m) => s + (m.c || 0), 0);
+function checkBadges() {
+  const cp = CP();
+  BADGES.forEach(b => {
+    if (!cp.badges[b.id] && b.test(cp)) { cp.badges[b.id] = todayStr(); toast(`${b.icon} Badge unlocked: ${b.name}!`); }
+  });
+  save();
+}
+
+/* ---------------------------------------------------------------------------
+   UI HELPERS: toasts, confetti, play buttons, keyboard
+   --------------------------------------------------------------------------- */
+function toast(msg) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.textContent = msg;
+  $("#toasts").appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+function confetti(n = 70) {
+  const colors = ["#6c4cf1", "#ffc93c", "#22b35e", "#ff5fa2", "#2f8cff", "#ff8a3d"];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = pick(colors);
+    c.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
+    c.style.animationDelay = Math.random() * 0.4 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+/* Play buttons: specs are registered per render and triggered by delegation. */
+let playSpecs = [];
+function playButton(spec, label = "Play") {
+  const i = playSpecs.push(spec) - 1;
+  return `<button class="playbtn" data-play="${i}"><span class="tri">▶</span> ${esc(label)}</button>`;
+}
+/* Resolve a card/question's play field into a list of PLAY specs. */
+function resolvePlays(play, notation) {
+  if (!play) return [];
+  const list = Array.isArray(play) ? play : [play];
+  return list.map(p => {
+    if (p === true) return { seq: notation.seq };
+    if (!p.seq && !p.voices && notation) return { ...p, seq: notation.seq };
+    return p;
+  });
+}
+function mediaHTML(item, defaultLabel = "Play") {
+  let html = "";
+  if (item.notation) html += `<div class="notation">${Notation.render(item.notation)}</div>`;
+  const plays = resolvePlays(item.play, item.notation);
+  if (plays.length) html += `<div>${plays.map(p => playButton(p, p.label || (plays.length > 1 ? "Play" : defaultLabel))).join("")}</div>`;
+  return html;
+}
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-play]");
+  if (!btn) return;
+  const spec = playSpecs[Number(btn.dataset.play)];
+  if (!spec) return;
+  if (btn.classList.contains("playing")) { AudioEngine.stop(); return; }
+  if (!state.profile.sound) { toast("🔇 Sound is off – turn it on in Settings"); return; }
+  $$(".playbtn.playing, .bigplay.playing").forEach(b => b.classList.remove("playing"));
+  btn.classList.add("playing");
+  AudioEngine.play(spec, () => btn.classList.remove("playing"));
+});
+
+let keyHandler = null;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $(".overlay")) { closeSheet(); return; }
+  if (keyHandler && !$(".overlay")) keyHandler(e);
+});
+
+/* ---------------------------------------------------------------------------
+   7. ROUTER + SCREENS
+   --------------------------------------------------------------------------- */
+const NAV = [
+  ["home", "🏠", "Home"], ["map", "🗺️", "Learn"], ["ear", "👂", "Ear trainer"], ["pieces", "📖", "Study pieces"],
+  ["glossary", "🔎", "Glossary"], ["progress", "🏆", "Progress"], ["settings", "⚙️", "Settings"]
+];
+const NAV_PARENT = { lesson: "map", quiz: "map" };
+
+function go(hash) { if (location.hash === "#/" + hash) render(); else location.hash = "#/" + hash; }
+function view(html) { $("#main .wrap").innerHTML = html; }
+function updateTopbar() {
+  $("#tb-streak").textContent = currentStreak();
+  $("#tb-points").textContent = CP().points;
+}
+function buildNav(active) {
+  $("#nav").innerHTML = NAV.map(([id, ico, lbl]) =>
+    `<a class="navbtn ${active === id ? "active" : ""}" href="#/${id}" aria-label="${lbl}"><span class="ico">${ico}</span><span class="lbl">${lbl}</span></a>`).join("");
+}
+function render() {
+  AudioEngine.stop();
+  playSpecs = [];
+  keyHandler = null;
+  closeSheet();
+  const [name = "home", ...args] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const screen = Screens[name] ? name : "home";
+  buildNav(NAV_PARENT[screen] || screen);
+  updateTopbar();
+  Screens[screen](...args);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", render);
+
+/* Where should "Continue learning" go? First unfinished unlocked topic. */
+function nextStep() {
+  for (const path of pack.paths) {
+    for (let ti = 0; ti < path.topics.length; ti++) {
+      const topic = path.topics[ti];
+      if (!isUnlocked(path, ti)) continue;
+      const st = topicStats(topic);
+      if (st.completed) continue;
+      const lesson = topic.lessons.find(l => !CP().lessons[l.id]);
+      if (lesson) return { hash: `lesson/${lesson.id}`, label: `${topic.title}: ${lesson.title}` };
+      if (topic.questions.length) return { hash: `quiz/${topic.id}`, label: `${topic.title} quiz` };
+    }
+  }
+  return { hash: "map", label: "Review any topic" };
+}
+
+const Screens = {};
+
+/* ----------------------------- HOME ----------------------------- */
+Screens.home = () => {
+  const cp = CP();
+  const name = state.profile.name;
+  const allLessons = Object.keys(index.lessons).length;
+  const doneLessons = Object.keys(index.lessons).filter(id => cp.lessons[id]).length;
+  const next = nextStep();
+  const g = pack.glossary || [];
+  const word = g.length ? g[daysBetween("2024-01-01", todayStr()) % g.length] : null;
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  view(`
+    <div class="card hero fade-in">
+      <div class="deco">♫</div>
+      <h1>${hello}${name ? ", " + esc(name) : ""}! 👋</h1>
+      <p>Welcome to <b>Noteworthy</b> – your ${esc(pack.board)} ${esc(pack.title)} (${esc(pack.code)}) practice buddy.</p>
+      ${name ? "" : `<div class="field" style="max-width:340px"><label for="hname" style="color:#fff">What should we call you?</label>
+        <input type="text" id="hname" maxlength="30" placeholder="Your first name"></div>`}
+      <button class="btn yellow big" id="continue">▶ Continue learning</button>
+      <p class="small" style="margin-top:10px;opacity:.9">Next up: ${esc(next.label)}</p>
+    </div>
+    <div class="statcards">
+      <div class="card statcard"><div class="big" style="color:var(--orange)">🔥 ${currentStreak()}</div><div class="lbl">Day streak</div></div>
+      <div class="card statcard"><div class="big" style="color:var(--primary)">⭐ ${cp.points}</div><div class="lbl">Points</div></div>
+      <div class="card statcard"><div class="big" style="color:var(--green)">${doneLessons}/${allLessons}</div><div class="lbl">Lessons</div></div>
+    </div>
+    ${word ? `<div class="card"><span class="tag">Word of the day</span><h3 style="margin-top:8px">${esc(word.term)}</h3><p class="muted" style="margin:0">${esc(word.def)}</p></div>` : ""}
+    <h3>Jump in</h3>
+    <div class="quicklinks">
+      <a class="quicklink" href="#/map"><span class="ico">🗺️</span>Course map</a>
+      <a class="quicklink" href="#/ear"><span class="ico">👂</span>Ear trainer</a>
+      <a class="quicklink" href="#/pieces"><span class="ico">📖</span>Study pieces</a>
+      <a class="quicklink" href="#/glossary"><span class="ico">🔎</span>Glossary</a>
+      <a class="quicklink" href="#/progress"><span class="ico">🏆</span>Progress</a>
+    </div>`);
+  $("#continue").onclick = () => go(next.hash);
+  const hn = $("#hname");
+  if (hn) hn.onchange = () => { state.profile.name = hn.value.trim(); save(); render(); };
+};
+
+/* ----------------------------- COURSE MAP ----------------------------- */
+const ZIGZAG = [0, 55, 85, 55, 0, -55, -85, -55];
+Screens.map = () => {
+  let html = `<h1>Course map</h1><p class="muted">${esc(pack.board)} ${esc(pack.title)} · Complete each topic's lessons and pass its quiz (${PASS_MARK}%+) to unlock the next.</p>`;
+  let currentMarked = false;
+  pack.paths.forEach(path => {
+    html += `<section class="path-section fade-in"><div class="path-banner" style="background:${path.color}">
+      <span class="ico">${path.icon}</span><div><h2>${esc(path.title)}</h2><p>${esc(path.subtitle || "")}</p></div></div><div class="path">`;
+    path.topics.forEach((topic, ti) => {
+      const st = topicStats(topic);
+      const unlocked = isUnlocked(path, ti);
+      let cls = "", status;
+      if (topic.comingSoon) { cls = "locked"; status = "Coming soon"; }
+      else if (!unlocked) { cls = "locked"; status = "Locked"; }
+      else if (st.completed) { cls = "completed"; status = `Complete · best ${st.best}%`; }
+      else { status = st.started ? "In progress" : "Start"; if (!currentMarked) { cls = "current"; currentMarked = true; } }
+      const icon = !unlocked && !topic.comingSoon ? "🔒" : topic.icon;
+      html += `<div class="node-wrap" style="transform:translateX(calc(${ZIGZAG[ti % ZIGZAG.length]} * var(--zig, 1px)))">
+        <div class="node-ring" style="--c:${path.color};--pct:${st.pct}%"><button class="node ${cls}" style="--c:${path.color}" data-topic="${topic.id}" aria-label="${esc(topic.title)} – ${status}">${icon}</button></div>
+        <div class="node-label">${esc(topic.title)}<span class="st">${status}</span></div></div>`;
+    });
+    html += `</div></section>`;
+  });
+  view(html + `<style>@media (max-width:820px){.path{--zig:.6px}}</style>`);
+  $$("[data-topic]").forEach(b => b.onclick = () => {
+    const { topic, path, ti } = index.topics[b.dataset.topic];
+    if (topic.comingSoon) { go(`pieces/${path.id}`); return; }
+    if (!isUnlocked(path, ti)) { toast("🔒 Finish the previous topic to unlock this one"); return; }
+    openTopicSheet(topic.id);
+  });
+};
+
+function openTopicSheet(topicId) {
+  const { topic, path } = index.topics[topicId];
+  const st = topicStats(topic), cp = CP();
+  const allDone = st.done === st.total;
+  const el = document.createElement("div");
+  el.className = "overlay";
+  el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(topic.title)}">
+    <span class="tag" style="background:${path.color};color:#fff">${esc(path.title)}</span>
+    <h2 style="margin-top:10px">${topic.icon} ${esc(topic.title)}</h2>
+    <div class="bar" style="margin-bottom:16px"><i style="width:${st.pct}%"></i></div>
+    ${topic.lessons.map((l, i) => `<button class="lesson-item ${cp.lessons[l.id] ? "done" : ""}" data-lesson="${l.id}">
+      <span class="chk">${cp.lessons[l.id] ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}<br><span class="small muted">${l.cards.length} cards</span></span><span>›</span></button>`).join("")}
+    ${topic.questions.length ? `<button class="btn ${allDone ? "green" : "ghost"} block" id="sheet-quiz" style="margin-top:6px">
+      📝 ${st.best ? `Retake quiz (best ${st.best}%)` : "Take the quiz"}</button>
+      ${allDone ? "" : `<p class="small muted" style="text-align:center;margin-top:10px">Tip: finish the lessons first – but you can try the quiz any time.</p>`}` : ""}
+    <button class="btn ghost block" id="sheet-close" style="margin-top:12px">Close</button></div>`;
+  document.body.appendChild(el);
+  el.addEventListener("click", e => { if (e.target === el) closeSheet(); });
+  $$("[data-lesson]", el).forEach(b => b.onclick = () => go(`lesson/${b.dataset.lesson}`));
+  const q = $("#sheet-quiz", el); if (q) q.onclick = () => go(`quiz/${topic.id}`);
+  $("#sheet-close", el).onclick = closeSheet;
+  $(".lesson-item, #sheet-quiz", el)?.focus();
+}
+function closeSheet() { $$(".overlay").forEach(o => o.remove()); }
+
+/* ----------------------------- LESSON ----------------------------- */
+Screens.lesson = lessonId => {
+  const entry = index.lessons[lessonId];
+  if (!entry) { go("map"); return; }
+  const { lesson, topic, path, li } = entry;
+  const n = lesson.cards.length;
+  let i = 0;
+
+  const draw = () => {
+    AudioEngine.stop(); playSpecs = [];
+    const card = lesson.cards[i], last = i === n - 1;
+    view(`
+      <div class="progress-head"><button class="closebtn" id="quit" aria-label="Back to map">✕</button>
+        <div class="bar"><i style="width:${Math.round(100 * (i + 1) / n)}%;background:${path.color}"></i></div>
+        <span class="small muted">${i + 1}/${n}</span></div>
+      <div class="card lesson-card fade-in">
+        <span class="tag">${topic.icon} ${esc(topic.title)} · Lesson ${li + 1}: ${esc(lesson.title)}</span>
+        <h2 style="margin-top:10px">${esc(card.h)}</h2>
+        <div class="body">${card.html || ""}</div>
+        ${mediaHTML(card)}
+        ${card.tip ? `<div class="tip">${card.tip}</div>` : ""}
+      </div>
+      <div class="lesson-nav">
+        <button class="btn ghost" id="prev" ${i === 0 ? "disabled" : ""}>‹ Back</button>
+        <button class="btn green" id="next">${last ? "Finish lesson ✓" : "Next ›"}</button>
+      </div>`);
+    $("#quit").onclick = () => go("map");
+    $("#prev").onclick = () => { if (i > 0) { i--; draw(); } };
+    $("#next").onclick = () => { if (last) finish(); else { i++; draw(); } };
+    window.scrollTo(0, 0);
+  };
+  keyHandler = e => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight" || e.key === "Enter") $("#next")?.click();
+    if (e.key === "ArrowLeft") $("#prev")?.click();
+  };
+
+  const finish = () => {
+    AudioEngine.stop();
+    const cp = CP();
+    const first = !cp.lessons[lesson.id];
+    cp.lessons[lesson.id] = todayStr();
+    const pts = first ? POINTS.lesson : POINTS.lessonReview;
+    addPoints(pts);
+    confetti();
+    const nextLesson = topic.lessons[li + 1];
+    const allDone = topic.lessons.every(l => cp.lessons[l.id]);
+    view(`<div class="card result-big fade-in">
+      <div class="emoji">🎉</div><h1>Lesson complete!</h1>
+      <p class="muted">${esc(lesson.title)}</p><div class="score">+${pts} ⭐</div>
+      <div class="btn-row" style="justify-content:center">
+        ${nextLesson ? `<button class="btn green big" id="r-next">Next lesson ›</button>` : ""}
+        ${!nextLesson && allDone && topic.questions.length ? `<button class="btn green big" id="r-quiz">📝 Take the quiz</button>` : ""}
+        <button class="btn ghost big" id="r-map">Course map</button>
+      </div></div>`);
+    if (nextLesson) $("#r-next").onclick = () => go(`lesson/${nextLesson.id}`);
+    $("#r-quiz") && ($("#r-quiz").onclick = () => go(`quiz/${topic.id}`));
+    $("#r-map").onclick = () => go("map");
+    keyHandler = e => { if (e.key === "Enter") ($("#r-next") || $("#r-quiz") || $("#r-map")).click(); };
+  };
+  draw();
+};
+
+/* ----------------------------- QUIZ ----------------------------- */
+const QUIZ_LENGTH = 10;
+Screens.quiz = topicId => {
+  const entry = index.topics[topicId];
+  if (!entry || !entry.topic.questions.length) { go("map"); return; }
+  const { topic, path } = entry;
+  const qs = shuffle(topic.questions).slice(0, QUIZ_LENGTH);
+  let i = 0, score = 0, earned = 0;
+
+  const draw = () => {
+    AudioEngine.stop(); playSpecs = [];
+    const q = qs[i];
+    const order = q.type === "mc" ? shuffle(q.options.map((_, k) => k)) : [];
+    view(`
+      <div class="progress-head"><button class="closebtn" id="quit" aria-label="Quit quiz">✕</button>
+        <div class="bar"><i style="width:${Math.round(100 * i / qs.length)}%;background:${path.color}"></i></div>
+        <span class="small muted">${i + 1}/${qs.length}</span></div>
+      <div class="card fade-in">
+        <span class="tag">${topic.icon} ${esc(topic.title)} quiz</span>
+        <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>
+        ${mediaHTML(q, "Listen")}
+        ${q.type === "mc"
+          ? `<div class="options">${order.map((k, n) => `<button class="opt" data-k="${k}"><span class="key">${n + 1}</span>${esc(q.options[k])}</button>`).join("")}</div>`
+          : `<input class="short-input" id="short" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer">
+             <div class="btn-row"><button class="btn" id="check">Check</button></div>`}
+        <div id="fb"></div>
+      </div>`);
+    $("#quit").onclick = () => { if (confirm("Quit this quiz? Your answers so far still count towards your stats.")) go("map"); };
+    let answered = false;
+    const record = (correct, correctText) => {
+      answered = true;
+      const cp = CP();
+      const r = cp.questions[q.id] || (cp.questions[q.id] = { c: 0, a: 0 });
+      r.a++; if (correct) { r.c++; score++; earned += POINTS.correct; addPoints(POINTS.correct); } else save();
+      const last = i === qs.length - 1;
+      $("#fb").innerHTML = `<div class="feedback ${correct ? "good" : "bad"}">
+        <h3>${correct ? pick(["✅ Correct!", "🎯 Spot on!", "🌟 Brilliant!", "👏 Nice one!"]) + ` +${POINTS.correct}` : "❌ Not quite"}</h3>
+        ${correct ? "" : `<p style="margin:0 0 4px">Answer: <b>${esc(correctText)}</b></p>`}
+        <p style="margin:0">${esc(q.explain || "")}</p>
+        <div class="btn-row"><button class="btn ${correct ? "green" : "red"}" id="cont">${last ? "See results" : "Continue ›"}</button></div></div>`;
+      $("#cont").onclick = () => { if (last) results(); else { i++; draw(); } };
+      $("#cont").focus({ preventScroll: true });
+      $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    if (q.type === "mc") {
+      $$(".opt").forEach(b => b.onclick = () => {
+        if (answered) return;
+        const k = Number(b.dataset.k), ok = k === q.answer;
+        $$(".opt").forEach(o => { o.disabled = true; if (Number(o.dataset.k) === q.answer) o.classList.add("correct"); });
+        if (!ok) b.classList.add("wrong");
+        record(ok, q.options[q.answer]);
+      });
+    } else {
+      const input = $("#short");
+      const check = () => {
+        if (answered || !input.value.trim()) return;
+        const ok = q.accept.some(a => normalise(a) === normalise(input.value));
+        input.disabled = true; $("#check").disabled = true;
+        input.style.borderColor = ok ? "var(--green)" : "var(--red)";
+        record(ok, q.accept[0]);
+      };
+      $("#check").onclick = check;
+      input.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); check(); } };
+      input.focus({ preventScroll: true });
+    }
+    keyHandler = e => {
+      if (e.target.tagName === "INPUT") return;
+      if (!answered && q.type === "mc" && /^[1-9]$/.test(e.key)) $$(".opt")[Number(e.key) - 1]?.click();
+      else if (answered && e.key === "Enter" && document.activeElement?.id !== "cont") $("#cont")?.click();
+    };
+  };
+
+  const results = () => {
+    AudioEngine.stop();
+    const pct = Math.round(100 * score / qs.length);
+    const cp = CP();
+    const rec = cp.quizzes[topic.id] || (cp.quizzes[topic.id] = { best: 0, attempts: 0, last: 0 });
+    const newBest = pct > rec.best;
+    rec.attempts++; rec.last = pct; rec.best = Math.max(rec.best, pct);
+    let bonus = 0;
+    if (pct === 100) { bonus = POINTS.perfectBonus; addPoints(bonus); }
+    touchStreak(); save(); checkBadges(); updateTopbar();
+    if (pct >= PASS_MARK) confetti(pct === 100 ? 140 : 70);
+    const emoji = pct === 100 ? "🏆" : pct >= PASS_MARK ? "🎉" : pct >= 40 ? "💪" : "📚";
+    const msg = pct === 100 ? "Perfect score!" : pct >= PASS_MARK ? "Topic passed!" : `You need ${PASS_MARK}% to complete this topic – review the lessons and try again.`;
+    view(`<div class="card result-big fade-in">
+      <div class="emoji">${emoji}</div><h1>${esc(topic.title)} quiz</h1>
+      <div class="score">${score}/${qs.length}</div>
+      <p><b>${pct}%</b> ${newBest ? "· 🆕 New best!" : `· Best ${rec.best}%`}</p>
+      <p class="muted">${msg}</p>
+      <p><span class="tag">+${earned + bonus} points${bonus ? " (incl. perfect bonus!)" : ""}</span></p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn green big" id="again">↻ Try again</button>
+        <button class="btn ghost big" id="tomap">Course map</button>
+      </div></div>`);
+    $("#again").onclick = () => render();
+    $("#tomap").onclick = () => go("map");
+  };
+  draw();
+};
+
+/* ----------------------------- EAR TRAINER ----------------------------- */
+const INTERVALS = [
+  ["Minor 2nd", 1], ["Major 2nd", 2], ["Minor 3rd", 3], ["Major 3rd", 4], ["Perfect 4th", 5], ["Tritone", 6],
+  ["Perfect 5th", 7], ["Minor 6th", 8], ["Major 6th", 9], ["Minor 7th", 10], ["Major 7th", 11], ["Octave", 12]
+];
+const RHYTHMS = {
+  easy: ["x/1 x/1 x/1 x/1", "x/2 x/2", "x/2 x/1 x/1", "x/1 x/1 x/2", "x/4", "x/1 x/0.5 x/0.5 x/1 x/1",
+         "x/0.5 x/0.5 x/0.5 x/0.5 x/2", "x/1 r/1 x/1 x/1", "x/3 x/1", "x/0.5 x/0.5 x/1 x/0.5 x/0.5 x/1"],
+  hard: ["x/1.5 x/0.5 x/2", "x/0.25 x/0.25 x/0.25 x/0.25 x/1 x/2", "x/0.5 x/1 x/0.5 x/2", "x/0.75 x/0.25 x/0.75 x/0.25 x/2",
+         "x/1 x/0.25 x/0.25 x/0.5 x/1 x/1", "x/0.5 x/0.5 r/1 x/0.5 x/1 x/0.5", "x/1.5 x/0.5 x/1.5 x/0.5", "x/0.5 x/1.5 x/2"]
+};
+/* Cadence voicings in C major (bass + 3 upper parts); transposed at random. */
+const CADENCE_CHORDS = {
+  I: "[C3,E4,G4,C5]", ii: "[D3,F4,A4,D5]", IV: "[F3,F4,A4,C5]", V: "[G3,D4,G4,B4]", vi: "[A2,E4,A4,C5]"
+};
+const CADENCES = {
+  Perfect: ["I", "IV", "V", "I"], Plagal: ["I", "vi", "IV", "I"], Imperfect: ["I", "vi", "ii", "V"], Interrupted: ["I", "IV", "V", "vi"]
+};
+const transposeChord = (chord, s) => "[" + chord.slice(1, -1).split(",").map(n => Music.transpose(n, s)).join(",") + "]";
+
+const EAR_MODES = {
+  intervals: {
+    title: "Intervals", icon: "📏", levels: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    help: "You'll hear two notes one after the other, then together. Name the interval.",
+    make(level) {
+      const pool = level === "easy" ? ["Major 2nd", "Major 3rd", "Perfect 5th", "Octave"]
+        : level === "medium" ? ["Major 2nd", "Minor 3rd", "Major 3rd", "Perfect 4th", "Perfect 5th", "Major 6th", "Octave"]
+        : INTERVALS.map(x => x[0]);
+      const chosen = pick(pool);
+      const [name, semis] = INTERVALS.find(x => x[0] === chosen);
+      const root = 55 + Math.floor(Math.random() * 12);
+      const a = Music.midiToName(root), b = Music.midiToName(root + semis);
+      return { answer: name, options: pool, spec: { seq: `${a}/1 ${b}/1 r/0.5 [${a},${b}]/2`, bpm: 90 } };
+    }
+  },
+  chords: {
+    title: "Major or minor", icon: "🎹", levels: { easy: "Major / minor", hard: "+ dim / aug" },
+    help: "Listen to the chord (broken, then together). What type of triad is it?",
+    make(level) {
+      const types = level === "hard" ? { Major: [4, 7], Minor: [3, 7], Diminished: [3, 6], Augmented: [4, 8] } : { Major: [4, 7], Minor: [3, 7] };
+      const name = pick(Object.keys(types));
+      const root = 53 + Math.floor(Math.random() * 12);
+      const notes = [root, root + types[name][0], root + types[name][1]].map(Music.midiToName);
+      return { answer: name, options: Object.keys(types), spec: { seq: `${notes.map(n => n + "/0.5").join(" ")} [${notes.join(",")}]/2.5`, bpm: 100 } };
+    }
+  },
+  cadences: {
+    title: "Cadences", icon: "🛑", levels: null,
+    help: "Listen to the four-chord phrase. Which cadence ends it?",
+    make() {
+      const name = pick(Object.keys(CADENCES));
+      const shift = Math.floor(Math.random() * 9) - 4;
+      const seq = CADENCES[name].map((c, k, arr) => `${transposeChord(CADENCE_CHORDS[c], shift)}/${k === arr.length - 1 ? 2.5 : 1}`).join(" ");
+      return { answer: name, options: Object.keys(CADENCES), spec: { seq, bpm: 76 } };
+    }
+  },
+  rhythms: {
+    title: "Rhythms", icon: "🥁", levels: { easy: "Easy", hard: "Hard" },
+    help: "You'll hear 4 count-in clicks, then one bar of rhythm. Which one did you hear?",
+    make(level) {
+      const pool = level === "hard" ? RHYTHMS.easy.concat(RHYTHMS.hard) : RHYTHMS.easy;
+      const opts = shuffle(pool).slice(0, 4);
+      const answer = pick(opts);
+      return { answer, options: opts, rhythm: true, spec: { seq: "c/1 c/1 c/1 c/1 " + answer, bpm: 92 } };
+    }
+  }
+};
+const ear = { mode: "intervals", level: "easy", round: null, session: { c: 0, a: 0, run: 0 } };
+
+Screens.ear = () => {
+  const mode = EAR_MODES[ear.mode];
+  if (mode.levels && !mode.levels[ear.level]) ear.level = Object.keys(mode.levels)[0];
+  ear.round = mode.make(ear.level);
+  drawEar(false);
+};
+function drawEar(autoplay) {
+  AudioEngine.stop(); playSpecs = [];
+  const mode = EAR_MODES[ear.mode], r = ear.round, s = ear.session;
+  const stats = CP().ear[ear.mode] || { c: 0, a: 0 };
+  view(`
+    <h1>Ear trainer 👂</h1>
+    <div class="modes">${Object.entries(EAR_MODES).map(([k, m]) => `<button class="mode ${k === ear.mode ? "active" : ""}" data-mode="${k}">${m.icon} ${m.title}</button>`).join("")}</div>
+    <div class="card fade-in" style="text-align:center">
+      ${mode.levels ? `<div class="modes" style="justify-content:center">${Object.entries(mode.levels).map(([k, l]) => `<button class="mode ${k === ear.level ? "active" : ""}" data-level="${k}">${l}</button>`).join("")}</div>` : ""}
+      <p class="muted">${mode.help}</p>
+      <button class="bigplay" id="bigplay" aria-label="Play">▶</button>
+      <p class="small muted">Session: <b>${s.c}/${s.a}</b> · Run: <b>${s.run}🔥</b> · All-time: <b>${stats.c}/${stats.a}</b></p>
+      <div class="ear-answers ${r.rhythm ? "rhythms" : ""}" style="text-align:left">
+        ${r.options.map((o, k) => r.rhythm
+          ? `<button class="opt rhythm-opt" data-ans="${k}" aria-label="Rhythm option ${k + 1}">${Notation.render({ clef: "perc", time: "4/4", seq: o })}</button>`
+          : `<button class="opt" data-ans="${k}">${esc(o)}</button>`).join("")}
+      </div>
+      <div id="earfb"></div>
+    </div>`);
+  const big = $("#bigplay");
+  const playRound = () => {
+    if (!state.profile.sound) { toast("🔇 Sound is off – turn it on in Settings"); return; }
+    big.classList.add("playing");
+    AudioEngine.play(r.spec, () => big.classList.remove("playing"));
+  };
+  big.onclick = () => { if (big.classList.contains("playing")) AudioEngine.stop(); else playRound(); };
+  $$("[data-mode]").forEach(b => b.onclick = () => { ear.mode = b.dataset.mode; Screens.ear(); });
+  $$("[data-level]").forEach(b => b.onclick = () => { ear.level = b.dataset.level; Screens.ear(); });
+  let answered = false;
+  $$("[data-ans]").forEach(b => b.onclick = () => {
+    if (answered) return;
+    answered = true;
+    const choice = r.options[Number(b.dataset.ans)], ok = choice === r.answer;
+    $$("[data-ans]").forEach(o => { o.disabled = true; if (r.options[Number(o.dataset.ans)] === r.answer) o.classList.add("correct"); });
+    if (!ok) b.classList.add("wrong");
+    const cp = CP();
+    const m = cp.ear[ear.mode] || (cp.ear[ear.mode] = { c: 0, a: 0 });
+    m.a++; s.a++;
+    if (ok) { m.c++; s.c++; s.run++; addPoints(POINTS.ear); } else { s.run = 0; touchStreak(); save(); }
+    $("#earfb").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}" style="text-align:left">
+      <h3>${ok ? `✅ Correct! +${POINTS.ear}` : "❌ Not this time"}</h3>
+      ${ok || r.rhythm ? "" : `<p style="margin:0">It was: <b>${esc(r.answer)}</b></p>`}
+      ${!ok && r.rhythm ? `<p style="margin:0">The correct rhythm is highlighted in green.</p>` : ""}
+      <div class="btn-row"><button class="btn ghost" id="again">↻ Hear it again</button><button class="btn green" id="nextround">Next ›</button></div></div>`;
+    $("#again").onclick = playRound;
+    $("#nextround").onclick = () => { ear.round = EAR_MODES[ear.mode].make(ear.level); drawEar(true); };
+  });
+  keyHandler = e => {
+    if (e.key === " ") { e.preventDefault(); big.click(); }
+    else if (/^[1-9]$/.test(e.key)) $$("[data-ans]")[Number(e.key) - 1]?.click();
+    else if (e.key === "Enter") $("#nextround")?.click();
+  };
+  if (autoplay) playRound();
+}
+
+/* ----------------------------- STUDY PIECES ----------------------------- */
+Screens.pieces = pathId => {
+  const sp = pack.studyPieces || {};
+  const paths = pack.paths.filter(p => sp[p.id]);
+  if (!paths.length) { view(`<h1>Study pieces</h1><p class="muted">No study pieces in this course yet.</p>`); return; }
+  const path = paths.find(p => p.id === pathId) || paths[0];
+  const g = sp[path.id];
+  view(`
+    <h1>Study pieces 📖</h1>
+    <div class="tabs">${paths.map(p => `<a class="mode ${p.id === path.id ? "active" : ""}" href="#/pieces/${p.id}" style="text-decoration:none">${p.icon} ${esc(p.title.split(":")[0])}</a>`).join("")}</div>
+    <div class="path-banner fade-in" style="background:${path.color};margin-bottom:18px"><span class="ico">${path.icon}</span><div><h2>${esc(path.title)}</h2><p>${esc(g.intro)}</p></div></div>
+    <div class="card"><h3>🎼 Set work${g.setWorks.length > 1 ? "s" : ""}</h3>
+      ${g.setWorks.map(w => `<div class="setwork"><h4>${esc(w.title)}</h4>
+        <p class="small muted" style="margin:0 0 6px">${esc(w.composer)} · ${esc(w.year)}${w.movement ? " · " + esc(w.movement) : ""}</p>
+        <p style="margin:0">${esc(w.notes)}</p>
+        ${(w.links || []).length ? `<p style="margin:6px 0 0">${w.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join(" · ")}</p>` : ""}</div>`).join("")}
+    </div>
+    <div class="card"><h3>🔑 Key features to listen for</h3><ul class="feature-list">${g.keyFeatures.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
+    <div class="card"><h3>🎧 Listening links</h3><ul class="feature-list">${g.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join("")}</ul>
+      <p class="small muted" style="margin:0">Links open in a new tab and need an internet connection.</p></div>
+    ${path.topics.filter(t => !t.comingSoon && t.lessons.length).map(t => `<a class="btn" href="#/lesson/${t.lessons[0].id}">${t.icon} Revise: ${esc(t.title)}</a>`).join(" ")}`);
+};
+
+/* ----------------------------- GLOSSARY ----------------------------- */
+Screens.glossary = () => {
+  const terms = (pack.glossary || []).slice().sort((a, b) => a.term.localeCompare(b.term));
+  view(`<h1>Glossary 🔎</h1>
+    <input class="search" id="gsearch" type="search" placeholder="Search ${terms.length} terms… e.g. 'cadence' or 'slow'" aria-label="Search glossary">
+    <div class="card" style="padding:6px 4px"><dl id="glist" style="margin:0"></dl></div>`);
+  const list = $("#glist"), input = $("#gsearch");
+  const hl = (text, q) => {
+    const safe = esc(text);
+    if (!q) return safe;
+    const re = new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+    return safe.replace(re, "<mark>$1</mark>");
+  };
+  const draw = () => {
+    const q = input.value.trim().toLowerCase();
+    const hits = terms.filter(t => !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q));
+    // Matches on the term itself first
+    hits.sort((a, b) => (b.term.toLowerCase().includes(q) - a.term.toLowerCase().includes(q)) || a.term.localeCompare(b.term));
+    list.innerHTML = hits.length
+      ? hits.map(t => `<div class="term"><dt>${hl(t.term, q)}</dt><dd>${hl(t.def, q)}</dd></div>`).join("")
+      : `<p class="muted" style="padding:14px 18px;margin:0">No terms match "${esc(q)}".</p>`;
+  };
+  input.oninput = draw;
+  draw();
+  input.focus({ preventScroll: true });
+};
+
+/* ----------------------------- PROGRESS ----------------------------- */
+Screens.progress = () => {
+  const cp = CP();
+  const rows = [];
+  pack.paths.forEach(path => path.topics.forEach(topic => { if (!topic.comingSoon) rows.push({ topic, path, st: topicStats(topic) }); }));
+  const weak = rows.filter(r => r.st.accuracy !== null && r.st.accuracy < 100).sort((a, b) => a.st.accuracy - b.st.accuracy).slice(0, 5);
+  const untried = rows.filter(r => r.st.answered === 0 && r.topic.questions.length).slice(0, 3);
+  const earned = BADGES.filter(b => cp.badges[b.id]).length;
+  const accColor = a => a === null ? "var(--locked)" : a >= 80 ? "var(--green)" : a >= 50 ? "var(--yellow)" : "var(--red)";
+  view(`
+    <h1>Your progress 🏆</h1>
+    <div class="statcards">
+      <div class="card statcard"><div class="big" style="color:var(--orange)">🔥 ${currentStreak()}</div><div class="lbl">Streak (best ${state.streak.best || 0})</div></div>
+      <div class="card statcard"><div class="big" style="color:var(--primary)">⭐ ${cp.points}</div><div class="lbl">Points</div></div>
+      <div class="card statcard"><div class="big" style="color:var(--yellow-dark)">🏅 ${earned}/${BADGES.length}</div><div class="lbl">Badges</div></div>
+    </div>
+    <div class="card"><h3>🎯 Revise your weakest topics</h3>
+      ${weak.length ? weak.map(r => `<div class="weak-item"><div><b>${r.topic.icon} ${esc(r.topic.title)}</b><br><span class="small muted">${r.st.accuracy}% correct over ${r.st.answered} answers</span></div>
+        <button class="btn yellow" data-quiz="${r.topic.id}">Practise</button></div>`).join("")
+        : `<p class="muted">Answer some quiz questions and your weakest topics will appear here.</p>`}
+      ${untried.length ? `<p class="small muted" style="margin:12px 0 4px">Not tried yet:</p>${untried.map(r => `<span class="tag" style="margin:0 6px 6px 0">${r.topic.icon} ${esc(r.topic.title)}</span>`).join("")}` : ""}
+    </div>
+    <div class="card"><h3>🏅 Badges</h3><div class="badges">
+      ${BADGES.map(b => `<div class="badge ${cp.badges[b.id] ? "earned" : "locked"}"><span class="ico">${b.icon}</span><div class="nm">${esc(b.name)}</div><div class="ds">${esc(b.desc)}</div></div>`).join("")}
+    </div></div>
+    <div class="card"><h3>📊 Score per topic</h3>
+      <div class="topic-score small muted" style="font-weight:800"><span>Topic</span><span>Accuracy</span><span>Best</span></div>
+      ${rows.map(r => `<div class="topic-score"><span>${r.topic.icon} ${esc(r.topic.title)} ${r.st.completed ? "✅" : ""}<br><span class="small muted">${esc(r.path.title.split(":")[0])} · ${r.st.done}/${r.st.total} lessons</span></span>
+        <div class="bar" title="${r.st.accuracy ?? 0}%"><i style="width:${r.st.accuracy ?? 0}%;background:${accColor(r.st.accuracy)}"></i></div>
+        <b>${r.topic.questions.length ? (cp.quizzes[r.topic.id] ? r.st.best + "%" : "–") : ""}</b></div>`).join("")}
+    </div>
+    <div class="card"><h3>👂 Ear trainer</h3>
+      ${Object.entries(EAR_MODES).map(([k, m]) => { const e = cp.ear[k] || { c: 0, a: 0 }; const pct = e.a ? Math.round(100 * e.c / e.a) : null;
+        return `<div class="topic-score"><span>${m.icon} ${m.title}<br><span class="small muted">${e.c}/${e.a} correct</span></span>
+        <div class="bar"><i style="width:${pct ?? 0}%;background:${accColor(pct)}"></i></div><b>${pct === null ? "–" : pct + "%"}</b></div>`; }).join("")}
+    </div>`);
+  $$("[data-quiz]").forEach(b => b.onclick = () => go(`quiz/${b.dataset.quiz}`));
+};
+
+/* ----------------------------- SETTINGS ----------------------------- */
+Screens.settings = () => {
+  const p = state.profile;
+  view(`
+    <h1>Settings ⚙️</h1>
+    <div class="card">
+      <div class="field"><label for="sname">Your name</label><input type="text" id="sname" maxlength="30" value="${esc(p.name)}" placeholder="Your first name"></div>
+      <div class="field"><label for="scourse">Course</label>
+        <select id="scourse">${Object.values(COURSE_PACKS).map(c => `<option value="${esc(c.id)}" ${c.id === p.courseId ? "selected" : ""}>${esc(c.board)} ${esc(c.title)} (${esc(c.code)})</option>`).join("")}</select>
+        <p class="small muted" style="margin:6px 0 0">More courses (e.g. A-level) can be added later. Progress is saved separately for each course.</p></div>
+      <div class="switch"><div><b>Sound</b><br><span class="small muted">Play examples and ear-training sounds</span></div>
+        <button class="toggle ${p.sound ? "on" : ""}" id="ssound" role="switch" aria-checked="${p.sound}" aria-label="Sound"></button></div>
+      <div class="switch"><div><b>Unlock all topics</b><br><span class="small muted">Practice mode – explore topics in any order</span></div>
+        <button class="toggle ${p.unlockAll ? "on" : ""}" id="sunlock" role="switch" aria-checked="${p.unlockAll}" aria-label="Unlock all topics"></button></div>
+      <div class="btn-row"><button class="btn ghost" id="stest">🔊 Test sound</button></div>
+    </div>
+    <div class="card"><h3>Reset progress</h3>
+      <p class="muted">Deletes all points, streaks, badges and scores on this device. This can't be undone.</p>
+      <button class="btn red" id="sreset">Reset progress</button></div>
+    <p class="small muted" style="text-align:center">Noteworthy v1 · Progress is stored in this browser only.</p>`);
+  $("#sname").onchange = e => { p.name = e.target.value.trim(); save(); toast("✔ Name saved"); };
+  $("#scourse").onchange = e => { loadPack(e.target.value); save(); toast("✔ Course changed"); updateTopbar(); };
+  $("#ssound").onclick = e => { p.sound = !p.sound; AudioEngine.enabled = p.sound; save(); e.currentTarget.classList.toggle("on", p.sound); e.currentTarget.setAttribute("aria-checked", p.sound); };
+  $("#sunlock").onclick = e => { p.unlockAll = !p.unlockAll; save(); e.currentTarget.classList.toggle("on", p.unlockAll); e.currentTarget.setAttribute("aria-checked", p.unlockAll); };
+  $("#stest").onclick = () => { if (!p.sound) { toast("🔇 Sound is off"); return; } AudioEngine.play({ seq: "C4/0.5 E4/0.5 G4/0.5 [C4,E4,G4,C5]/2", bpm: 120 }); };
+  $("#sreset").onclick = () => {
+    if (!confirm("Really reset ALL progress? This cannot be undone.")) return;
+    ProgressStore.clear();
+    state = defaultState();
+    loadPack(state.profile.courseId);
+    AudioEngine.enabled = true;
+    save(); toast("Progress reset"); go("home");
+  };
+};
+
+/* ---------------------------------------------------------------------------
+   START
+   --------------------------------------------------------------------------- */
+loadPack(state.profile.courseId);
+AudioEngine.enabled = state.profile.sound;
+save();
+render();
+</script>
+</body>
+</html>
