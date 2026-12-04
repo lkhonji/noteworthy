@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Noteworthy</title>
+<meta name="description" content="Noteworthy Junior and Noteworthy Senior – music learning for St Christopher's School Bahrain. One self-contained file; works offline.">
+%%NW_FAVICON%%
+<script>
+/* If an app is already chosen in this tab, hide the chooser so it does not flash before the app starts. */
+(function () {
+  var a = null;
+  try { a = sessionStorage.getItem('nw.activeApp'); } catch (e) {}
+  if (/^#app=(junior|senior)$/.test(location.hash) || a === 'junior' || a === 'senior') document.documentElement.className = 'nw-booting';
+})();
+</script>
+<style>
+/* ======================================================================
+   NOTEWORTHY — app chooser
+   Same brand colours as Noteworthy Junior and Senior (St Christopher's School Bahrain):
+   teal #00586F, red #DB0032, light blue #B9D2DC, on white and cool greys.
+   ====================================================================== */
+:root{
+  --brand-primary:#00586f; --brand-primary-dark:#013c4b; --brand-primary-ink:#ffffff;
+  --brand-accent:#db0032; --brand-highlight:#b9d2dc; --brand-tint:#e3eef2; --brand-title-accent:#db0032;
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#212121; --ink-2:#4a5a61; --line:#d0d5d2;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(0,40,52,.06),0 6px 18px rgba(0,40,52,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html.nw-booting .chooser{visibility:hidden}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.45;min-height:100vh}
+:focus-visible{outline:3px solid var(--brand-accent);outline-offset:2px}
+.topline{height:8px;background:var(--brand-primary)}
+.chooser{max-width:980px;margin:0 auto;padding:28px 16px 48px;text-align:center}
+.crest{display:inline-flex;align-items:center;justify-content:center;width:116px;height:116px;border-radius:50%;background:var(--brand-primary)}
+.crest img{width:86%;height:86%;object-fit:contain;display:block}
+h1{font-size:1.9rem;color:var(--brand-primary);margin:14px 0 4px;line-height:1.2}
+.school{font-weight:700;color:var(--ink-2);margin:0 0 24px}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+@media (max-width:700px){.apps{grid-template-columns:1fr}}
+.app{display:flex;flex-direction:column;gap:12px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;
+  border:2px solid transparent;color:var(--ink);text-decoration:none;cursor:pointer;font:inherit;text-align:left;transition:transform .1s,border-color .15s}
+.app:hover{border-color:var(--brand-primary)}
+.app:active{transform:scale(.98)}
+.app .mark{height:64px;display:flex;align-items:center}
+.app .mark img{display:block;height:100%;width:auto;max-width:100%}
+.wordmark-sr{display:inline-flex;align-items:flex-start;gap:.02em;white-space:nowrap;height:64px;font-size:64px;max-width:100%}
+.wordmark-sr img{display:block;height:100%;width:auto;min-width:0}
+.wordmark-sr .sr{font-weight:900;font-style:italic;color:var(--brand-title-accent);font-size:.38em;line-height:1;margin-top:.2em;letter-spacing:-.01em;
+  font-family:"Arial Rounded MT Bold","Nunito",var(--font)}
+@media (max-width:420px){.app .mark,.wordmark-sr{height:46px;font-size:46px}}
+.app .who{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--brand-tint);color:var(--brand-primary)}
+.app p{margin:0;color:var(--ink-2)}
+.app .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;border-radius:14px;margin-top:auto;
+  background:var(--brand-primary);color:var(--brand-primary-ink);font-weight:700}
+.app:hover .go{background:var(--brand-primary-dark)}
+.jr{color:var(--brand-title-accent)}
+.note{margin:24px auto 0;max-width:620px;color:var(--ink-2);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<main class="chooser">
+  <span class="crest"><img src="%%NW_CREST%%" alt="St Christopher's School Bahrain logo"></span>
+  <h1>Welcome to Noteworthy</h1>
+  <p class="school">St Christopher's School Bahrain</p>
+  <div class="apps">
+    <button class="app" type="button" data-app="junior" aria-label="Open Noteworthy Junior">
+      <span class="mark"><img src="%%NW_WORDMARK_JR%%" alt=""></span>
+      <span class="who">Years 3–6</span>
+      <p>Learn to read music and play the recorder, with songs, listening games, quizzes and a tune writer.</p>
+      <span class="go">Open Noteworthy Junior</span>
+    </button>
+    <button class="app" type="button" data-app="senior" aria-label="Open Noteworthy Senior">
+      <span class="mark"><span class="wordmark-sr"><img src="%%NW_WORDMARK_NOTEWORTHY%%" alt=""><span class="sr">SR.</span></span></span>
+      <span class="who">GCSE Music · Edexcel</span>
+      <p>Pearson Edexcel GCSE Music (1MU0): bite-sized lessons and quizzes, the eight set works, ear training and dictation, and a glossary.</p>
+      <span class="go">Open Noteworthy Senior</span>
+    </button>
+  </div>
+  <p class="note">Each app keeps its own progress on this device. Inside either app, use <b>Choose App</b> at the top of the screen to come back here; nothing is lost.</p>
+</main>
+
+<!-- The two apps, stored whole. Each one replaces this page when it is chosen. -->
+<script type="text/plain" id="nw-src-junior">%%NW_SRC_JUNIOR%%</script>
+<script type="text/plain" id="nw-src-senior">%%NW_SRC_SENIOR%%</script>
+
+<script>
+(function () {
+  'use strict';
+  var APPS = { junior: true, senior: true };
+
+  function remember(name) { try { sessionStorage.setItem('nw.activeApp', name); } catch (e) {} }
+
+  /* Replace this page with the chosen app. The address and storage stay the same,
+     so each app's saved progress and its own #/ links work as before. */
+  function start(name) {
+    var el = document.getElementById('nw-src-' + name);
+    var src = el.textContent.replace(/<\\\/script/gi, '</script').replace(/<\\!--/g, '<!--');
+    document.open();
+    document.write(src);
+    document.close();
+  }
+
+  function choose() {
+    var app = null, m = /^#app=(junior|senior)$/.exec(location.hash);
+    if (m) {
+      app = m[1]; remember(app);
+      history.replaceState(null, '', location.pathname + location.search);
+    } else {
+      try { app = sessionStorage.getItem('nw.activeApp'); } catch (e) {}
+    }
+    if (APPS[app]) { start(app); return; }
+    document.documentElement.className = '';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-app]'), function (b) {
+      b.addEventListener('click', function () { var a = b.getAttribute('data-app'); remember(a); start(a); });
+    });
+  }
+
+  /* Wait until this page has finished loading: writing a new page any earlier would add to this one instead. */
+  function later() { setTimeout(choose, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later); else later();
+})();
+</script>
+</body>
+</html>

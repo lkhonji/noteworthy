@@ -3,309 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noteworthy – GCSE Music</title>
-<!-- Optional CDN fonts. The app still works offline with system fallbacks. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Music&display=swap" rel="stylesheet">
+<title>Noteworthy Senior</title>
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300586f'/%3E%3Cellipse cx='12' cy='22' rx='5' ry='3.6' fill='%23fff' transform='rotate(-20 12 22)'/%3E%3Cpath d='M16.4 21V7l7 3v4l-5-2' stroke='%23fff' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-/* =====================================================================
-   THEME TOKENS
-   ===================================================================== */
-:root {
-  --bg: #f5f3ff;
-  --card: #ffffff;
-  --ink: #1f1b3a;
-  --muted: #5f5a7a;
-  --line: #e4e0f5;
-  --primary: #6c4cf1;
-  --primary-dark: #4f32c9;
-  --yellow: #ffc93c;
-  --yellow-dark: #e0a800;
-  --green: #22b35e;
-  --green-dark: #178a46;
-  --red: #ef4b55;
-  --red-dark: #c52f39;
-  --blue: #2f8cff;
-  --orange: #ff8a3d;
-  --pink: #ff5fa2;
-  --teal: #14b8a6;
-  --locked: #c9c5da;
-  --radius: 18px;
-  --shadow: 0 6px 20px rgba(60, 40, 140, .10);
-  --font-head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-music: "Noto Music", "Bravura Text", "Segoe UI Symbol", "Apple Symbols", "Symbola", serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.5;
-  -webkit-tap-highlight-color: transparent;
-}
-h1, h2, h3, h4 { font-family: var(--font-head); margin: 0 0 .4em; line-height: 1.2; }
-h1 { font-size: 2rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.2rem; }
-p { margin: 0 0 .8em; }
-a { color: var(--primary-dark); }
-button { font-family: inherit; font-size: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* ======================================================================
+   NOTEWORTHY SENIOR — styles
+   ----------------------------------------------------------------------
+   BRAND COLOURS (identical to Noteworthy Junior)
+   Taken from the St Christopher's School Bahrain website (www.st-chris.net):
+   teal #00586F, red #DB0032, light blue #B9D2DC, on white and cool greys.
+   To adjust the look, change only the values in this block.
+   ====================================================================== */
+:root{
+  --brand-primary:#00586f;        /* school teal: headings, primary buttons, top-bar line */
+  --brand-primary-dark:#013c4b;   /* darker teal: pressed/hover buttons */
+  --brand-primary-ink:#ffffff;    /* text/icons shown on top of the teal */
+  --brand-secondary:#00586f;      /* links, small labels */
+  --brand-accent:#db0032;         /* school red: focus rings, badges, attention */
+  --brand-highlight:#b9d2dc;      /* school light blue */
+  --brand-tint:#e3eef2;           /* very light blue: icon tiles, selected chips */
+  --brand-title-accent:#db0032;   /* colour of the word "Senior" wherever the app name appears */
 
-/* =====================================================================
-   LAYOUT: top bar, side nav (desktop) / bottom nav (mobile), main
-   ===================================================================== */
-.topbar {
-  position: sticky; top: 0; z-index: 20;
-  display: flex; align-items: center; gap: 12px;
-  padding: 10px 18px;
-  background: var(--card);
-  border-bottom: 2px solid var(--line);
-}
-.logo { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; }
-.logo span.note { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 1.1rem; }
-.topbar .spacer { flex: 1; }
-.stat-pill { display: flex; align-items: center; gap: 6px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: var(--bg); }
-.stat-pill.streak { color: var(--orange); }
-.stat-pill.points { color: var(--primary-dark); }
+  /* ----- app neutrals (as Junior) ----- */
+  --bg:#f2f5f6; --surface:#ffffff; --surface-2:#f7f9fa;
+  --ink:#212121; --ink-2:#4a5a61; --line:#d0d5d2;
+  --ok:#1b7a43; --ok-bg:#e4f4ea; --bad:#b3002a; --bad-bg:#fdecef; --info-bg:#e3eef2;
+  --gold:#eea320; --gold-bg:#fdf4e0;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,40,52,.06),0 6px 18px rgba(0,40,52,.08);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-music:"Noto Music","Bravura Text","Segoe UI Symbol","Apple Symbols","Symbola",serif;
 
-.shell { display: flex; min-height: calc(100vh - 60px); }
-.sidenav {
-  width: 220px; flex-shrink: 0; padding: 16px 10px;
-  border-right: 2px solid var(--line); background: var(--card);
-  position: sticky; top: 60px; height: calc(100vh - 60px); overflow-y: auto;
+  /* ----- names used by the Senior screens, mapped onto the school palette ----- */
+  --card:var(--surface); --muted:var(--ink-2);
+  --primary:var(--brand-primary); --primary-dark:var(--brand-primary-dark);
+  --green:var(--ok); --green-dark:#145c32;
+  --red:var(--brand-accent); --red-dark:var(--bad);
+  --yellow:var(--gold); --yellow-dark:#b97a0c;
+  --orange:var(--brand-accent);
+  --blue:var(--brand-primary); --teal:var(--brand-primary); --pink:var(--brand-accent);
+  --locked:#b8c2c6;
+  --font-head:var(--font); --font-body:var(--font);
+  color-scheme:light;
 }
-.navbtn {
-  display: flex; align-items: center; gap: 12px; width: 100%;
-  padding: 11px 14px; margin-bottom: 4px;
-  border: 2px solid transparent; border-radius: 14px; background: none;
-  font-weight: 800; color: var(--muted); text-align: left; text-decoration: none;
-  text-transform: uppercase; letter-spacing: .03em; font-size: .85rem;
-}
-.navbtn .ico { font-size: 1.4rem; width: 28px; text-align: center; }
-.navbtn:hover { background: var(--bg); }
-.navbtn.active { color: var(--primary); background: #efeaff; border-color: #cfc3ff; }
-main { flex: 1; min-width: 0; padding: 24px 28px 110px; }
-.wrap { max-width: 860px; margin: 0 auto; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.45;
+  min-height:100vh;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .4em}
+h1{font-size:1.7rem;color:var(--brand-primary)} h2{font-size:1.3rem;color:var(--brand-primary)} h3{font-size:1.08rem}
+.sr{color:var(--brand-title-accent)}
+p{margin:0 0 .7em}
+a{color:var(--brand-secondary)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-@media (max-width: 820px) {
-  .sidenav {
-    position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 30;
-    width: auto; height: auto; padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    display: flex; justify-content: space-around;
-    border-right: none; border-top: 2px solid var(--line);
-  }
-  .navbtn { flex-direction: column; gap: 0; padding: 4px 2px; margin: 0; font-size: .58rem; letter-spacing: 0; justify-content: center; text-align: center; }
-  .navbtn .ico { font-size: 1.35rem; width: auto; }
-  main { padding: 16px 16px 100px; }
-  h1 { font-size: 1.6rem; }
-  .topbar { padding: 8px 12px; }
-  .logo { font-size: 1.2rem; }
-}
-@media (max-width: 400px) { .navbtn .lbl { display: none; } }
+/* ---------- top bar (as Junior) ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  background:var(--surface);color:var(--brand-primary);border-bottom:4px solid var(--brand-primary);padding:8px 14px;min-height:64px;
+  padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+.topbar-left{display:flex;gap:8px;flex:1;align-items:center}
+.topbar .spacer{flex:1}
+.tb-btn{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);
+  background:var(--surface);color:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.tb-btn:hover{background:var(--brand-tint);border-color:var(--brand-primary)}
+.stat-pill{display:flex;align-items:center;gap:6px;font-weight:800;min-height:40px;padding:0 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand-primary)}
+.stat-pill.streak{color:var(--brand-accent)}
+.brand-mini{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:700;font-size:.9rem}
+.brand-mini .brand-name{line-height:1.1;text-align:right}
+.logo-slot{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo-slot img{display:block;height:100%;width:100%;object-fit:contain}
+.logo-slot.has-logo{background:var(--brand-primary);border-radius:50%}
+.logo-slot.has-logo img{width:86%;height:86%}
+.brand-mini .logo-slot{width:50px;height:50px}
+/* "Noteworthy" lettering from the Junior wordmark, followed by a red "SR." */
+.wordmark-sr{display:inline-flex;align-items:flex-start;gap:.02em;white-space:nowrap}
+.wordmark-sr img{display:block;height:100%;width:auto}
+.wordmark-sr .mark{font-weight:900;font-style:italic;color:var(--brand-title-accent);font-size:.38em;line-height:1;margin-top:.2em;letter-spacing:-.01em;font-family:"Arial Rounded MT Bold","Nunito",var(--font)}
+.brand-mini .wordmark-sr{height:38px;font-size:38px}
+@media (max-width:760px){.brand-mini .wordmark-sr{display:none}}
+@media (max-width:520px){.tb-btn span,.stat-pill .lbl{display:none} body{font-size:17px}}
 
-/* =====================================================================
-   COMMON COMPONENTS
-   ===================================================================== */
-.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 18px; border: 2px solid var(--line); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 22px; border-radius: 14px; border: none;
-  font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: .92rem;
-  color: #fff; background: var(--primary); box-shadow: 0 4px 0 var(--primary-dark);
-  transition: transform .08s, box-shadow .08s, filter .15s; text-decoration: none;
+/* ---------- layout: side nav (desktop) / bottom nav (mobile) ---------- */
+.shell{display:flex;min-height:calc(100vh - 68px)}
+.sidenav{width:230px;flex-shrink:0;padding:16px 10px;border-right:1px solid var(--line);background:var(--surface);
+  position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
+.navbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;margin-bottom:4px;
+  border:2px solid transparent;border-radius:14px;background:none;font-weight:700;color:var(--ink-2);text-align:left;text-decoration:none;font-size:1rem}
+.navbtn .ico{font-size:1.35rem;width:28px;text-align:center}
+.navbtn:hover{background:var(--surface-2)}
+.navbtn.active{color:var(--brand-primary);background:var(--brand-tint);border-color:var(--brand-primary)}
+main{flex:1;min-width:0;padding:18px 24px 110px}
+.wrap{max-width:900px;margin:0 auto}
+@media (max-width:820px){
+  .sidenav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;width:auto;height:auto;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;
+    border-right:none;border-top:4px solid var(--brand-primary)}
+  .navbtn{flex-direction:column;gap:0;min-height:52px;padding:4px 2px;margin:0;font-size:.62rem;justify-content:center;text-align:center}
+  .navbtn .ico{font-size:1.3rem;width:auto}
+  main{padding:16px 16px 100px}
+  .topbar{padding:8px 12px}
 }
-.btn:hover { filter: brightness(1.07); }
-.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
-.btn.green { background: var(--green); box-shadow: 0 4px 0 var(--green-dark); }
-.btn.yellow { background: var(--yellow); color: #4a3500; box-shadow: 0 4px 0 var(--yellow-dark); }
-.btn.red { background: var(--red); box-shadow: 0 4px 0 var(--red-dark); }
-.btn.ghost { background: var(--card); color: var(--primary-dark); border: 2px solid var(--line); box-shadow: 0 4px 0 var(--line); }
-.btn.big { padding: 16px 30px; font-size: 1.05rem; }
-.btn.block { width: 100%; }
-.btn:disabled { background: var(--locked); box-shadow: 0 4px 0 #aaa5c0; cursor: not-allowed; filter: none; transform: none; color: #fff; }
-.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-.muted { color: var(--muted); }
-.small { font-size: .88rem; }
-.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 800; background: #efeaff; color: var(--primary-dark); }
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-.bar { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
-.bar > i { display: block; height: 100%; border-radius: 999px; background: var(--green); transition: width .5s ease; }
-.fade-in { animation: fadeIn .35s ease both; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
-@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width:400px){.navbtn .lbl{display:none}}
+
+/* ---------- common components (as Junior) ---------- */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 20px;border-radius:14px;
+  border:2px solid var(--brand-primary);background:var(--brand-primary);color:var(--brand-primary-ink);font-weight:700;text-decoration:none;
+  transition:transform .08s,background .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.btn:hover{background:var(--brand-primary-dark);border-color:var(--brand-primary-dark)}
+.btn:active{transform:scale(.97)}
+.btn.green{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.green:hover{background:var(--green-dark)}
+.btn.yellow{background:var(--brand-highlight);border-color:var(--brand-highlight);color:var(--brand-primary-dark)}
+.btn.yellow:hover{background:#a6c4d0}
+.btn.red{background:var(--surface);color:var(--bad);border-color:var(--bad)}
+.btn.red:hover{background:var(--bad-bg)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.big{min-height:64px;font-size:1.1rem;padding:0 28px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.muted{color:var(--ink-2)}
+.small{font-size:.88rem}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--brand-tint);color:var(--brand-primary)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--ok);transition:width .5s ease}
+.fade-in{animation:fadeIn .35s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Play button */
-.playbtn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
-  border-radius: 999px; border: 2px solid #cfe3ff; background: #eaf3ff; color: #1560c4;
-  font-weight: 800; font-size: .9rem; margin: 6px 6px 6px 0;
-}
-.playbtn:hover { background: #dcebff; }
-.playbtn.playing { background: var(--blue); color: #fff; border-color: var(--blue); }
-.playbtn .tri { font-size: .8rem; }
+.playbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--brand-highlight);
+  background:var(--brand-tint);color:var(--brand-primary);font-weight:800;font-size:.92rem;margin:6px 6px 6px 0}
+.playbtn:hover{border-color:var(--brand-primary)}
+.playbtn.playing{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
+.playbtn .tri{font-size:.8rem}
 
 /* Notation */
-.notation { background: #fffdf6; border: 2px solid #f1e9cf; border-radius: 14px; padding: 8px; margin: 10px 0; overflow-x: auto; }
-.notation svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.notation{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin:10px 0;overflow-x:auto}
+.notation svg{display:block;max-width:100%;height:auto;margin:0 auto}
 
-/* =====================================================================
-   HOME
-   ===================================================================== */
-.hero { background: linear-gradient(135deg, #6c4cf1, #9b5cff 55%, #ff5fa2); color: #fff; border: none; position: relative; overflow: hidden; }
-.hero h1 { font-size: 2.1rem; }
-.hero .deco { position: absolute; right: -10px; top: -20px; font-size: 9rem; opacity: .15; transform: rotate(14deg); pointer-events: none; }
-.statcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
-.statcard { text-align: center; padding: 16px 10px; }
-.statcard .big { font-family: var(--font-head); font-size: 2rem; font-weight: 700; }
-.statcard .lbl { font-size: .8rem; text-transform: uppercase; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
-@media (max-width: 520px) { .statcards { gap: 8px; } .statcard .big { font-size: 1.5rem; } }
-.quicklinks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-.quicklink { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 10px; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); font-weight: 800; box-shadow: 0 4px 0 var(--line); transition: transform .1s; }
-.quicklink:hover { transform: translateY(-2px); }
-.quicklink .ico { font-size: 2rem; }
+/* ---------- home ---------- */
+.hero{position:relative;overflow:hidden}
+.hero-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.hero-head .logo-slot{width:96px;height:96px}
+.hero-head .wordmark-sr{height:64px;font-size:64px;max-width:100%}
+.hero-head .school{font-weight:700;color:var(--ink-2);margin:4px 0 0}
+@media (max-width:520px){.hero-head .wordmark-sr{height:46px;font-size:46px}.hero-head .logo-slot{width:72px;height:72px}}
+.hero h1{font-size:1.6rem}
+.hero .deco{display:none}
+.statcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.statcard{text-align:center;padding:16px 10px}
+.statcard .big{font-size:1.9rem;font-weight:800}
+.statcard .lbl{font-size:.85rem;font-weight:700;color:var(--ink-2)}
+@media (max-width:520px){.statcards{gap:8px}.statcard .big{font-size:1.4rem}}
+.quicklinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.quicklink{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--surface);border:2px solid transparent;
+  border-radius:var(--radius);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);font-weight:700;transition:transform .1s,border-color .15s}
+.quicklink:hover{border-color:var(--brand-primary)}
+.quicklink:active{transform:scale(.98)}
+.quicklink .ico{font-size:1.8rem;width:64px;height:64px;border-radius:18px;background:var(--brand-tint);display:flex;align-items:center;justify-content:center}
 
-/* =====================================================================
-   COURSE MAP (Duolingo-style path)
-   ===================================================================== */
-.path-section { margin-bottom: 34px; }
-.path-banner { border-radius: var(--radius); padding: 16px 20px; color: #fff; display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); }
-.path-banner .ico { font-size: 2.2rem; }
-.path-banner h2 { margin: 0; font-size: 1.3rem; }
-.path-banner p { margin: 0; opacity: .92; font-size: .9rem; }
-.path { display: flex; flex-direction: column; align-items: center; padding: 18px 0 4px; }
-.node-wrap { display: flex; flex-direction: column; align-items: center; margin: 8px 0; transition: transform .3s; }
-.node {
-  width: 78px; height: 78px; border-radius: 50%; border: none;
-  display: grid; place-items: center; font-size: 2rem; color: #fff;
-  background: var(--c, var(--primary)); box-shadow: 0 7px 0 rgba(0,0,0,.22);
-  position: relative; transition: transform .1s;
-}
-.node:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.22); }
-.node.locked { background: var(--locked); box-shadow: 0 7px 0 #aaa5c0; color: #fff; }
-.node.completed::after { content: "★"; position: absolute; right: -6px; top: -6px; background: var(--yellow); color: #6b4c00; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; border: 3px solid #fff; }
-.node.current { animation: pulse 1.8s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 0 rgba(108,76,241,.45); } 70% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 16px rgba(108,76,241,0); } 100% { box-shadow: 0 7px 0 rgba(0,0,0,.22), 0 0 0 0 rgba(108,76,241,0); } }
-.node-ring { padding: 6px; border-radius: 50%; background: conic-gradient(var(--c, var(--primary)) var(--pct, 0%), var(--line) 0); }
-.node-label { margin-top: 10px; font-weight: 800; font-size: .9rem; text-align: center; max-width: 160px; }
-.node-label .st { display: block; font-weight: 700; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+/* ---------- course map ---------- */
+.path-section{margin-bottom:34px}
+.path-banner{border-radius:var(--radius);padding:16px 20px;color:#fff;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow)}
+.path-banner .ico{font-size:2.2rem}
+.path-banner h2{margin:0;font-size:1.3rem;color:#fff}
+.path-banner p{margin:0;opacity:.92;font-size:.9rem}
+.path{display:flex;flex-direction:column;align-items:center;padding:18px 0 4px}
+.node-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0;transition:transform .3s}
+.node{width:78px;height:78px;border-radius:50%;border:none;display:grid;place-items:center;font-size:2rem;color:#fff;
+  background:var(--c,var(--primary));box-shadow:0 6px 0 rgba(0,40,52,.25);position:relative;transition:transform .1s}
+.node:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,40,52,.25)}
+.node.locked{background:var(--locked);box-shadow:0 6px 0 #9aa6ab;color:#fff}
+.node.completed::after{content:"★";position:absolute;right:-6px;top:-6px;background:var(--gold);color:#fff;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-size:1rem;border:3px solid #fff}
+.node.current{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 6px 0 rgba(0,40,52,.25),0 0 0 0 rgba(219,0,50,.4)}70%{box-shadow:0 6px 0 rgba(0,40,52,.25),0 0 0 16px rgba(219,0,50,0)}100%{box-shadow:0 6px 0 rgba(0,40,52,.25),0 0 0 0 rgba(219,0,50,0)}}
+.node-ring{padding:6px;border-radius:50%;background:conic-gradient(var(--c,var(--primary)) var(--pct,0%),var(--line) 0)}
+.node-label{margin-top:10px;font-weight:800;font-size:.92rem;text-align:center;max-width:170px}
+.node-label .st{display:block;font-weight:700;font-size:.76rem;color:var(--ink-2)}
 
 /* Topic sheet (modal) */
-.overlay { position: fixed; inset: 0; background: rgba(25, 18, 60, .45); z-index: 50; display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .2s; }
-.sheet { background: var(--card); width: 100%; max-width: 560px; border-radius: 24px 24px 0 0; padding: 24px 22px calc(26px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; animation: slideUp .25s ease; }
-@media (min-width: 821px) { .overlay { align-items: center; } .sheet { border-radius: 24px; } }
-@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-.lesson-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; margin-bottom: 10px; background: var(--card); width: 100%; text-align: left; font-weight: 700; color: var(--ink); }
-.lesson-item:hover { border-color: #cfc3ff; background: #faf8ff; }
-.lesson-item .chk { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: #fff; font-size: .9rem; flex-shrink: 0; }
-.lesson-item.done .chk { background: var(--green); }
+.overlay{position:fixed;inset:0;background:rgba(20,25,40,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
+.sheet{background:var(--surface);width:100%;max-width:560px;border-radius:var(--radius) var(--radius) 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;animation:slideUp .25s ease}
+@media (min-width:821px){.overlay{align-items:center}.sheet{border-radius:var(--radius)}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.lesson-item{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;
+  background:var(--surface);width:100%;text-align:left;font-weight:700;color:var(--ink)}
+.lesson-item:hover{border-color:var(--brand-primary);background:var(--brand-tint)}
+.lesson-item .chk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand-tint);color:var(--brand-primary);font-size:.9rem;font-weight:800;flex-shrink:0}
+.lesson-item.done .chk{background:var(--ok-bg);color:var(--ok)}
 
-/* =====================================================================
-   LESSON + QUIZ
-   ===================================================================== */
-.progress-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-.progress-head .bar { flex: 1; height: 16px; }
-.closebtn { border: none; background: none; font-size: 1.6rem; color: var(--muted); padding: 4px 8px; border-radius: 10px; }
-.closebtn:hover { background: var(--line); }
-.lesson-card { min-height: 300px; }
-.lesson-card h2 { color: var(--primary-dark); }
-.lesson-card .body { font-size: 1.08rem; }
-.lesson-card ul { padding-left: 1.2em; margin: 0 0 .8em; }
-.lesson-card li { margin-bottom: .3em; }
-.tip { background: #fff7dd; border-left: 6px solid var(--yellow); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: .95rem; }
-.tip b:first-child { color: #8a6100; }
-.lesson-nav { display: flex; justify-content: space-between; gap: 12px; }
-.qtext { font-size: 1.2rem; font-weight: 800; margin-bottom: 14px; }
-.options { display: grid; gap: 10px; }
-.opt {
-  text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--line);
-  background: var(--card); font-weight: 700; color: var(--ink); box-shadow: 0 4px 0 var(--line);
-  transition: transform .08s, border-color .15s, background .15s; display: flex; gap: 12px; align-items: center;
-}
-.opt .key { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-size: .8rem; color: var(--muted); flex-shrink: 0; }
-.opt:hover:not(:disabled) { border-color: #cfc3ff; background: #faf8ff; }
-.opt.selected { border-color: var(--blue); background: #eaf3ff; box-shadow: 0 4px 0 #b6d4ff; }
-.opt.correct { border-color: var(--green); background: #e4f8ec; box-shadow: 0 4px 0 #a8e2bf; animation: pop .3s; }
-.opt.wrong { border-color: var(--red); background: #ffe9ea; box-shadow: 0 4px 0 #f6b3b7; animation: shake .3s; }
-.opt:disabled { cursor: default; }
-.short-input { width: 100%; padding: 14px 16px; font-size: 1.1rem; border-radius: 14px; border: 2px solid var(--line); font-family: inherit; }
-.short-input:focus { border-color: var(--primary); outline: none; }
-.feedback { border-radius: 16px; padding: 16px 18px; margin-top: 16px; animation: slideUp .25s; }
-.feedback.good { background: #e4f8ec; color: #11602f; }
-.feedback.bad { background: #ffe9ea; color: #8d1d24; }
-.feedback h3 { margin-bottom: .2em; }
-.result-big { text-align: center; padding: 30px 20px; }
-.result-big .emoji { font-size: 4rem; animation: pop .5s; }
-.result-big .score { font-family: var(--font-head); font-size: 3rem; font-weight: 700; color: var(--primary); }
+/* ---------- lesson + quiz ---------- */
+.progress-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.progress-head .bar{flex:1;height:16px}
+.closebtn{border:2px solid var(--line);background:var(--surface);font-size:1.3rem;color:var(--ink-2);width:48px;height:48px;border-radius:12px}
+.closebtn:hover{background:var(--brand-tint);border-color:var(--brand-primary)}
+.lesson-card{min-height:300px}
+.lesson-card h2{color:var(--brand-primary)}
+.lesson-card .body{font-size:1.06rem}
+.lesson-card ul{padding-left:1.2em;margin:0 0 .8em}
+.lesson-card li{margin-bottom:.3em}
+.tip{background:var(--info-bg);border-left:6px solid var(--brand-primary);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.95rem}
+.tip b:first-child{color:var(--brand-primary)}
+.lesson-nav{display:flex;justify-content:space-between;gap:12px}
+.qtext{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.options{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;color:var(--ink);
+  transition:transform .08s,border-color .15s,background .15s;display:flex;gap:12px;align-items:center}
+.opt .key{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--ink-2);flex-shrink:0}
+.opt:hover:not(:disabled){border-color:var(--brand-primary);background:var(--surface-2)}
+.opt.selected{border-color:var(--brand-primary);background:var(--brand-tint)}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg);animation:pop .3s}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);animation:shake .3s}
+.opt:disabled{cursor:default}
+.short-input{width:100%;min-height:54px;padding:10px 16px;font-size:1.1rem;border-radius:14px;border:2px solid var(--line);font-family:inherit;background:#fff}
+.short-input:focus{border-color:var(--brand-primary);outline:none}
+.feedback{border-radius:var(--radius);padding:16px 18px;margin-top:16px;animation:slideUp .25s}
+.feedback.good{background:var(--ok-bg);color:var(--ok)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.feedback h3{margin-bottom:.2em}
+.result-big{text-align:center;padding:30px 20px}
+.result-big .emoji{font-size:4rem;animation:pop .5s}
+.result-big .score{font-size:3rem;font-weight:800;color:var(--brand-primary)}
 
-/* =====================================================================
-   EAR TRAINER
-   ===================================================================== */
-.modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.mode { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); font-weight: 800; color: var(--muted); }
-.mode.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-.bigplay { width: 120px; height: 120px; border-radius: 50%; border: none; font-size: 3rem; background: var(--blue); color: #fff; box-shadow: 0 8px 0 #1866c9; display: grid; place-items: center; margin: 10px auto 20px; transition: transform .1s; }
-.bigplay:active { transform: translateY(5px); box-shadow: 0 3px 0 #1866c9; }
-.bigplay.playing { animation: pulse 1.2s infinite; }
-.ear-answers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.ear-answers .opt { justify-content: center; text-align: center; }
-.rhythm-opt { flex-direction: column; padding: 8px; }
-.rhythm-opt svg { width: auto; height: 64px; max-width: 100%; }
-.ear-answers.rhythms { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+/* ---------- ear trainer ---------- */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.mode{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:700;color:var(--ink)}
+.mode:hover{border-color:var(--brand-primary)}
+.mode.active{background:var(--brand-primary);color:#fff;border-color:var(--brand-primary)}
+.bigplay{width:120px;height:120px;border-radius:50%;border:none;font-size:3rem;background:var(--brand-primary);color:#fff;box-shadow:var(--shadow);
+  display:grid;place-items:center;margin:10px auto 20px;transition:transform .1s}
+.bigplay:hover{background:var(--brand-primary-dark)}
+.bigplay:active{transform:scale(.96)}
+.bigplay.playing{animation:pulse 1.2s infinite}
+.ear-answers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ear-answers .opt{justify-content:center;text-align:center}
+.rhythm-opt{flex-direction:column;padding:8px}
+.rhythm-opt svg{width:auto;height:64px;max-width:100%}
+.ear-answers.rhythms{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 
-/* =====================================================================
-   STUDY PIECES / GLOSSARY / PROGRESS / SETTINGS
-   ===================================================================== */
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-.setwork { border: 2px dashed #cfc3ff; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #faf8ff; }
-.setwork h4 { margin-bottom: .2em; }
-.feature-list li { margin-bottom: .35em; }
-.search { width: 100%; padding: 14px 18px; border-radius: 999px; border: 2px solid var(--line); font-size: 1.05rem; font-family: inherit; margin-bottom: 14px; }
-.search:focus { border-color: var(--primary); outline: none; }
-.term { padding: 14px 18px; border-bottom: 2px solid var(--line); }
-.term:last-child { border-bottom: none; }
-.term dt { font-weight: 800; font-family: var(--font-head); font-size: 1.1rem; color: var(--primary-dark); }
-.term dd { margin: 2px 0 0; }
-mark { background: #ffe9a8; border-radius: 3px; }
-.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-.badge { text-align: center; padding: 14px 8px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); }
-.badge .ico { font-size: 2.4rem; display: block; }
-.badge .nm { font-weight: 800; font-size: .9rem; }
-.badge .ds { font-size: .75rem; color: var(--muted); }
-.badge.locked { opacity: .45; filter: grayscale(1); }
-.badge.earned { border-color: var(--yellow); background: #fffbea; }
-.topic-score { display: grid; grid-template-columns: 1fr 120px 52px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.topic-score:last-child { border-bottom: none; }
-.weak-item { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.field { margin-bottom: 18px; }
-.field label { display: block; font-weight: 800; margin-bottom: 6px; }
-.field input[type=text], .field select { width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); font-size: 1rem; font-family: inherit; background: var(--card); color: var(--ink); }
-.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
-.toggle { width: 56px; height: 32px; border-radius: 999px; border: none; background: var(--locked); position: relative; flex-shrink: 0; transition: background .2s; }
-.toggle::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .2s; }
-.toggle.on { background: var(--green); }
-.toggle.on::after { left: 28px; }
+/* ---------- study pieces / glossary / progress / settings ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.setwork{border:1px solid var(--line);border-left:6px solid var(--brand-primary);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:var(--surface-2)}
+.setwork h4{margin-bottom:.2em}
+.feature-list li{margin-bottom:.35em}
+.search{width:100%;min-height:54px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);font-size:1.05rem;font-family:inherit;margin-bottom:14px;background:#fff}
+.search:focus{border-color:var(--brand-primary);outline:none}
+.term{padding:14px 18px;border-bottom:1px solid var(--line)}
+.term:last-child{border-bottom:none}
+.term dt{font-weight:800;font-size:1.08rem;color:var(--brand-primary)}
+.term dd{margin:2px 0 0}
+mark{background:var(--brand-highlight);border-radius:3px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.badge{text-align:center;padding:14px 8px;border-radius:var(--radius);border:2px solid var(--line);background:var(--surface)}
+.badge .ico{font-size:2.4rem;display:block}
+.badge .nm{font-weight:800;font-size:.9rem}
+.badge .ds{font-size:.78rem;color:var(--ink-2)}
+.badge.locked{opacity:.45;filter:grayscale(1)}
+.badge.earned{border-color:var(--brand-accent);background:var(--bad-bg)}
+.topic-score{display:grid;grid-template-columns:1fr 120px 52px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.topic-score:last-child{border-bottom:none}
+.weak-item{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:800;margin-bottom:6px}
+.field input[type=text],.field select{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.toggle{width:56px;height:32px;border-radius:999px;border:none;background:var(--locked);position:relative;flex-shrink:0;transition:background .2s}
+.toggle::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle.on{background:var(--brand-primary)}
+.toggle.on::after{left:28px}
 
-/* Toasts + confetti */
-.toasts { position: fixed; top: 74px; right: 16px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
-.toast { background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-weight: 800; box-shadow: var(--shadow); animation: toastIn .3s ease, toastOut .4s ease 2.6s forwards; }
-@keyframes toastIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes toastOut { to { transform: translateX(40px); opacity: 0; } }
-.confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 90; pointer-events: none; animation: fall linear forwards; border-radius: 2px; }
-@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+/* ---------- toasts + confetti ---------- */
+.toasts{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:100;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+@media (max-width:820px){.toasts{bottom:90px}}
+.toast{background:var(--surface);color:var(--ink);border:2px solid var(--brand-primary);padding:12px 18px;border-radius:var(--radius);font-weight:700;box-shadow:var(--shadow);
+  animation:toastIn .3s ease,toastOut .4s ease 2.6s forwards}
+@keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes toastOut{to{transform:translateY(10px);opacity:0}}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:90;pointer-events:none;animation:fall linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+/* ---------- practice chart, backups, help (as Junior) ---------- */
+.days{display:flex;gap:4px;align-items:flex-end;height:90px}
+.days .d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.66rem;color:var(--ink-2);font-weight:700}
+.days .d i{display:block;width:100%;max-width:26px;background:var(--brand-secondary);border-radius:5px 5px 0 0;min-height:2px}
+.days .d i.z{background:var(--line)}
+.fb{border-radius:var(--radius-sm);padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:54px;margin-top:14px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb:empty{display:none}
+textarea.code{width:100%;min-height:90px;border-radius:12px;border:2px solid var(--line);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+.help h2{margin-top:1.2em}
+.help li{margin-bottom:.35em}
+
+/* ---------- keyboard tool (as Junior's piano) ---------- */
+.piano-wrap{overflow-x:auto;padding-bottom:6px}
+.piano{position:relative;display:flex;height:170px;min-width:600px;user-select:none;-webkit-user-select:none;touch-action:pan-x}
+.pk{position:relative;flex:1;border:2px solid var(--ink);border-right-width:0;background:#fff;border-radius:0 0 8px 8px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font-weight:800;font-size:.75rem;color:var(--ink-2)}
+.pk:last-of-type{border-right-width:2px}
+.pk.black{position:absolute;top:0;height:60%;flex:none;background:var(--ink);border-radius:0 0 6px 6px;z-index:2;border:0}
+.pk.down{background:var(--brand-tint)} .pk.black.down{background:#566}
+.pk.hl{background:var(--brand-highlight)} .pk.black.hl{background:var(--brand-secondary)}
+.pk.hl::after{content:"";position:absolute;bottom:30px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--brand-accent)}
+.pk.black.hl::after{background:#fff;bottom:20px}
+.kb-pickers{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.kb-pickers label{display:flex;flex-direction:column;font-weight:800;font-size:.9rem;gap:4px}
+.kb-pickers select{min-height:50px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--surface);font-size:1rem}
+.kb-result{min-height:32px;font-size:1.1rem;margin-bottom:6px}
+.kb-result b{color:var(--brand-primary)}
+
+/* ---------- dictation ---------- */
+.dict-stave svg{cursor:pointer}
+.dict-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.dict-cells .rhythm-opt{align-items:center;gap:4px}
+.dict-cells .rhythm-opt svg{height:56px}
+.dict-name{min-width:54px;padding:0 10px}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="logo" href="#/home"><span class="note">♪</span> Noteworthy</a>
-  <div class="spacer"></div>
-  <div class="stat-pill streak" title="Daily streak">🔥 <span id="tb-streak">0</span></div>
-  <div class="stat-pill points" title="Total points">⭐ <span id="tb-points">0</span></div>
+  <div class="topbar-left">
+    <button id="btnSwitch" class="tb-btn" type="button" title="Go to the page where you choose Noteworthy Junior or Senior" aria-label="Choose app" onclick="nwChooseApp()"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Choose App</span></button>
+    <div class="stat-pill streak" title="Daily streak">🔥 <span id="tb-streak">0</span></div>
+    <div class="stat-pill points" title="Total points">⭐ <span id="tb-points">0</span></div>
+  </div>
+  <a class="brand-mini" href="#/home" aria-label="Noteworthy Senior home">
+    <span class="brand-name" data-wordmark>Noteworthy<br><span class="sr">Senior</span></span>
+    <span class="logo-slot" data-logo></span>
+  </a>
 </header>
 <div class="shell">
   <nav class="sidenav" id="nav" aria-label="Main"></nav>
@@ -361,12 +399,12 @@ mark { background: #ffe9a8; border-radius: 3px; }
    ========================================================================= */
 const COURSE_PACKS = {
 
-  "gcse-aqa-8271": {
-    id: "gcse-aqa-8271",
+  "gcse-edexcel-1mu0": {
+    id: "gcse-edexcel-1mu0",
     title: "GCSE Music",
-    board: "AQA",
-    code: "8271",
-    description: "Theory and listening for AQA GCSE Music (8271).",
+    board: "Pearson Edexcel",
+    code: "1MU0",
+    description: "Theory, set works and listening for Pearson Edexcel GCSE Music (1MU0).",
 
     paths: [
       /* ------------------------------------------------------------------
@@ -374,7 +412,7 @@ const COURSE_PACKS = {
          ------------------------------------------------------------------ */
       {
         id: "core", title: "Core theory", subtitle: "The building blocks of every exam question",
-        icon: "🎼", color: "#6c4cf1",
+        icon: "🎼", color: "#00586f",
         topics: [
           /* ---------------- NOTATION ---------------- */
           {
@@ -398,7 +436,7 @@ const COURSE_PACKS = {
               {
                 id: "core-notation-2", title: "Note values, rests and accidentals",
                 cards: [
-                  { h: "Note values", html: "AQA uses British names. In crotchet beats:<ul><li><b>Semibreve</b> = 4</li><li><b>Minim</b> = 2</li><li><b>Crotchet</b> = 1</li><li><b>Quaver</b> = ½</li><li><b>Semiquaver</b> = ¼</li></ul>",
+                  { h: "Note values", html: "UK exam boards, including Edexcel, use British names. In crotchet beats:<ul><li><b>Semibreve</b> = 4</li><li><b>Minim</b> = 2</li><li><b>Crotchet</b> = 1</li><li><b>Quaver</b> = ½</li><li><b>Semiquaver</b> = ¼</li></ul>",
                     notation: { clef: "treble", seq: "B4/4 | B4/2 B4/2 | B4/1 B4/1 B4/0.5 B4/0.5 B4/0.25 B4/0.25 B4/0.25 B4/0.25", labels: ["semibreve", "minim", "", "crotchet", "", "quaver", "", "semiquaver"] }, play: true },
                   { h: "Dotted notes", html: "A <b>dot</b> after a note adds <b>half its value</b> again. A dotted minim = 2 + 1 = <b>3 beats</b>. A dotted crotchet = 1 + ½ = <b>1½ beats</b>, usually followed by a quaver to make a <b>dotted rhythm</b>.",
                     notation: { clef: "treble", time: "4/4", seq: "G4/3 G4/1 | G4/1.5 A4/0.5 B4/2" }, play: true },
@@ -850,222 +888,545 @@ const COURSE_PACKS = {
       },
 
       /* ------------------------------------------------------------------
-         AREA OF STUDY 1: Western classical tradition 1650–1910
+         AREA OF STUDY 1: Instrumental Music 1700–1820
+         Set works: Bach – Brandenburg Concerto No. 5, 3rd mvt;
+                    Beethoven – Piano Sonata No. 8 'Pathétique', 1st mvt
          ------------------------------------------------------------------ */
       {
-        id: "aos1", title: "AoS1: Western classical tradition 1650–1910", subtitle: "Baroque, Classical and Romantic music",
-        icon: "🏛️", color: "#2f8cff",
+        id: "aos1", title: "AoS1: Instrumental Music 1700–1820", subtitle: "Baroque and Classical: Bach and Beethoven",
+        icon: "🎻", color: "#2a7d93",
         topics: [
           {
-            id: "aos1-intro", title: "Three periods", icon: "🎻",
+            id: "edx1-intro", title: "Baroque and Classical", icon: "🏛️",
             lessons: [
               {
-                id: "aos1-intro-1", title: "Baroque, Classical and Romantic",
+                id: "edx1-intro-1", title: "Two styles, 1700–1820",
                 cards: [
-                  { h: "Baroque (c.1600–1750)", html: "Bach, Handel and Vivaldi. Listen for:<ul><li><b>Basso continuo</b> – harpsichord/organ + cello playing chords and bass line</li><li><b>Terraced dynamics</b></li><li><b>Ornaments</b> such as trills</li><li><b>Contrapuntal</b> textures and <b>sequences</b></li><li>Forms: <b>concerto grosso</b>, <b>solo concerto</b>, <b>oratorio</b>, <b>ritornello</b> form</li></ul>",
-                    play: { label: "Baroque-style", voices: ["D5/0.25 C#5/0.25 D5/0.25 A4/0.25 F4/0.25 A4/0.25 D4/0.25 F4/0.25 G4/0.25 E4/0.25 G4/0.25 Bb4/0.25 A4/1", "D3/1 F3/1 E3/1 A2/1"], timbre: "harpsichord", bpm: 90 } },
-                  { h: "Classical (c.1750–1820)", html: "Haydn, Mozart, early Beethoven. Listen for:<ul><li><b>Balanced, regular phrases</b> (e.g. 4 + 4 bars)</li><li>Mostly <b>homophonic</b> – melody and accompaniment</li><li><b>Alberti bass</b> – broken chords in the left hand</li><li>The <b>piano</b> replacing the harpsichord; clarinet joins the orchestra</li><li>Forms: <b>sonata form</b>, symphony, concerto, rondo</li></ul>",
-                    play: { label: "Alberti bass", voices: ["E5/1 G5/1 D5/1.5 E5/0.25 F5/0.25 | E5/2 r/2", "C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/0.25 G4/0.25 E4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 | C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/1"], bpm: 100 } },
-                  { h: "Romantic (c.1820–1910)", html: "Chopin, Schumann, Verdi, Brahms. Listen for:<ul><li><b>Bigger orchestras</b> and wider dynamic range (ppp to fff)</li><li><b>Chromatic</b> harmony and expressive melodies</li><li><b>Rubato</b></li><li><b>Programme music</b> that tells a story</li><li>Virtuoso piano music: nocturnes, mazurkas, character pieces</li></ul>",
-                    play: { label: "Romantic-style", voices: ["E5/1.5 D#5/0.5 E5/1 G5/1 | F#5/1 C5/1 B4/2", "[E3,B3,G4]/2 [E3,C4,G4]/2 | [D#3,A3,F#4]/2 [E3,G3,B3]/2"], timbre: "strings", bpm: 66 } },
-                  { h: "The strands", html: "AQA's AoS1 includes strands such as the <b>Baroque solo concerto</b>, <b>Baroque oratorio</b>, <b>Mozart's piano concertos</b>, <b>Haydn's London symphonies</b>, <b>piano music of Chopin and Schumann</b> and <b>the Requiem of the late Romantic period</b>. One of these contains the study piece for your exam year.",
-                    tip: "<b>Check:</b> Your teacher will confirm which study piece you need – see the <i>Study pieces</i> page." }
+                  { h: "What this Area of Study covers", html: "Instrumental music from <b>1700 to 1820</b>: the late <b>Baroque</b> (to about 1750) and the <b>Classical</b> period (about 1750–1820). Your two set works are <b>Bach's Brandenburg Concerto No. 5</b> (Baroque) and <b>Beethoven's 'Pathétique' Sonata</b> (late Classical, looking ahead to Romanticism)." },
+                  { h: "Baroque fingerprints", html: "<ul><li><b>Basso continuo</b> – a bass instrument plus a harpsichord or organ filling in chords</li><li><b>Contrapuntal</b> (polyphonic) textures, often with <b>imitation</b></li><li><b>Sequences</b> and busy, continuous rhythms</li><li><b>Ornaments</b> such as trills</li><li><b>Terraced dynamics</b> – sudden changes from loud to soft</li></ul>",
+                    play: { label: "Baroque-style imitation", voices: ["A4/0.5 D5/0.5 F#5/0.5 E5/0.5 | D5/0.25 C#5/0.25 B4/0.25 A4/0.25 G4/0.5 B4/0.5 | A4/2", "r/2 | A3/0.5 D4/0.5 F#4/0.5 E4/0.5 | D4/2"], timbre: "harpsichord", bpm: 96 } },
+                  { h: "Classical fingerprints", html: "<ul><li><b>Balanced, regular phrases</b> (question and answer)</li><li>Mostly <b>homophonic</b> – melody and accompaniment</li><li>Accompaniments such as the <b>Alberti bass</b> and <b>broken chords</b></li><li><b>Functional harmony</b> with clear <b>cadences</b></li><li>Gradual dynamics (<b>crescendo</b>, <b>diminuendo</b>) and the new <b>piano</b> (fortepiano)</li></ul>",
+                    play: { label: "Alberti bass", voices: ["E5/1 G5/1 D5/1.5 E5/0.25 F5/0.25 | E5/2 r/2", "C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/0.25 G4/0.25 E4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 B3/0.25 G4/0.25 D4/0.25 G4/0.25 | C4/0.25 G4/0.25 E4/0.25 G4/0.25 C4/2"], timbre: "piano", bpm: 96 } },
+                  { h: "Forms you need to know", html: "<ul><li><b>Binary</b> (AB) and <b>ternary</b> (ABA)</li><li><b>Da capo</b> – 'from the top': the A section is repeated after B, making ABA</li><li><b>Ritornello</b> – a returning tutti theme between solo episodes (Baroque concertos)</li><li><b>Fugue / fugal</b> – one voice states a <b>subject</b>, others enter in imitation</li><li><b>Sonata form</b> – exposition, development, recapitulation (often with an introduction and coda)</li></ul>" },
+                  { h: "Concerto and sonata", html: "A <b>concerto grosso</b> sets a small solo group (the <b>concertino</b>) against the full string group (the <b>ripieno</b> or tutti). A <b>sonata</b> is a piece in several movements for one or two instruments – the Classical piano sonata usually has a fast first movement in <b>sonata form</b>.",
+                    tip: "<b>Exam tip:</b> In Question 9 you may compare a set work with an unfamiliar piece from this period. Learn the fingerprints so you can say <i>which period</i> an unfamiliar extract comes from, and why." }
                 ]
               }
             ],
             questions: [
-              { type: "mc", q: "Which period featured the basso continuo?", options: ["Baroque", "Classical", "Romantic", "20th century"], answer: 0, explain: "Basso continuo (keyboard + bass instrument) is a Baroque feature." },
-              { type: "mc", q: "An Alberti bass is most typical of which period?", options: ["Baroque", "Classical", "Romantic", "Minimalist"], answer: 1, explain: "Alberti bass (broken chords) is a Classical feature, e.g. Mozart." },
-              { type: "mc", q: "Which composer is from the Romantic period?", options: ["Vivaldi", "Haydn", "Chopin", "Handel"], answer: 2, explain: "Chopin (1810–1849) wrote Romantic piano music." },
-              { type: "mc", q: "Balanced, regular phrases and mostly homophonic texture are features of…", options: ["Baroque", "Classical", "Romantic", "Minimalism"], answer: 1, explain: "The Classical style values balance and clarity." },
-              { type: "short", q: "What is the word for music that tells a story or describes a scene?", accept: ["programme music", "program music", "programmatic", "programmatic music"], explain: "Programme music – very popular in the Romantic period." },
-              { type: "mc", q: "Rubato is especially typical of…", options: ["Baroque harpsichord music", "Romantic piano music", "Minimalism", "Rock music"], answer: 1, explain: "Romantic pianists like Chopin used lots of rubato." }
+              { type: "mc", q: "Which feature is a Baroque fingerprint?", options: ["Basso continuo", "Alberti bass", "Sonata form", "Rubato"], answer: 0, explain: "A bass instrument + harpsichord/organ playing chords is the Baroque basso continuo." },
+              { type: "mc", q: "An Alberti bass is most typical of which period?", options: ["Baroque", "Classical", "Minimalist", "Medieval"], answer: 1, explain: "Broken-chord accompaniments like the Alberti bass are a Classical fingerprint." },
+              { type: "mc", q: "In a concerto grosso, the small solo group is called the…", options: ["Ripieno", "Concertino", "Continuo", "Ritornello"], answer: 1, explain: "Concertino = solo group; ripieno = the full group." },
+              { type: "mc", q: "A 'da capo' structure produces which form?", options: ["AB", "ABA", "ABACA", "Theme and variations"], answer: 1, explain: "Da capo means 'from the top' – the opening section returns after the middle, giving ABA (ternary)." },
+              { type: "short", q: "In a fugue, what is the main theme that enters in each part called?", accept: ["subject", "the subject", "fugue subject"], explain: "The subject; its imitation at the dominant is called the answer." },
+              { type: "mc", q: "Sudden changes between loud and soft, typical of Baroque music, are called…", options: ["Terraced dynamics", "Crescendo", "Sforzando", "Hairpins"], answer: 0, explain: "Terraced dynamics: like steps, rather than a gradual slope." }
             ]
           },
-          { id: "aos1-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+          {
+            id: "edx1-bach", title: "Bach: Brandenburg No. 5", icon: "🎶",
+            lessons: [
+              {
+                id: "edx1-bach-1", title: "Context and instruments",
+                cards: [
+                  { h: "The work", html: "<b>J. S. Bach</b> (1685–1750), <b>Brandenburg Concerto No. 5 in D major</b>, <b>3rd movement</b> (Allegro). One of six concertos Bach presented in <b>1721</b> to Christian Ludwig, <b>Margrave of Brandenburg</b>. Late Baroque." },
+                  { h: "A concerto grosso", html: "The <b>concertino</b> (solo group) is <b>flute</b>, <b>violin</b> and <b>harpsichord</b>. The <b>ripieno</b> is the string group, with the <b>basso continuo</b> underneath. Unusually for the time, the <b>harpsichord</b> has a real solo part instead of only filling in chords – an early step towards the keyboard concerto." },
+                  { h: "How it begins", html: "The movement opens with the <b>solo violin alone</b> (monophonic). The other soloists join one by one in <b>imitation</b> – a <b>fugal</b> opening, with the theme (the <b>subject</b>) answered in other parts.",
+                    play: { label: "Fugal imitation (in the style)", voices: ["A4/0.5 D5/0.5 F#5/0.5 E5/0.5 | D5/0.25 C#5/0.25 B4/0.25 A4/0.25 G4/0.5 B4/0.5 | A4/2", "r/2 | A3/0.5 D4/0.5 F#4/0.5 E4/0.5 | D4/2"], timbre: "harpsichord", bpm: 100 } }
+                ]
+              },
+              {
+                id: "edx1-bach-2", title: "Structure, texture and harmony",
+                cards: [
+                  { h: "Structure: da capo (ABA)", html: "The movement is in <b>ternary form</b> written as a <b>da capo</b>: section <b>A</b> in <b>D major</b>, a contrasting <b>B</b> section that begins in the relative minor (<b>B minor</b>), then A is played again from the start." },
+                  { h: "Texture", html: "Mostly <b>contrapuntal / polyphonic</b>: independent lines in <b>imitation</b> and <b>dialogue</b> between the soloists. The number of parts changes as instruments enter and drop out. Look for <b>pedal</b> notes underneath." },
+                  { h: "Melody and rhythm", html: "Lively, <b>dance-like</b> (gigue-like) movement in <b>2/4</b> with many <b>triplets</b>. Melodies use <b>scales</b> (ascending and descending), <b>sequences</b>, <b>semiquaver</b> runs, <b>parallel</b> motion in 3rds/6ths, and <b>ornaments</b> such as <b>trills</b>." },
+                  { h: "Harmony and tonality", html: "<b>Diatonic</b>, <b>functional</b> harmony with <b>perfect cadences</b> marking the ends of sections. <b>Suspensions</b> add tension. The music <b>modulates</b> to related keys (e.g. the dominant, A major, and the relative minor, B minor).",
+                    tip: "<b>Exam tip:</b> Recent mark schemes credited answers such as <i>monophonic start, fugal, imitation, subject/answer, sequence, suspension, triplets, trills</i>. Learn these words for this piece." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which instruments form the concertino in Brandenburg Concerto No. 5?", options: ["Flute, violin, harpsichord", "Two trumpets and timpani", "Oboe, horn, cello", "Violin, viola, cello"], answer: 0, explain: "Flute, violin and harpsichord are the soloists." },
+              { type: "mc", q: "Which instrument plays first, alone, at the start of the 3rd movement?", options: ["Flute", "Violin", "Harpsichord", "Cello"], answer: 1, explain: "The solo violin begins alone (monophonic), then the others enter in imitation." },
+              { type: "mc", q: "What is the overall structure of the movement?", options: ["Sonata form", "Da capo (ternary) ABA", "Verse–chorus", "Theme and variations"], answer: 1, explain: "A – B – A again from the top (da capo)." },
+              { type: "mc", q: "In which key does the B section begin?", options: ["D major", "A major", "B minor", "G minor"], answer: 2, explain: "B minor – the relative minor of D major." },
+              { type: "short", q: "Name the texture where independent melodic lines are combined, as at the opening.", accept: ["polyphonic", "contrapuntal", "counterpoint", "polyphony", "fugal"], explain: "Polyphonic/contrapuntal, here fugal with imitation." },
+              { type: "mc", q: "Which rhythmic feature gives this movement its lively, dance-like feel?", options: ["Constant triplets", "Swung quavers", "Rubato", "A ground bass"], answer: 0, explain: "Triplets in 2/4 give a gigue-like lilt." },
+              { type: "short", q: "What name is given to the group of instruments that play the bass line and chords in Baroque music?", accept: ["basso continuo", "continuo"], explain: "The basso continuo." },
+              { type: "mc", q: "Bach presented the six Brandenburg Concertos in…", options: ["1685", "1721", "1798", "1820"], answer: 1, explain: "1721, to the Margrave of Brandenburg." }
+            ]
+          },
+          {
+            id: "edx1-beethoven", title: "Beethoven: 'Pathétique'", icon: "🎹",
+            lessons: [
+              {
+                id: "edx1-beethoven-1", title: "Context and the introduction",
+                cards: [
+                  { h: "The work", html: "<b>Ludwig van Beethoven</b> (1770–1827), <b>Piano Sonata No. 8 in C minor, 'Pathétique'</b>, <b>1st movement</b>. Composed in <b>1798</b> and published in 1799. It is <b>late Classical</b> but full of drama that points towards the <b>Romantic</b> style. 'Pathétique' suggests strong emotion and suffering." },
+                  { h: "Written for a changing piano", html: "Beethoven exploits the new, more powerful piano: a <b>wide range</b>, <b>extreme dynamic contrasts</b> (<b>ff</b> to <b>pp</b>, <b>fp</b>, <b>sf</b> accents), thick <b>chords</b> and rapid <b>tremolo</b> figures." },
+                  { h: "The Grave introduction", html: "The movement starts with a slow <b>introduction</b> marked <b>Grave</b> (very slow and serious) in <b>4/4</b>: heavy <b>chords</b>, <b>dotted</b> and double-dotted rhythms, sudden <b>fp</b> dynamics, <b>diminished 7th</b> chords and fast <b>chromatic</b> runs.",
+                    play: { label: "Grave-style: C minor chord, then a diminished 7th", seq: "[C3,G3,C4,Eb4,G4]/1.5 [C4,Eb4,G4]/0.5 [B2,F3,D4,Ab4]/2 | [C3,G3,C4,Eb4]/4", timbre: "piano", bpm: 40 } }
+                ]
+              },
+              {
+                id: "edx1-beethoven-2", title: "Sonata form and the Allegro",
+                cards: [
+                  { h: "Sonata form", html: "<ul><li><b>Introduction</b> – Grave</li><li><b>Exposition</b> – Allegro di molto e con brio: <b>first subject</b> in <b>C minor</b>; <b>second subject</b> unusually in <b>E♭ minor</b> (instead of the expected E♭ major); closing material in <b>E♭ major</b></li><li><b>Development</b> – the Grave idea returns briefly; the themes are broken up and moved through different keys</li><li><b>Recapitulation</b> – the themes return, now staying near <b>C minor</b></li><li><b>Coda</b> – the Grave returns once more before a fast, forceful ending</li></ul>" },
+                  { h: "The Allegro sound", html: "Fast, in <b>2/2</b> (alla breve). The first subject is a <b>rising</b>, <b>staccato</b> melody over a <b>tremolo / broken-octave</b> bass – rumbling octaves in the left hand. Expect <b>melody and accompaniment</b>, <b>pedal</b> notes and sudden <b>sforzandos</b>.",
+                    play: { label: "Rising melody over broken octaves", voices: ["C4/1 Eb4/1 F4/1 G4/1 | Ab4/1 Bb4/1 C5/2", "C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 | C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/0.25 C3/0.25 C2/2"], timbre: "piano", bpm: 132 } },
+                  { h: "Harmony", html: "<b>Functional</b> and dramatic: <b>minor</b> key, many <b>diminished 7th</b> chords, <b>chromatic</b> movement, <b>augmented 6th</b> chords, <b>dissonance</b>, <b>pedals</b> and strong <b>perfect cadences</b>.",
+                    tip: "<b>Exam tip:</b> Mark schemes have asked you to name sections (<i>introduction, exposition</i>), the tempo marking (<i>Grave</i>) and harmonic features (<i>diminished 7th, chromatic, pedal, perfect cadence</i>)." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "What is the tempo marking of the introduction?", options: ["Allegro", "Grave", "Andante", "Presto"], answer: 1, explain: "Grave – very slow and solemn." },
+              { type: "mc", q: "What form is the main part of this movement in?", options: ["Ternary", "Rondo", "Sonata form", "Ground bass"], answer: 2, explain: "Exposition – development – recapitulation, with an introduction and coda." },
+              { type: "mc", q: "In which key is the second subject in the exposition?", options: ["E♭ major", "E♭ minor", "G major", "C major"], answer: 1, explain: "Unusually E♭ minor – listeners would have expected the relative major, E♭ major." },
+              { type: "short", q: "Name the chord built from minor 3rds that Beethoven uses a lot for drama (e.g. B–D–F–A♭).", accept: ["diminished 7th", "diminished seventh", "dim 7", "diminished 7th chord", "diminished"], explain: "The diminished 7th chord." },
+              { type: "mc", q: "What does the left hand play under the first subject?", options: ["An Alberti bass", "Broken octaves / tremolo", "A ground bass", "Pizzicato"], answer: 1, explain: "Rumbling broken octaves (tremolo) in the bass." },
+              { type: "mc", q: "Which marking means 'loud then immediately soft'?", options: ["sf", "fp", "cresc.", "pp"], answer: 1, explain: "fp = forte-piano." },
+              { type: "mc", q: "What returns at the start of the development and in the coda?", options: ["The Grave introduction", "The second subject in E♭ major", "A fugue", "Nothing – it is all new"], answer: 0, explain: "Fragments of the Grave come back – an unusual, dramatic idea." },
+              { type: "mc", q: "When was the 'Pathétique' sonata composed?", options: ["1721", "1798", "1850", "1910"], answer: 1, explain: "1798 (published 1799)." }
+            ]
+          }
         ]
       },
 
       /* ------------------------------------------------------------------
-         AREA OF STUDY 2: Popular music
+         AREA OF STUDY 2: Vocal Music
+         Set works: Purcell – Music for a While; Queen – Killer Queen
          ------------------------------------------------------------------ */
       {
-        id: "aos2", title: "AoS2: Popular music", subtitle: "Musicals, rock, film & game music, pop",
-        icon: "🎸", color: "#ff5fa2",
+        id: "aos2", title: "AoS2: Vocal Music", subtitle: "Purcell and Queen",
+        icon: "🎤", color: "#db0032",
         topics: [
           {
-            id: "aos2-intro", title: "Pop essentials", icon: "🎤",
+            id: "edx2-intro", title: "Writing for voices", icon: "🗣️",
             lessons: [
               {
-                id: "aos2-intro-1", title: "How popular music works",
+                id: "edx2-intro-1", title: "Voices and word-setting",
                 cards: [
-                  { h: "The strands", html: "AQA's popular music strands are: <b>Music of Broadway 1950s–1990s</b>, <b>Rock music of the 1960s and 1970s</b>, <b>Film and computer gaming music 1990s–present</b>, and <b>Pop music 1990s–present</b>." },
-                  { h: "Song structure", html: "Most songs use <b>verse–chorus</b> structure: <i>intro, verse, chorus, verse, chorus, bridge (middle 8), chorus, outro</i>. The <b>chorus</b> repeats the same lyrics and contains the <b>hook</b> – the catchy bit you remember. Some songs are <b>strophic</b> (same music for every verse)." },
-                  { h: "Riffs and grooves", html: "A <b>riff</b> is a short repeated pattern, often played by guitar or bass. The bass and drums lock together to create the <b>groove</b>. Drum kits usually play a <b>backbeat</b> – snare on beats 2 and 4.",
-                    play: { label: "Riff", seq: "E3/0.5 E3/0.5 G3/0.5 E3/0.5 A3/0.5 E3/0.5 G3/0.5 F#3/0.5 E3/0.5 E3/0.5 G3/0.5 E3/0.5 A3/0.5 E3/0.5 B3/1", timbre: "bass", bpm: 120 } },
-                  { h: "Studio and voice", html: "<ul><li><b>Music technology</b>: reverb, delay, distortion, panning, auto-tune, looping, sampling, synthesisers.</li><li><b>Vocal techniques</b>: falsetto, belt, riffs and runs (melisma), backing vocals, harmonies.</li><li><b>Musicals</b>: solo songs, duets, chorus numbers; songs move the story on.</li><li><b>Film & game music</b>: <b>leitmotifs</b> (themes for characters), music that builds tension, loops that adapt to gameplay.</li></ul>" }
+                  { h: "What this Area of Study covers", html: "Music for <b>voices</b>, from the Baroque to modern popular music. Your set works are <b>Purcell's 'Music for a While'</b> (1692) and <b>Queen's 'Killer Queen'</b> (1974)." },
+                  { h: "Voice types", html: "From high to low: <b>soprano</b>, <b>alto</b> (or mezzo), <b>tenor</b>, <b>bass</b> (baritone between tenor and bass). A <b>countertenor</b> is a male singer using a high, alto range. In pop, describe <b>lead</b> and <b>backing vocals</b>." },
+                  { h: "Setting the words", html: "<ul><li><b>Syllabic</b> – one note per syllable</li><li><b>Melismatic</b> – many notes on one syllable (a <b>melisma</b>)</li><li><b>Word painting</b> – the music imitates the meaning of a word (e.g. falling notes on 'drop')</li><li><b>Falsetto</b>, <b>belting</b>, <b>vibrato</b>, <b>glissando</b> – vocal techniques</li></ul>" },
+                  { h: "Accompaniment and texture", html: "Voices may be <b>a cappella</b> (unaccompanied) or accompanied – by a <b>continuo</b> in Baroque music, or a band in pop. Backing vocals often sing in <b>harmony</b>, <b>homorhythmically</b>, and in pop may be <b>multi-tracked</b> (overdubbed).",
+                    tip: "<b>Exam tip:</b> When you hear an unfamiliar vocal extract, describe the <b>voice type</b>, the <b>word-setting</b> (syllabic/melismatic) and any <b>word painting</b>." }
                 ]
               }
             ],
             questions: [
-              { type: "mc", q: "The catchy, memorable part of a song is called the…", options: ["Hook", "Bridge", "Outro", "Verse"], answer: 0, explain: "The hook is usually in the chorus." },
-              { type: "mc", q: "A 'middle 8' is another name for the…", options: ["Intro", "Bridge", "Chorus", "Coda"], answer: 1, explain: "The bridge or middle 8 adds contrast before the final choruses." },
-              { type: "mc", q: "In a rock backbeat, the snare drum plays on beats…", options: ["1 and 3", "2 and 4", "1 only", "Every quaver"], answer: 1, explain: "The backbeat accents beats 2 and 4." },
-              { type: "short", q: "What name is given to a short repeated pattern played by guitar or bass in rock music?", accept: ["riff", "a riff", "ostinato"], explain: "A riff – the rock word for an ostinato." },
-              { type: "mc", q: "A musical theme linked to a character in a film is a…", options: ["Leitmotif", "Cadenza", "Ritornello", "Drone"], answer: 0, explain: "Leitmotif – used a lot in film and game music." },
-              { type: "mc", q: "Spreading sounds between the left and right speakers is called…", options: ["Reverb", "Panning", "Sampling", "Looping"], answer: 1, explain: "Panning places sounds in the stereo field." }
+              { type: "mc", q: "One note per syllable is called…", options: ["Melismatic", "Syllabic", "A cappella", "Falsetto"], answer: 1, explain: "Syllabic." },
+              { type: "mc", q: "A male singer singing in a high, alto-like range is a…", options: ["Baritone", "Countertenor", "Bass", "Soprano"], answer: 1, explain: "Countertenor." },
+              { type: "short", q: "What is the term for music that reflects the meaning of the words?", accept: ["word painting", "word-painting", "wordpainting"], explain: "Word painting." },
+              { type: "mc", q: "Many notes sung to a single syllable is a…", options: ["Melisma", "Riff", "Cadence", "Ostinato"], answer: 0, explain: "A melisma (melismatic writing)." },
+              { type: "mc", q: "Recording the same singer several times on top of themselves is called…", options: ["Panning", "Multi-tracking / overdubbing", "Sampling", "Looping"], answer: 1, explain: "Multi-tracking (overdubbing) – used heavily by Queen." },
+              { type: "mc", q: "Singing without any instrumental accompaniment is…", options: ["A cappella", "Tutti", "Continuo", "Unison"], answer: 0, explain: "A cappella." }
             ]
           },
-          { id: "aos2-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+          {
+            id: "edx2-purcell", title: "Purcell: Music for a While", icon: "🎼",
+            lessons: [
+              {
+                id: "edx2-purcell-1", title: "Context and the ground bass",
+                cards: [
+                  { h: "The work", html: "<b>Henry Purcell</b> (1659–1695), English Baroque composer. <b>'Music for a While'</b> (1692) was written as incidental music for the play <b>Oedipus</b> by Dryden and Lee. The song is sung to calm the Fury <b>Alecto</b>: music will 'beguile' (charm away) your cares." },
+                  { h: "Performers", html: "A solo high voice (the Pearson recording uses a <b>soprano</b>; it is often sung by a <b>countertenor</b>) with <b>basso continuo</b>: a <b>harpsichord</b> filling in chords and a <b>bass viol</b> playing the bass line. Pearson's score is in <b>A minor</b>." },
+                  { h: "The ground bass", html: "The whole song is built over a <b>ground bass</b> – a short bass pattern (three bars long) repeated again and again, with the voice changing above it. The ground moves in steady quavers and rises by <b>chromatic</b> steps. In the middle section it is <b>transposed</b> into related keys before returning to the tonic.",
+                    play: { label: "A ground-bass idea (rising chromatic steps)", seq: "A2/0.5 E3/0.5 B2/0.5 E3/0.5 C3/0.5 E3/0.5 C#3/0.5 E3/0.5 | D3/0.5 F3/0.5 D#3/0.5 F#3/0.5 E3/0.5 E2/0.5 A2/1", timbre: "strings", bpm: 76 } }
+                ]
+              },
+              {
+                id: "edx2-purcell-2", title: "Words, melody and harmony",
+                cards: [
+                  { h: "Structure", html: "<b>Ternary form (ABA)</b> over the ground: an A section in the tonic, a B section where the ground moves through other keys, and a shortened return of A." },
+                  { h: "Word painting", html: "<ul><li><b>'drop, drop, drop'</b> – short, detached notes separated by rests, falling like drops</li><li><b>'eternal'</b> – a long held note / long melisma</li><li><b>'Alecto'</b> – repeated with growing urgency</li><li><b>'beguile'</b> and <b>'wond'ring'</b> – melismas that wander</li></ul>" },
+                  { h: "Harmony", html: "<b>Functional</b> harmony in a <b>minor key</b> with <b>perfect cadences</b>, <b>sequences</b>, <b>suspensions</b>, <b>appoggiaturas</b>, <b>dissonance</b> and <b>false relations</b> (a note and its chromatic version heard close together in different parts – a typical English Baroque sound)." },
+                  { h: "Melody and texture", html: "The vocal line mixes <b>conjunct</b> movement with expressive <b>leaps</b>, uses <b>ornaments</b>, <b>rests</b> and <b>melismas</b>, and is mostly syllabic elsewhere. Texture: <b>homophonic</b> – melody over continuo.",
+                    tip: "<b>Exam tip:</b> Mark schemes for this piece have credited <i>ground bass, false relations, suspension, sequence, perfect cadence, ornaments, word painting, melisma</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "'Music for a While' was written as incidental music for which play?", options: ["Hamlet", "Oedipus", "The Tempest", "Dido and Aeneas"], answer: 1, explain: "Oedipus, by Dryden and Lee (1692)." },
+              { type: "short", q: "What is a repeating bass pattern, as used throughout this song, called?", accept: ["ground bass", "ground", "a ground bass", "basso ostinato", "ostinato"], explain: "A ground bass (a bass ostinato)." },
+              { type: "mc", q: "How does Purcell set the word 'drop'?", options: ["A long melisma", "Short detached notes separated by rests", "A high sustained note", "Spoken, not sung"], answer: 1, explain: "Detached notes with rests – word painting of falling drops." },
+              { type: "mc", q: "What is the overall form?", options: ["Binary", "Ternary (ABA)", "Strophic", "Sonata form"], answer: 1, explain: "Ternary, all over the ground bass." },
+              { type: "mc", q: "Which instruments make up the continuo in the Pearson recording?", options: ["Piano and double bass", "Harpsichord and bass viol", "Organ and cello", "Lute and recorder"], answer: 1, explain: "Harpsichord and bass viol." },
+              { type: "short", q: "What name is given to a clash where a note and its sharpened/flattened version are heard close together in different parts?", accept: ["false relation", "false relations", "cross relation"], explain: "A false relation." },
+              { type: "mc", q: "The ground bass rises mainly by…", options: ["Leaps of an octave", "Chromatic steps", "Repeated notes only", "Arpeggios"], answer: 1, explain: "Chromatic steps, in quavers." }
+            ]
+          },
+          {
+            id: "edx2-queen", title: "Queen: Killer Queen", icon: "👑",
+            lessons: [
+              {
+                id: "edx2-queen-1", title: "Context and the band",
+                cards: [
+                  { h: "The work", html: "<b>'Killer Queen'</b> by <b>Freddie Mercury</b>, recorded by <b>Queen</b> for the album <b>Sheer Heart Attack</b> (<b>1974</b>, track 2). It reached number 2 in the UK singles chart. It mixes <b>rock</b> with the style of old <b>music hall / vaudeville</b>." },
+                  { h: "Instruments", html: "<ul><li><b>Lead vocal</b> (Mercury) and <b>multi-tracked backing vocals</b></li><li><b>Piano</b> – including a bright, 'jangly' honky-tonk sound</li><li><b>Electric guitars</b> (Brian May) – <b>multi-tracked</b> so several guitar parts play in harmony</li><li><b>Bass guitar</b> and <b>drum kit</b></li><li>The song opens with <b>finger clicks</b></li></ul>" },
+                  { h: "Studio techniques", html: "Queen used the studio as an instrument: <b>overdubbing</b> / <b>multi-tracking</b> of voices and guitars, <b>effects</b> such as <b>distortion</b> and <b>phasing</b>, and <b>panning</b> parts across the stereo picture." }
+                ]
+              },
+              {
+                id: "edx2-queen-2", title: "Structure, melody and harmony",
+                cards: [
+                  { h: "Structure", html: "<b>Verse–chorus</b> form: introduction, verses and choruses, an <b>instrumental</b> with a <b>guitar solo</b>, more verse and chorus, and an <b>outro</b> that fades." },
+                  { h: "Vocals and melody", html: "Lead vocal with a <b>wide range</b>, <b>leaps</b>, <b>slides</b> (glissando/portamento), short phrases and <b>sequences</b>; mostly <b>syllabic</b>. Backing vocals sing in <b>three-part harmony</b>, often <b>homorhythmic</b> and in <b>parallel</b> motion, with a catchy <b>hook</b>." },
+                  { h: "Harmony and tonality", html: "Rich and changeable: the song opens in <b>C minor</b> and moves to the relative major, <b>E♭ major</b>, with frequent <b>modulation</b>, <b>chromatic</b> chords and <b>dominant 7ths</b> (e.g. B♭7 leading to E♭).",
+                    play: { label: "B♭7 resolving to E♭ major", seq: "[Bb2,F3,Ab3,D4]/2 [Bb2,F3,Ab3,D4]/2 | [Eb3,G3,Bb3,Eb4]/4", timbre: "piano", bpm: 100 } },
+                  { h: "Rhythm and texture", html: "A bouncy, <b>swung</b> feel. The texture <b>builds gradually</b> from sparse piano <b>stab chords</b> and finger clicks to full band, with the <b>layered guitars</b> in the solo.",
+                    tip: "<b>Exam tip:</b> Mark schemes have credited <i>finger clicks, jangle piano, detached/stab chords, multi-tracked vocals and guitars, verse–chorus, hook, studio effects</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "'Killer Queen' comes from which album?", options: ["A Night at the Opera", "Sheer Heart Attack", "News of the World", "Jazz"], answer: 1, explain: "Sheer Heart Attack (1974)." },
+              { type: "mc", q: "What sound opens the song?", options: ["A guitar riff", "Finger clicks", "A drum fill", "A string chord"], answer: 1, explain: "Finger clicks, with sparse piano chords." },
+              { type: "short", q: "What is the studio technique of recording parts on top of each other, used for Queen's vocals and guitars?", accept: ["multi-tracking", "multitracking", "overdubbing", "multi tracking", "overdub", "overdubbed"], explain: "Multi-tracking / overdubbing." },
+              { type: "mc", q: "What is the overall structure?", options: ["Ternary", "Verse–chorus", "Through-composed", "Rondo"], answer: 1, explain: "Verse–chorus, with an instrumental guitar solo." },
+              { type: "mc", q: "Which older style influences the song's piano writing and character?", options: ["Music hall / vaudeville", "Gregorian chant", "Minimalism", "Reggae"], answer: 0, explain: "Music hall / vaudeville." },
+              { type: "mc", q: "How do the backing vocals mostly move?", options: ["In unison only", "In homorhythmic three-part harmony", "In canon", "They are spoken"], answer: 1, explain: "Homorhythmic harmony, often in parallel." },
+              { type: "mc", q: "Which chord type creates a strong pull to the next chord (e.g. B♭7 → E♭)?", options: ["Dominant 7th", "Augmented", "Quartal", "Power chord"], answer: 0, explain: "A dominant 7th resolves to its tonic." }
+            ]
+          }
         ]
       },
 
       /* ------------------------------------------------------------------
-         AREA OF STUDY 3: Traditional music
+         AREA OF STUDY 3: Music for Stage and Screen
+         Set works: Schwartz – Defying Gravity; Williams – Star Wars main title
          ------------------------------------------------------------------ */
       {
-        id: "aos3", title: "AoS3: Traditional music", subtitle: "Blues, fusion, Latin and folk",
-        icon: "🪘", color: "#ff8a3d",
+        id: "aos3", title: "AoS3: Music for Stage and Screen", subtitle: "Musicals and film: Schwartz and Williams",
+        icon: "🎬", color: "#013c4b",
         topics: [
           {
-            id: "aos3-intro", title: "Traditions", icon: "🌍",
+            id: "edx3-intro", title: "Musicals and film", icon: "🎭",
             lessons: [
               {
-                id: "aos3-intro-1", title: "Music from traditions",
+                id: "edx3-intro-1", title: "Music that tells a story",
                 cards: [
-                  { h: "The strands", html: "AQA's traditional music strands are: <b>Blues music from 1920–1950</b>, <b>Fusion music incorporating African and/or Caribbean music</b>, <b>Contemporary Latin music</b>, and <b>Contemporary folk music of the British Isles</b>." },
-                  { h: "The blues", html: "The blues uses the <b>12-bar blues</b> chord pattern: <b>I I I I | IV IV I I | V IV I I</b>. Listen for <b>blue notes</b> (flattened 3rd, 5th and 7th), <b>call and response</b>, <b>swing</b> rhythms, <b>improvisation</b> and lyrics in an AAB pattern.",
-                    play: { label: "12-bar blues", seq: "[C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [F3,A3,C4,Eb4]/2 [F3,A3,C4,Eb4]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2 [G3,B3,D4,F4]/2 [F3,A3,C4,Eb4]/2 [C3,E3,G3,Bb3]/2 [C3,E3,G3,Bb3]/2", bpm: 200 } },
-                  { h: "Latin and African rhythms", html: "Latin music (salsa, samba, son) is built on <b>syncopated</b> rhythms and patterns such as the <b>clave</b>. African music uses <b>polyrhythm</b> (several rhythms at once), <b>call and response</b> and drums such as the <b>djembe</b>. <b>Fusion</b> mixes these with other styles.",
-                    notation: { clef: "perc", time: "4/4", seq: "x/0.75 x/0.75 x/1 x/0.5 x/1 | x/0.75 x/0.75 x/1 x/0.5 x/1" }, play: { bpm: 100 } },
-                  { h: "Folk of the British Isles", html: "Folk music often uses <b>modes</b> and <b>pentatonic</b> melodies, <b>drones</b>, <b>strophic</b> songs that tell stories, and instruments like the fiddle, accordion, tin whistle, bodhrán, guitar and bagpipes. Dance tunes include <b>jigs</b> (in 6/8) and <b>reels</b>.",
-                    play: { label: "Jig with drone", voices: ["D5/0.5 E5/0.5 F#5/0.5 A5/1 F#5/0.5 | G5/0.5 F#5/0.5 E5/0.5 D5/1.5", "[D3,A3]/3 | [D3,A3]/3"], timbre: "flute", bpm: 120 } }
+                  { h: "What this Area of Study covers", html: "Music for <b>musical theatre</b> and <b>film</b>. Your set works are <b>'Defying Gravity'</b> from <b>Wicked</b> (Stephen Schwartz) and the <b>Main Title / Rebel Blockade Runner</b> from <b>Star Wars: Episode IV – A New Hope</b> (John Williams)." },
+                  { h: "Musical theatre", html: "A <b>musical</b> tells its story through songs, dialogue and dance. Songs may be <b>solos</b>, <b>duets</b> or <b>ensembles</b>. Singers often use <b>belting</b> (a powerful chest voice). Sections that are half-sung, half-spoken work like <b>recitative</b>. The pit band mixes orchestra with <b>synthesisers</b>, guitars and drums." },
+                  { h: "Film music", html: "Film music supports the mood and action. Composers use <b>leitmotifs</b> – short themes linked to a character or idea – and orchestration to suggest place, danger or heroism: <b>brass fanfares</b> for heroes, <b>tremolo</b> strings for tension, <b>dissonance</b> for danger.",
+                    play: { label: "Heroic brass fanfare (in the style)", seq: "Bb3/0.5 D4/0.5 F4/1 Bb4/2 | A4/0.5 F4/0.5 C5/3", timbre: "brass", bpm: 108 } },
+                  { h: "Useful words", html: "<b>Leitmotif</b>, <b>underscore</b>, <b>diegetic</b> (music the characters can hear) and <b>non-diegetic</b>, <b>ostinato</b>, <b>pedal</b>, <b>tremolo</b>, <b>pizzicato</b>, <b>tutti</b>, <b>fanfare</b>, <b>quartal harmony</b>.",
+                    tip: "<b>Exam tip:</b> For an unfamiliar film extract, link each feature to its <b>effect</b>: e.g. <i>low brass + dissonance → menacing</i>." }
                 ]
               }
             ],
             questions: [
-              { type: "mc", q: "Which chord pattern is the 12-bar blues?", options: ["I I I I | IV IV I I | V IV I I", "I IV V I | I IV V I | I IV V I", "I V vi IV | I V vi IV | I V I I", "I I IV IV | V V I I | IV V I I"], answer: 0, explain: "12-bar blues: I I I I | IV IV I I | V IV I I." },
-              { type: "short", q: "What are the flattened notes (3rd, 5th, 7th) in the blues called?", accept: ["blue notes", "blue note", "bluenotes"], explain: "Blue notes give the blues its expressive sound." },
-              { type: "mc", q: "Several different rhythms played at the same time is called…", options: ["Polyrhythm", "Monophony", "Rubato", "Unison"], answer: 0, explain: "Polyrhythm – a key feature of African drumming." },
-              { type: "mc", q: "The clave is a rhythm pattern associated with…", options: ["Latin music", "Baroque music", "Minimalism", "British folk"], answer: 0, explain: "The clave rhythm underpins much Latin American music." },
-              { type: "mc", q: "A jig is usually in which time signature?", options: ["2/4", "3/4", "4/4", "6/8"], answer: 3, explain: "Jigs are in compound time, usually 6/8." },
-              { type: "mc", q: "A song where every verse uses the same music is…", options: ["Through-composed", "Strophic", "Ternary", "Rondo"], answer: 1, explain: "Strophic – very common in folk songs." }
+              { type: "mc", q: "A short theme linked to a character or idea is a…", options: ["Leitmotif", "Ritornello", "Ground bass", "Cadenza"], answer: 0, explain: "Leitmotif." },
+              { type: "mc", q: "A powerful chest-voice singing style common in musicals is…", options: ["Falsetto", "Belting", "Scat", "Sprechgesang"], answer: 1, explain: "Belting." },
+              { type: "mc", q: "Music the characters in the film can hear (e.g. a radio playing) is…", options: ["Non-diegetic", "Diegetic", "Underscore", "Overture"], answer: 1, explain: "Diegetic." },
+              { type: "mc", q: "Fast repeated notes on strings, often used for tension, are called…", options: ["Pizzicato", "Tremolo", "Legato", "Glissando"], answer: 1, explain: "Tremolo." },
+              { type: "short", q: "What is a short, bold brass call, often used for heroes or ceremonies?", accept: ["fanfare", "a fanfare"], explain: "A fanfare." },
+              { type: "mc", q: "Chords built from stacked 4ths are called…", options: ["Triads", "Quartal chords", "Power chords", "Clusters"], answer: 1, explain: "Quartal harmony – used in both set works." }
             ]
           },
-          { id: "aos3-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+          {
+            id: "edx3-schwartz", title: "Schwartz: Defying Gravity", icon: "🧹",
+            lessons: [
+              {
+                id: "edx3-schwartz-1", title: "Context and characters",
+                cards: [
+                  { h: "The work", html: "<b>'Defying Gravity'</b>, music and lyrics by <b>Stephen Schwartz</b>, from the musical <b>Wicked</b> (Broadway, <b>2003</b>). It closes <b>Act 1</b>: <b>Elphaba</b> decides to stand up to the Wizard and flies away. The set recording is the <b>original cast recording</b> with <b>Idina Menzel</b> (Elphaba) and <b>Kristin Chenoweth</b> (Glinda)." },
+                  { h: "Performers", html: "Two soloists, <b>Elphaba</b> and <b>Glinda</b>, with the <b>ensemble</b> (chorus) at the end. The band combines orchestral strings, woodwind (e.g. clarinet, bassoon, flute, oboe), brass and percussion with <b>synthesisers</b>, <b>electric guitar</b> and <b>drum kit</b>." },
+                  { h: "The 'Unlimited' motif", html: "A recurring <b>leitmotif</b> in Wicked, heard on the word 'unlimited'. Its opening is a deliberate nod to <b>'Over the Rainbow'</b> from <i>The Wizard of Oz</i>." }
+                ]
+              },
+              {
+                id: "edx3-schwartz-2", title: "Structure, harmony and voices",
+                cards: [
+                  { h: "Structure", html: "A long, dramatic song in several sections with changes of <b>tempo</b> and <b>metre</b>: a conversation between the two women (like <b>recitative</b>), <b>verses</b> and <b>choruses</b> ('It's time to try defying gravity'), the 'Unlimited' sections, and a big <b>finale</b> where the ensemble turns against Elphaba." },
+                  { h: "Harmony and tonality", html: "Mainly <b>diatonic</b> in <b>D♭ major</b>, with <b>added-note</b> and <b>quartal</b> chords, <b>pedals</b> (including <b>inverted pedals</b> – a held high note), and <b>dissonant, polytonal</b> chords at the climax.",
+                    play: { label: "Quartal chords (stacked 4ths)", seq: "[Db4,Gb4,Cb5]/2 [Eb4,Ab4,Db5]/2 | [Db4,Gb4,Cb5]/4", timbre: "strings", bpm: 80 } },
+                  { h: "Voices and texture", html: "Elphaba <b>belts</b> the climaxes. Early on the two soloists sing with a <b>small range</b>, <b>syllabically</b>, as a single line; at the end there is <b>harmony</b>, a full <b>ensemble</b>, some <b>melisma</b> and chorus <b>shouts</b>. Accompaniment features <b>tremolo</b> strings, <b>syncopation</b> and <b>fortissimo</b> tutti.",
+                    tip: "<b>Exam tip:</b> Recent mark schemes credited <i>tremolo, quartal, inverted pedal, belting, chorus shout, polytonal/bitonal chords, ff</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "'Defying Gravity' comes from which musical?", options: ["Les Misérables", "Wicked", "The Lion King", "Hamilton"], answer: 1, explain: "Wicked (2003)." },
+              { type: "mc", q: "Who sings the two solo roles?", options: ["Elphaba and Glinda", "Dorothy and the Wizard", "Christine and the Phantom", "Elsa and Anna"], answer: 0, explain: "Elphaba and Glinda." },
+              { type: "mc", q: "Where in the show does the song appear?", options: ["The opening number", "The end of Act 1", "The end of Act 2", "The interval music"], answer: 1, explain: "It is the Act 1 finale." },
+              { type: "short", q: "What singing technique does Elphaba use for the powerful climaxes?", accept: ["belting", "belt", "belted"], explain: "Belting." },
+              { type: "mc", q: "The 'Unlimited' motif nods to which famous song?", options: ["Somewhere Over the Rainbow", "Memory", "Let It Go", "Bohemian Rhapsody"], answer: 0, explain: "'Over the Rainbow' from The Wizard of Oz." },
+              { type: "mc", q: "A held high note above changing harmony is called…", options: ["A pedal", "An inverted pedal", "A drone", "A trill"], answer: 1, explain: "An inverted pedal." },
+              { type: "mc", q: "In which key is the song mainly written?", options: ["C major", "D♭ major", "A minor", "E major"], answer: 1, explain: "D♭ major." }
+            ]
+          },
+          {
+            id: "edx3-williams", title: "Williams: Star Wars", icon: "🌌",
+            lessons: [
+              {
+                id: "edx3-williams-1", title: "Context and orchestra",
+                cards: [
+                  { h: "The work", html: "<b>John Williams</b>, <b>Main Title / Rebel Blockade Runner</b> from <b>Star Wars: Episode IV – A New Hope</b> (<b>1977</b>). The set recording is the soundtrack played by the <b>London Symphony Orchestra</b>, conducted by Williams." },
+                  { h: "A late-Romantic sound", html: "Williams wrote in the grand style of late-Romantic orchestral and Hollywood film music, using <b>leitmotifs</b> in the way <b>Wagner</b> did: the main theme becomes linked with the hero, <b>Luke Skywalker</b>." },
+                  { h: "The orchestra", html: "A large <b>symphony orchestra</b>: strings, woodwind (including <b>piccolo</b>, flute, clarinet), a big <b>brass</b> section (trumpets lead the main theme), <b>harp</b>, and percussion including <b>timpani</b>, <b>side drum</b>, <b>glockenspiel</b> and <b>vibraphone</b>." }
+                ]
+              },
+              {
+                id: "edx3-williams-2", title: "Structure, melody and harmony",
+                cards: [
+                  { h: "Structure", html: "The <b>Main Title</b> opens with a loud <b>tutti</b> chord and a brass <b>fanfare</b>, followed by the <b>main theme</b> on trumpets, a gentler, more lyrical <b>contrasting theme</b>, and a return of the main theme. It then moves straight into the <b>Rebel Blockade Runner</b> action music." },
+                  { h: "Melody", html: "The main theme is a heroic <b>fanfare</b>-like <b>leitmotif</b> in <b>B♭ major</b>: <b>triadic</b>, with bold leaps (<b>4ths, 5ths</b>), <b>repeated notes</b> and <b>triplet</b> rhythms. Other ideas use <b>chromatic</b> and <b>hexatonic</b> (six-note) melodies." },
+                  { h: "Harmony and rhythm", html: "<b>Diatonic</b> harmony for the heroic music; <b>quartal</b> chords, <b>extended chords</b> (7ths, 9ths), <b>unrelated chords</b>, <b>dissonance</b> and <b>pedals</b> (including inverted pedals) elsewhere. Rhythms use <b>dotted</b> figures, <b>triplets</b>, <b>syncopation</b>, <b>cross-rhythms</b> and <b>ostinato</b> – a march-like energy.",
+                    tip: "<b>Exam tip:</b> Recent mark schemes credited <i>trumpet, piccolo, glockenspiel, harp, vibraphone, leitmotif/fanfare, triplets, syncopation, quartal, inverted pedal, extended chords</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which orchestra plays on the set recording?", options: ["Berlin Philharmonic", "London Symphony Orchestra", "Boston Pops", "Royal Philharmonic"], answer: 1, explain: "The London Symphony Orchestra, conducted by John Williams." },
+              { type: "mc", q: "Which instruments first play the main theme?", options: ["Violins", "Trumpets", "Flutes", "Harp"], answer: 1, explain: "Trumpets, with the brass section." },
+              { type: "short", q: "What is a theme linked to a character, such as the main theme for Luke Skywalker?", accept: ["leitmotif", "leitmotiv", "leitmotive", "a leitmotif"], explain: "A leitmotif." },
+              { type: "mc", q: "In which key is the main theme?", options: ["C major", "B♭ major", "D minor", "G major"], answer: 1, explain: "B♭ major." },
+              { type: "mc", q: "Which rhythmic feature gives the main theme its drive?", options: ["Triplets", "Swing", "Rubato", "A ground bass"], answer: 0, explain: "Triplet figures, plus dotted rhythms." },
+              { type: "mc", q: "Which late-Romantic composer's use of leitmotifs influenced Williams?", options: ["Wagner", "Bach", "Purcell", "Steve Reich"], answer: 0, explain: "Wagner." },
+              { type: "mc", q: "Which of these percussion instruments is used in the score?", options: ["Glockenspiel", "Steel pans", "Djembe", "Tabla"], answer: 0, explain: "Glockenspiel (also timpani, side drum, vibraphone)." }
+            ]
+          }
         ]
       },
 
       /* ------------------------------------------------------------------
-         AREA OF STUDY 4: Western classical tradition since 1910
+         AREA OF STUDY 4: Fusions
+         Set works: Afro Celt Sound System – Release; Esperanza Spalding – Samba Em Prelúdio
          ------------------------------------------------------------------ */
       {
-        id: "aos4", title: "AoS4: Western classical tradition since 1910", subtitle: "Copland, British composers, Kodály & Bartók, minimalism",
-        icon: "🌀", color: "#14b8a6",
+        id: "aos4", title: "AoS4: Fusions", subtitle: "Celtic, African, Brazilian and jazz",
+        icon: "🌍", color: "#a3002a",
         topics: [
           {
-            id: "aos4-intro", title: "Modern sounds", icon: "🚀",
+            id: "edx4-intro", title: "What is fusion?", icon: "🔀",
             lessons: [
               {
-                id: "aos4-intro-1", title: "Music since 1910",
+                id: "edx4-intro-1", title: "Mixing musical traditions",
                 cards: [
-                  { h: "The strands", html: "AQA's strands are: <b>the orchestral music of Copland</b>, <b>British music of Arnold, Britten, Maxwell Davies and Tavener</b>, <b>orchestral music of Kodály and Bartók</b>, and <b>minimalist music of Adams, Reich and Riley</b>." },
-                  { h: "New harmonies", html: "20th-century composers stretched harmony: <b>dissonance</b> used freely, <b>clusters</b> (notes bunched together), <b>bitonality</b> (two keys at once), <b>atonality</b> (no key) and modes or folk scales.",
-                    play: [{ label: "Dissonant chord", seq: "[C3,F#3,B3,F4,Bb4]/3", timbre: "strings" }, { label: "Cluster", seq: "[C4,C#4,D4,D#4,E4]/2" }] },
-                  { h: "Folk influences", html: "Copland used American folk tunes and wide open intervals (4ths and 5ths) to create an 'American' sound. Kodály and Bartók collected Hungarian folk songs and used their <b>modes</b>, <b>irregular rhythms</b> and <b>changing time signatures</b>.",
-                    play: { label: "Open 5ths", seq: "[C3,G3,D4]/2 [F3,C4,G4]/2 [C3,G3,D4,A4]/3", timbre: "brass", bpm: 70 } },
-                  { h: "Minimalism", html: "Minimalist music (from the 1960s) uses short <b>repeated cells</b>, slowly changing over time. Listen for <b>ostinato</b>, <b>layering</b>, <b>phasing</b> (two parts drifting out of sync), <b>note addition</b>, and steady pulse with simple diatonic harmony.",
-                    play: { label: "Minimalist loop", voices: ["E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25 E4/0.25 A4/0.25 B4/0.25 E5/0.25",
-                      "r/2 C#5/0.25 B4/0.25 r/0.5 r/1 C#5/0.25 B4/0.25 F#4/0.25 r/0.25 r/1 C#5/0.25 B4/0.25 F#4/0.25 A4/0.25"], timbre: "piano", bpm: 132 } }
+                  { h: "What this Area of Study covers", html: "<b>Fusion</b> music combines two or more styles or traditions. Your set works are <b>'Release'</b> by <b>Afro Celt Sound System</b> (Celtic + West African + electronic dance music) and <b>'Samba Em Prelúdio'</b> sung by <b>Esperanza Spalding</b> (Brazilian bossa nova/samba + jazz)." },
+                  { h: "Celtic (Irish) traditional music", html: "<b>Uilleann pipes</b>, tin whistle, fiddle, <b>bodhrán</b> (frame drum), <b>hurdy-gurdy</b>. <b>Modal</b> melodies, <b>drones</b>, <b>ornaments</b> (rolls, cuts) and dance rhythms (jigs, reels). <b>Sean-nós</b> is an old, highly ornamented solo singing style in Irish." },
+                  { h: "West African music", html: "<b>Talking drum</b>, <b>djembe</b>, <b>kora</b> (a harp-lute), <b>balafon</b>. <b>Polyrhythm</b> and <b>cross-rhythms</b>, <b>call and response</b>, repeated patterns (<b>ostinato</b>) and improvisation.",
+                    play: { label: "Interlocking drum pattern", seq: "x/0.5 x/0.25 x/0.25 x/0.5 x/0.5 x/0.5 x/0.25 x/0.25 x/0.5 x/0.5 | x/0.75 x/0.75 x/0.5 x/0.5 x/0.5 x/1", bpm: 100 } },
+                  { h: "Brazilian music and jazz", html: "<b>Samba</b> – lively, syncopated Brazilian dance music with lots of percussion. <b>Bossa nova</b> ('new wave', from about 1958) – a gentler, cooler samba with <b>nylon-string guitar</b> and <b>jazz harmony</b>. Jazz brings <b>extended chords</b> (7ths, 9ths), <b>improvisation</b>, <b>scat</b> and <b>swing</b>.",
+                    tip: "<b>Exam tip:</b> In a fusion extract, try to name the <b>two traditions</b> and give one feature from each." }
                 ]
               }
             ],
             questions: [
-              { type: "mc", q: "Short repeated patterns that slowly change are typical of…", options: ["Minimalism", "Baroque opera", "Romantic symphonies", "Blues"], answer: 0, explain: "Minimalism builds music from repeated cells that change gradually." },
-              { type: "mc", q: "Two identical parts gradually drifting out of sync is called…", options: ["Phasing", "Panning", "Canon", "Hemiola"], answer: 0, explain: "Phasing – a technique made famous by Steve Reich." },
-              { type: "mc", q: "Music with no key centre is…", options: ["Atonal", "Diatonic", "Modal", "Pentatonic"], answer: 0, explain: "Atonal = no tonic/key." },
-              { type: "mc", q: "Which composers collected Hungarian folk music?", options: ["Kodály and Bartók", "Reich and Riley", "Haydn and Mozart", "Britten and Tavener"], answer: 0, explain: "Kodály and Bartók collected and used Hungarian folk songs." },
-              { type: "short", q: "What is the name for a chord made of notes next to each other, bunched together?", accept: ["cluster", "a cluster", "note cluster", "tone cluster"], explain: "A (tone) cluster." },
-              { type: "mc", q: "Which composer is American?", options: ["Copland", "Britten", "Kodály", "Tavener"], answer: 0, explain: "Aaron Copland – known for an 'American' sound." }
+              { type: "mc", q: "Which instrument is a set of Irish bagpipes, played with bellows?", options: ["Uilleann pipes", "Kora", "Bodhrán", "Talking drum"], answer: 0, explain: "Uilleann pipes." },
+              { type: "mc", q: "A bodhrán is a…", options: ["West African harp-lute", "Irish frame drum", "Brazilian guitar", "Synthesiser"], answer: 1, explain: "An Irish frame drum, played with a beater." },
+              { type: "mc", q: "Which West African instrument can change pitch when squeezed under the arm?", options: ["Djembe", "Talking drum", "Balafon", "Kora"], answer: 1, explain: "The talking drum." },
+              { type: "short", q: "Name the gentle Brazilian style from the late 1950s that mixes samba with jazz harmony.", accept: ["bossa nova", "bossanova", "bossa"], explain: "Bossa nova." },
+              { type: "mc", q: "Two or more different rhythms played at the same time is…", options: ["Polyrhythm", "Rubato", "Augmentation", "Swing"], answer: 0, explain: "Polyrhythm (or cross-rhythm)." },
+              { type: "mc", q: "Melodies based on old scales such as Dorian or Aeolian are…", options: ["Chromatic", "Modal", "Atonal", "Pentatonic only"], answer: 1, explain: "Modal – common in Celtic music." }
             ]
           },
-          { id: "aos4-setwork", title: "Study piece", icon: "📖", comingSoon: true, lessons: [], questions: [] }
+          {
+            id: "edx4-release", title: "Afro Celt: Release", icon: "🥁",
+            lessons: [
+              {
+                id: "edx4-release-1", title: "Context and instruments",
+                cards: [
+                  { h: "The work", html: "<b>'Release'</b> by <b>Afro Celt Sound System</b>, the first track of the album <b>Volume 2: Release</b> (<b>1999</b>). Written by James McNally, Iarla Ó Lionáird, Russell Martin, <b>Sinéad O'Connor</b> and Simon Emmerson. It fuses <b>Irish/Celtic</b> music, <b>West African</b> music and <b>electronic dance music</b>." },
+                  { h: "Voices", html: "<b>Sinéad O'Connor</b> sings in <b>English</b>; <b>Iarla Ó Lionáird</b> sings in <b>Irish</b> (Gaelic) in a <b>sean-nós</b>-influenced style. Their phrases are <b>syllabic</b>, <b>repetitive</b> and <b>modal</b>, with a small range." },
+                  { h: "Instruments and technology", html: "Celtic: <b>uilleann pipes</b>, whistle, <b>hurdy-gurdy</b>, bodhrán. African: <b>talking drum</b> and other hand percussion. Electronic: <b>synthesisers</b> (pads), <b>samples</b>, <b>loops</b>, drum programming, with effects such as <b>reverb</b>, <b>EQ</b> and <b>panning</b>." }
+                ]
+              },
+              {
+                id: "edx4-release-2", title: "Structure, rhythm and harmony",
+                cards: [
+                  { h: "Structure", html: "Built like dance music rather than verse–chorus: <b>loops</b> are added and removed in <b>layers</b>, with <b>gradual changes</b>, <b>build-ups</b> and <b>breakdowns</b> (drops) where the drums cut out." },
+                  { h: "Rhythm", html: "A steady <b>4/4</b> groove at a <b>moderate</b> tempo, with a <b>backbeat</b>, <b>syncopation</b>, repeated <b>semiquavers</b>, slightly <b>swung</b> quavers and <b>cross-rhythms</b> from the African percussion." },
+                  { h: "Melody and harmony", html: "<b>Modal</b> melodies (some <b>hexatonic</b>) with Celtic <b>ornaments</b> and <b>slides</b>; a slowly changing, <b>repeated chord pattern</b> and <b>drones</b>. Harmony is static rather than functional.",
+                    play: { label: "Modal tune over a drone", voices: ["A4/0.5 C5/0.5 D5/1 C5/0.5 A4/0.5 G4/1 | A4/0.5 G4/0.5 E4/1 D4/2", "D3/4 | D3/4"], timbre: "flute", bpm: 92 },
+                    tip: "<b>Exam tip:</b> Recent mark schemes credited <i>uilleann pipes, hurdy-gurdy, loops, layers, breakdown/drop, backbeat, syncopation, modal, EQ, reverb, samples, panning</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Which three styles does 'Release' fuse?", options: ["Celtic, West African and electronic dance music", "Samba, jazz and rock", "Baroque, Classical and Romantic", "Reggae, blues and folk"], answer: 0, explain: "Irish/Celtic + West African + electronic dance music." },
+              { type: "mc", q: "In which languages are the vocals sung?", options: ["English and Irish", "French and Portuguese", "Spanish only", "Wolof and English"], answer: 0, explain: "Sinéad O'Connor (English) and Iarla Ó Lionáird (Irish)." },
+              { type: "short", q: "Name the Irish bagpipes heard in the track.", accept: ["uilleann pipes", "uilleann", "uillean pipes", "irish pipes", "union pipes"], explain: "Uilleann pipes." },
+              { type: "mc", q: "How is the structure mainly built?", options: ["Sonata form", "Layers of loops with build-ups and breakdowns", "A ground bass", "Twelve-bar blues"], answer: 1, explain: "Loops added and removed in layers, like dance music." },
+              { type: "mc", q: "Which stringed instrument, played by turning a wheel, is heard?", options: ["Hurdy-gurdy", "Sitar", "Banjo", "Harp"], answer: 0, explain: "The hurdy-gurdy." },
+              { type: "mc", q: "The melodies are mainly…", options: ["Chromatic", "Modal", "Atonal", "Whole-tone"], answer: 1, explain: "Modal (some hexatonic)." },
+              { type: "mc", q: "Which album is 'Release' from?", options: ["Volume 2: Release", "Esperanza", "Sheer Heart Attack", "Volume 1: Sound Magic"], answer: 0, explain: "Volume 2: Release (1999), track 1." }
+            ]
+          },
+          {
+            id: "edx4-samba", title: "Spalding: Samba Em Prelúdio", icon: "🎸",
+            lessons: [
+              {
+                id: "edx4-samba-1", title: "Context and performers",
+                cards: [
+                  { h: "The work", html: "<b>'Samba Em Prelúdio'</b> ('Samba in Prelude') is a Brazilian song by <b>Baden Powell</b> (music) and <b>Vinícius de Moraes</b> (words). The set version is by <b>Esperanza Spalding</b> on her album <b>Esperanza</b> (<b>2008</b>, track 12)." },
+                  { h: "Performers", html: "Spalding <b>sings</b> (in <b>Portuguese</b>) and plays the <b>acoustic bass</b>; she is accompanied by <b>acoustic guitar</b>. It fuses Brazilian <b>bossa nova / samba</b> with <b>jazz</b>." },
+                  { h: "The bass introduction", html: "It opens with a free, <b>improvised</b>-sounding <b>bass solo</b>: <b>arpeggios</b> and leaps, <b>chromatic</b> notes, <b>slides</b>, <b>double stops</b> (two notes at once), <b>harmonics</b> and a <b>wide range</b>." }
+                ]
+              },
+              {
+                id: "edx4-samba-2", title: "Texture, tempo and harmony",
+                cards: [
+                  { h: "Texture", html: "Often just <b>two parts</b> – voice and bass – where the bass has a <b>melodic</b> role, creating some <b>counterpoint</b>. When the guitar joins, it becomes <b>melody and accompaniment</b> (homophony)." },
+                  { h: "Tempo and rhythm", html: "A <b>slow</b>, <b>free</b> tempo with <b>rubato</b> at first; later a steadier pulse with <b>samba</b>-style <b>syncopation</b>, <b>dotted</b> rhythms, <b>triplets</b> and <b>cross-rhythms</b>.",
+                    play: { label: "Syncopated samba-style rhythm", seq: "x/0.75 x/0.25 x/0.5 x/0.5 x/0.75 x/0.25 x/1 | x/0.5 x/0.5 x/0.75 x/0.25 x/0.5 x/0.5 x/1", bpm: 96 } },
+                  { h: "Harmony and melody", html: "A <b>minor key</b> with jazz <b>extended chords</b> (7ths, 9ths), <b>chromatic</b> and <b>dissonant</b> harmony. The vocal melody uses <b>two-bar phrases</b>, <b>sequences</b>, <b>leaps</b>, <b>blue notes</b> and <b>slides</b> (portamento).",
+                    play: { label: "Jazz-style extended chords (7ths and 9ths)", seq: "[A2,G3,C4,E4]/2 [D3,F3,A3,C4,E4]/2 | [E2,G#3,D4,F4]/2 [A2,G3,C4,E4,B4]/2", timbre: "pluck", bpm: 70 },
+                    tip: "<b>Exam tip:</b> Recent mark schemes credited <i>double stops, harmonics, slides, improvised, rubato, two-part, bass has melodic role, chromatic, extended chords, syncopation, cross-rhythm</i>." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "Who wrote 'Samba Em Prelúdio'?", options: ["Esperanza Spalding", "Baden Powell and Vinícius de Moraes", "Antônio Carlos Jobim alone", "Afro Celt Sound System"], answer: 1, explain: "Baden Powell (music) and Vinícius de Moraes (words); Spalding performs it." },
+              { type: "mc", q: "In which language does Spalding sing?", options: ["Spanish", "Portuguese", "English", "Irish"], answer: 1, explain: "Portuguese." },
+              { type: "mc", q: "Which instrument does Spalding play?", options: ["Piano", "Acoustic bass", "Trumpet", "Drum kit"], answer: 1, explain: "The (acoustic) bass." },
+              { type: "short", q: "What term describes playing two notes at once on a string instrument?", accept: ["double stop", "double stops", "double-stop", "double stopping"], explain: "A double stop." },
+              { type: "mc", q: "Which two styles does this performance fuse?", options: ["Bossa nova/samba and jazz", "Celtic and African", "Rock and Baroque", "Reggae and folk"], answer: 0, explain: "Brazilian bossa nova/samba with jazz." },
+              { type: "mc", q: "What is the tempo like at the start?", options: ["Fast and strict", "Slow and free, with rubato", "A strict march", "Gradually faster from the first note"], answer: 1, explain: "Slow and free, with rubato." },
+              { type: "mc", q: "Which chords give the jazz flavour?", options: ["Extended chords (7ths, 9ths)", "Only major triads", "Power chords", "Open 5ths only"], answer: 0, explain: "Extended chords such as 7ths and 9ths." }
+            ]
+          }
+        ]
+      },
+
+      /* ------------------------------------------------------------------
+         EXAM SKILLS: Component 3 (Appraising)
+         Based on Pearson's 1MU0/03 papers and mark schemes (2023–2025).
+         ------------------------------------------------------------------ */
+      {
+        id: "exam", title: "Exam skills: the Appraising paper", subtitle: "Component 3 – listening, dictation and the comparison question",
+        icon: "📝", color: "#00586f",
+        topics: [
+          {
+            id: "edx-exam-paper", title: "The appraising paper", icon: "🎧",
+            lessons: [
+              {
+                id: "edx-exam-paper-1", title: "How the GCSE works",
+                cards: [
+                  { h: "Three components", html: "<ul><li><b>Component 1 – Performing</b> (30%): solo and ensemble performances</li><li><b>Component 2 – Composing</b> (30%): two compositions, one to a brief set by Pearson</li><li><b>Component 3 – Appraising</b> (40%): a <b>1 hour 45 minute</b> listening and written exam, <b>80 marks</b></li></ul>" },
+                  { h: "Section A (68 marks)", html: "<ul><li><b>Questions 1–6</b>: extracts from the <b>set works</b>, often with a skeleton score – identify instruments, keys, textures, devices, sections</li><li><b>Question 7</b>: <b>dictation</b> – fill in missing <b>pitches</b> and <b>rhythms</b> of a short melody</li><li><b>Question 8</b>: an <b>unfamiliar</b> piece linked to one of the Areas of Study</li></ul>" },
+                  { h: "Section B (12 marks)", html: "<b>Question 9</b> plays an extract from a <b>set work</b> and an <b>unfamiliar</b> extract. You write an extended answer <b>comparing</b> them, e.g. their melody, harmony, rhythm, texture or use of voices.",
+                    tip: "<b>Tip:</b> Practise dictation in the <i>Ear trainer</i> – the Rhythm and Melody dictation modes work like Question 7." }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "How long is the Component 3 Appraising exam?", options: ["1 hour", "1 hour 30 minutes", "1 hour 45 minutes", "2 hours"], answer: 2, explain: "1 hour 45 minutes, 80 marks." },
+              { type: "mc", q: "What percentage of the GCSE is the Appraising exam?", options: ["30%", "40%", "50%", "60%"], answer: 1, explain: "40% (Performing 30%, Composing 30%)." },
+              { type: "mc", q: "Which question is the dictation question?", options: ["Question 1", "Question 7", "Question 8", "Question 9"], answer: 1, explain: "Question 7 – missing pitches and rhythms." },
+              { type: "mc", q: "What does Question 9 ask you to do?", options: ["Compose a melody", "Compare a set work extract with an unfamiliar extract", "Name the composer only", "Write about one set work from memory"], answer: 1, explain: "A comparison of a familiar (set work) and an unfamiliar extract, 12 marks." },
+              { type: "mc", q: "How many marks is Section B worth?", options: ["8", "12", "20", "68"], answer: 1, explain: "12 marks; Section A is 68." }
+            ]
+          },
+          {
+            id: "edx-exam-q9", title: "Writing the comparison (Q9)", icon: "✍️",
+            lessons: [
+              {
+                id: "edx-exam-q9-1", title: "Point + effect",
+                cards: [
+                  { h: "Two skills, equal marks", html: "Question 9 is marked for <b>AO3</b> – musical knowledge (accurate observations using musical vocabulary) – and <b>AO4</b> – appraising (judging the <b>effect</b> or purpose of what you hear), <b>6 marks each</b>. An AO4 comment only counts if it is attached to an AO3 observation." },
+                  { h: "Point → evidence → effect", html: "For each element: name the <b>feature</b>, say where it is, then explain its <b>effect</b> and compare.<br><i>'Both use a <b>minor key</b> (AO3), which creates a sad, lamenting mood (AO4). However, Extract A modulates to the <b>relative major</b>, lightening the mood briefly, while Extract B stays minor throughout.'</i>" },
+                  { h: "Getting to the top level", html: "To reach <b>Level 4 (10–12 marks)</b>, mark schemes ask for: points about <b>both</b> extracts, supported by <b>evidence</b>; <b>extensive musical vocabulary</b>; a cohesive argument that <b>compares, contrasts and draws conclusions</b>. If you write about only <b>one</b> extract, your mark cannot go above <b>Level 2 (6 marks)</b>." },
+                  { h: "A checklist for the exam", html: "<ul><li>Use the elements: <b>melody, harmony, tonality, rhythm, tempo, texture, timbre/instruments, dynamics, structure</b></li><li>Use <b>comparison words</b>: both, whereas, however, similarly, in contrast</li><li>Give an <b>effect</b> for each point (mood, drama, style, word painting)</li><li>End with a short <b>conclusion</b></li></ul>" }
+                ]
+              }
+            ],
+            questions: [
+              { type: "mc", q: "In Question 9, AO4 marks are given for…", options: ["Spelling", "Judging the effect of musical features", "Naming the composer's birthday", "Drawing the score"], answer: 1, explain: "AO4 = appraising: the effect/purpose of what you hear." },
+              { type: "mc", q: "What happens if you write about only one extract?", options: ["Nothing – that's fine", "The mark cannot go beyond Level 2", "You get zero", "You lose 1 mark"], answer: 1, explain: "Mark schemes cap answers on one extract at the top of Level 2." },
+              { type: "mc", q: "Which sentence is the best comparison?", options: ["Extract A is nice.", "Both are in a minor key, creating a sad mood; however, A modulates to the relative major while B stays minor.", "B has instruments.", "I like Extract B more."], answer: 1, explain: "It makes an accurate observation (AO3), gives an effect (AO4) and compares." },
+              { type: "short", q: "Which word introduces a contrast in a comparison: 'both', 'similarly' or 'whereas'?", accept: ["whereas"], explain: "'Whereas' (also 'however', 'in contrast')." }
+            ]
+          }
         ]
       }
     ],
 
     /* ----------------------------------------------------------------------
-       STUDY PIECES – one guide per area of study.
-       Replace the placeholder set works with the current AQA study pieces.
+       STUDY PIECES – the eight Pearson Edexcel set works (1MU0), two per area
+       of study. Recordings and details follow Pearson's "Set works information".
        ---------------------------------------------------------------------- */
     studyPieces: {
       aos1: {
-        intro: "Music from the Baroque, Classical and Romantic periods. You will study one set work in depth and need to recognise features of the wider strands.",
+        intro: "Instrumental music from the late Baroque and Classical periods (1700–1820). Two set works to know in depth.",
         setWorks: [
-          { title: "[Set work title]", composer: "[Composer]", year: "[Year]", movement: "[Movement]", notes: "Add the key facts here: instrumentation, structure, key, tonality, melody, harmony, texture and any context your teacher gives you.", links: [] }
+          { title: "Brandenburg Concerto No. 5 in D major – 3rd movement", composer: "J. S. Bach", year: "1721", movement: "Recording: European Brandenburg Ensemble, Trevor Pinnock",
+            notes: "Concerto grosso: concertino of flute, violin and harpsichord with strings and continuo. Allegro in 2/4 with triplets; da capo (ABA) form – A in D major, B begins in B minor. Fugal opening (solo violin alone, then imitation); contrapuntal texture, sequences, suspensions, trills, functional harmony with perfect cadences.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Bach+Brandenburg+Concerto+5+third+movement+Pinnock" }] },
+          { title: "Piano Sonata No. 8 in C minor 'Pathétique' – 1st movement", composer: "L. van Beethoven", year: "1798", movement: "Recording: Alfred Brendel (piano)",
+            notes: "Sonata form with a slow Grave introduction and coda. Allegro di molto e con brio in 2/2. First subject C minor (rising staccato melody over broken-octave tremolo bass); second subject E♭ minor; closing material E♭ major. Grave returns at the start of the development and in the coda. Diminished 7ths, chromaticism, sf/fp contrasts, pedals.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Beethoven+Pathetique+1st+movement+Brendel" }] }
         ],
         keyFeatures: [
-          "Baroque: basso continuo, terraced dynamics, ornamentation, sequences, ritornello form",
-          "Classical: balanced phrases, Alberti bass, homophonic texture, sonata form",
-          "Romantic: large orchestra, chromatic harmony, rubato, wide dynamic range, programme music",
-          "Vocabulary: concerto, soloist, tutti, cadenza, recitative, aria, chorus"
+          "Baroque: basso continuo, counterpoint and imitation, sequences, ornaments, terraced dynamics",
+          "Classical: balanced phrases, melody and accompaniment, Alberti bass, functional harmony, sonata form",
+          "Forms: binary, ternary, da capo, ritornello, fugue, sonata form",
+          "Concerto grosso (concertino vs ripieno) and the piano sonata"
         ],
         links: [
-          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
-          { label: "Search: Baroque concerto listening", url: "https://www.youtube.com/results?search_query=baroque+solo+concerto" },
-          { label: "Search: Haydn London symphonies", url: "https://www.youtube.com/results?search_query=haydn+london+symphony" },
-          { label: "Search: Chopin nocturne", url: "https://www.youtube.com/results?search_query=chopin+nocturne" }
+          { label: "Pearson Edexcel GCSE Music (1MU0) qualification page", url: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/music-2016.html" }
         ]
       },
       aos2: {
-        intro: "Popular music from Broadway, rock, film and game soundtracks, and modern pop.",
+        intro: "Music for voices: a Baroque song over a ground bass and a 1970s rock song.",
         setWorks: [
-          { title: "[Set work title]", composer: "[Artist / composer]", year: "[Year]", movement: "[Songs or tracks]", notes: "Add structure, instrumentation, vocal techniques, music technology, harmony and context.", links: [] }
+          { title: "Music for a While", composer: "Henry Purcell", year: "1692", movement: "Recording: Carolyn Sampson (soprano), harpsichord, bass viol",
+            notes: "Incidental music for the play Oedipus. High voice with continuo (harpsichord + bass viol). Built on a three-bar ground bass rising in chromatic steps; ternary (ABA). Minor key (Pearson score in A minor). Word painting ('drop', 'eternal', 'Alecto'), melismas, ornaments, suspensions, false relations, sequences, perfect cadences.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Purcell+Music+for+a+While+Carolyn+Sampson" }] },
+          { title: "Killer Queen", composer: "Queen (Freddie Mercury)", year: "1974", movement: "Album: Sheer Heart Attack, track 2",
+            notes: "Verse–chorus with an instrumental guitar solo. Lead vocal with multi-tracked three-part backing vocals; piano (honky-tonk 'jangle'), multi-tracked electric guitars, bass, drums, finger clicks. Opens in C minor, moves to E♭ major; chromatic chords and dominant 7ths. Studio techniques: overdubbing, distortion, phasing, panning. Music-hall influence.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Queen+Killer+Queen" }] }
         ],
         keyFeatures: [
-          "Verse–chorus structure, hooks, riffs, middle 8",
-          "Rock band line-up, backbeat, guitar effects",
-          "Music technology: reverb, panning, looping, sampling, synths",
-          "Film and game music: leitmotifs, mood, adaptive loops"
+          "Voice types: soprano, alto, tenor, bass, countertenor; lead and backing vocals",
+          "Word-setting: syllabic, melismatic, word painting",
+          "Baroque song: continuo, ground bass, ornaments, false relations",
+          "Rock: verse–chorus, hooks, multi-tracking, guitar solo, studio effects"
         ],
         links: [
-          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
-          { label: "Search: 1970s rock classics", url: "https://www.youtube.com/results?search_query=1970s+rock+classics" },
-          { label: "Search: video game orchestral soundtrack", url: "https://www.youtube.com/results?search_query=video+game+orchestral+soundtrack" }
+          { label: "Pearson Edexcel GCSE Music (1MU0) qualification page", url: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/music-2016.html" }
         ]
       },
       aos3: {
-        intro: "Blues, fusion with African and Caribbean music, contemporary Latin music and contemporary British folk.",
+        intro: "Music that tells a story on stage and on screen.",
         setWorks: [
-          { title: "[Set work title]", composer: "[Artist]", year: "[Year]", movement: "[Tracks]", notes: "Add instruments, rhythms, structure, scales/modes, texture and cultural context.", links: [] }
+          { title: "Defying Gravity (from Wicked)", composer: "Stephen Schwartz", year: "2003", movement: "Original cast recording: Idina Menzel, Kristin Chenoweth",
+            notes: "Act 1 finale. Elphaba and Glinda, then ensemble. Sectional structure with tempo and metre changes; recitative-like opening, verses and choruses, 'Unlimited' leitmotif (a nod to 'Over the Rainbow'). Mainly D♭ major; quartal and added-note chords, pedals and inverted pedals, polytonal chords at the climax. Belting, tremolo strings, synths, fortissimo ending.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Defying+Gravity+Wicked+original+cast+recording" }] },
+          { title: "Main Title / Rebel Blockade Runner (Star Wars: Episode IV)", composer: "John Williams", year: "1977", movement: "Soundtrack: London Symphony Orchestra, John Williams",
+            notes: "Tutti opening and brass fanfare; heroic main theme (leitmotif) on trumpets in B♭ major – triadic, leaps of 4ths/5ths, triplets; lyrical contrasting theme; then action music. Large orchestra incl. piccolo, harp, glockenspiel, vibraphone, timpani. Quartal and extended chords, unrelated chords, pedals, ostinato, dotted rhythms, syncopation, cross-rhythms.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Star+Wars+main+title+London+Symphony+Orchestra+1977" }] }
         ],
         keyFeatures: [
-          "Blues: 12-bar blues, blue notes, call and response, swing, improvisation",
-          "African/Caribbean: polyrhythm, syncopation, call and response, djembe, steel pans",
-          "Latin: clave, syncopated rhythms, brass sections, Latin percussion",
-          "Folk: modes, drones, strophic songs, fiddle, accordion, jigs and reels"
+          "Leitmotifs linked to characters and ideas",
+          "Musicals: solos, duets, ensembles, belting, recitative-like dialogue",
+          "Film orchestration for mood: fanfares, tremolo, dissonance, pedals",
+          "Quartal harmony, extended chords, ostinato, syncopation"
         ],
         links: [
-          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
-          { label: "Search: Delta blues 1930s", url: "https://www.youtube.com/results?search_query=delta+blues+1930s" },
-          { label: "Search: salsa clave explained", url: "https://www.youtube.com/results?search_query=salsa+clave+explained" }
+          { label: "Pearson Edexcel GCSE Music (1MU0) qualification page", url: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/music-2016.html" }
         ]
       },
       aos4: {
-        intro: "Orchestral, British and minimalist music written since 1910.",
+        intro: "Fusions: music that blends traditions – Celtic, West African, Brazilian, jazz and electronic dance music.",
         setWorks: [
-          { title: "[Set work title]", composer: "[Composer]", year: "[Year]", movement: "[Movement]", notes: "Add orchestration, harmony, rhythm, structure, techniques and context.", links: [] }
+          { title: "Release", composer: "Afro Celt Sound System", year: "1999", movement: "Album: Volume 2: Release, track 1",
+            notes: "Fuses Irish/Celtic music, West African music and electronic dance music. Vocals by Sinéad O'Connor (English) and Iarla Ó Lionáird (Irish). Uilleann pipes, hurdy-gurdy, whistle, talking drum, synths, samples and loops. Structure of layered loops with build-ups and breakdowns. Moderate 4/4 groove, backbeat, syncopation; modal melodies, drones, repeated chord pattern. Effects: reverb, EQ, panning.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Afro+Celt+Sound+System+Release" }] },
+          { title: "Samba Em Prelúdio", composer: "Baden Powell & Vinícius de Moraes; performed by Esperanza Spalding", year: "2008", movement: "Album: Esperanza, track 12",
+            notes: "Brazilian bossa nova/samba fused with jazz. Spalding sings in Portuguese and plays acoustic bass, with acoustic guitar. Free bass introduction (arpeggios, double stops, harmonics, slides). Often two-part texture with a melodic bass; later melody and accompaniment. Slow, free tempo with rubato, then samba-style syncopation and cross-rhythms. Minor key, extended chords, chromatic and dissonant harmony.",
+            links: [{ label: "Search a recording", url: "https://www.youtube.com/results?search_query=Esperanza+Spalding+Samba+Em+Preludio" }] }
         ],
         keyFeatures: [
-          "Dissonance, clusters, bitonality and atonality",
-          "Folk influences, modes and irregular metres (Kodály, Bartók, Copland)",
-          "Minimalism: repetition, layering, phasing, note addition",
-          "Large and varied orchestration with unusual percussion"
+          "Celtic: uilleann pipes, bodhrán, modal melodies, drones, ornaments",
+          "West African: talking drum, djembe, kora, polyrhythm, call and response",
+          "Brazilian/jazz: samba, bossa nova, extended chords, improvisation, syncopation",
+          "Electronic: loops, samples, layers, breakdowns, reverb, EQ, panning"
         ],
         links: [
-          { label: "AQA GCSE Music (8271) specification", url: "https://www.aqa.org.uk/subjects/music/gcse/music-8271" },
-          { label: "Search: Copland Appalachian Spring", url: "https://www.youtube.com/results?search_query=copland+appalachian+spring" },
-          { label: "Search: Steve Reich minimalism", url: "https://www.youtube.com/results?search_query=steve+reich+minimalism" }
+          { label: "Pearson Edexcel GCSE Music (1MU0) qualification page", url: "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/music-2016.html" }
         ]
       }
     },
@@ -1155,13 +1516,45 @@ const COURSE_PACKS = {
       { term: "Unison", def: "Everyone playing or singing the same notes." },
       { term: "Verse–chorus", def: "Song structure alternating verses (changing lyrics) and choruses (repeated lyrics)." },
       { term: "Vibrato", def: "A slight, rapid wobble in pitch to enrich the tone." },
-      { term: "Word painting", def: "Music that reflects the meaning of the words, e.g. a rising melody on 'heaven'." }
+      { term: "Word painting", def: "Music that reflects the meaning of the words, e.g. a rising melody on 'heaven'." },
+      { term: "Appoggiatura", def: "A dissonant 'leaning' note on the beat that resolves by step to a harmony note." },
+      { term: "Augmented 6th", def: "A chromatic chord containing an augmented 6th interval, which pushes strongly to the dominant (used by Beethoven)." },
+      { term: "Backbeat", def: "Accents on beats 2 and 4 of a 4/4 bar – typical of rock and dance music." },
+      { term: "Belting", def: "A powerful, chest-voice style of singing used in musicals." },
+      { term: "Bodhrán", def: "An Irish frame drum played with a double-headed beater." },
+      { term: "Bossa nova", def: "A gentle Brazilian style from the late 1950s mixing samba rhythm with jazz harmony." },
+      { term: "Breakdown", def: "In dance music, a section where layers (often the drums) drop out before building up again." },
+      { term: "Concertino", def: "The small group of soloists in a concerto grosso." },
+      { term: "Concerto grosso", def: "A Baroque concerto contrasting a small solo group (concertino) with the full ensemble (ripieno)." },
+      { term: "Countertenor", def: "A male singer singing in the alto range, usually using a light head voice." },
+      { term: "Da capo", def: "'From the top' – repeat from the beginning, giving ABA (ternary) form." },
+      { term: "Diminished 7th", def: "A tense chord built from stacked minor 3rds, e.g. B–D–F–A♭." },
+      { term: "Double stop", def: "Playing two notes at once on a string instrument." },
+      { term: "Extended chord", def: "A chord with added 7ths, 9ths, 11ths or 13ths – common in jazz." },
+      { term: "False relation", def: "A note and its chromatically altered version heard close together in different parts." },
+      { term: "Fanfare", def: "A short, bold, often brass-led flourish, used for ceremonies or heroes." },
+      { term: "Ground bass", def: "A short bass pattern repeated throughout a piece while the upper parts change (e.g. Purcell's 'Music for a While')." },
+      { term: "Harmonics", def: "High, pure notes made on a string instrument by lightly touching the string." },
+      { term: "Hexatonic", def: "Using a six-note scale." },
+      { term: "Hurdy-gurdy", def: "A stringed folk instrument sounded by a wheel turned with a handle, often with drones." },
+      { term: "Inverted pedal", def: "A held or repeated note at the top of the texture while the harmony changes below." },
+      { term: "Kora", def: "A West African harp-lute with about 21 strings." },
+      { term: "Loop", def: "A short section of recorded music repeated continuously." },
+      { term: "Multi-tracking", def: "Recording several parts separately and layering them (also called overdubbing)." },
+      { term: "Polytonal", def: "Using two or more keys at the same time (bitonal = two keys)." },
+      { term: "Quartal harmony", def: "Chords built from 4ths rather than 3rds." },
+      { term: "Recitative", def: "Speech-like singing that moves the story on, following the rhythm of the words." },
+      { term: "Ripieno", def: "The full group of players in a concerto grosso, as opposed to the soloists." },
+      { term: "Samba", def: "A lively, syncopated Brazilian dance music with strong percussion." },
+      { term: "Sean-nós", def: "An old, unaccompanied and highly ornamented style of Irish singing." },
+      { term: "Subject", def: "The main theme of a fugue, which enters in each part in turn." },
+      { term: "Suspension", def: "A note held over from one chord into the next, causing a dissonance that then resolves down by step." },
+      { term: "Talking drum", def: "A West African hourglass-shaped drum whose pitch changes when the player squeezes its cords." },
+      { term: "Uilleann pipes", def: "Irish bagpipes, filled by bellows under the arm rather than by blowing." }
     ]
   }
 
-  /* To add a new course, add another pack here, e.g.
-  ,"alevel-aqa-7272": { id: "alevel-aqa-7272", title: "A-level Music", board: "AQA", code: "7272", paths: [...], studyPieces: {...}, glossary: [...] }
-  */
+  /* To add a new course (e.g. A level), add another pack here with the same shape. */
 };
 
 /* =========================================================================
@@ -1360,7 +1753,7 @@ const AudioEngine = (() => {
 const Notation = (() => {
   const LG = 10;                 // distance between stave lines
   const TOP = 30, BOT = TOP + 4 * LG;
-  const INK = "#1f1b3a", PAPER = "#fffdf6";
+  const INK = "#212121", PAPER = "#ffffff";
   const REF = { treble: 30, bass: 18 };   // diatonic step of the bottom line: E4 / G2
   const SHARP_STEPS = [38, 35, 39, 36, 33, 37, 34], FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31]; // treble positions
   const SHARP_ORDER = "FCGDAEB", FLAT_ORDER = "BEADGCF";
@@ -1484,7 +1877,7 @@ const Notation = (() => {
           }
         }
       }
-      if (label) parts.push(`<text x="${nx}" y="${BOT + 38}" font-size="11.5" font-weight="700" font-family="Nunito,system-ui,sans-serif" text-anchor="middle" fill="#5f5a7a">${esc(label)}</text>`);
+      if (label) parts.push(`<text x="${nx}" y="${BOT + 38}" font-size="11.5" font-weight="700" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" text-anchor="middle" fill="#4a5a61">${esc(label)}</text>`);
       x += accW + w;
     }
     // Final double bar when a time signature is shown
@@ -1509,8 +1902,15 @@ const Notation = (() => {
    (e.g. GET/PUT /api/progress) – the rest of the app is unchanged.
    --------------------------------------------------------------------------- */
 const ProgressStore = {
-  KEY: "noteworthy.progress.v1",
-  load() { try { const raw = localStorage.getItem(this.KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } },
+  KEY: "noteworthySenior.progress.v1",
+  OLD_KEY: "noteworthy.progress.v1",   // used before Junior and Senior shared one file
+  load() {
+    try {
+      let raw = localStorage.getItem(this.KEY);
+      if (!raw && (raw = localStorage.getItem(this.OLD_KEY))) { localStorage.setItem(this.KEY, raw); localStorage.removeItem(this.OLD_KEY); }
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  },
   save(state) { try { localStorage.setItem(this.KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ } },
   clear() { try { localStorage.removeItem(this.KEY); } catch (e) { /* ignore */ } }
 };
@@ -1526,6 +1926,7 @@ function defaultState() {
     version: 1,
     profile: { name: "", sound: true, courseId: Object.keys(COURSE_PACKS)[0], unlockAll: false },
     streak: { count: 0, last: null, best: 0 },
+    days: {},     // 'YYYY-MM-DD' -> number of activities that day (practice chart)
     courses: {}   // per-course progress, keyed by pack id
   };
 }
@@ -1534,7 +1935,15 @@ let state = (() => {
   if (!saved) return base;
   return { ...base, ...saved, profile: { ...base.profile, ...saved.profile }, streak: { ...base.streak, ...saved.streak }, courses: saved.courses || {} };
 })();
-const save = () => ProgressStore.save(state);
+/* Until December 2026 this course followed AQA (pack id "gcse-aqa-8271"). The core-theory
+   lessons and quizzes kept their ids when it moved to Edexcel, so that progress carries over. */
+(function migrateCourse() {
+  const OLD = "gcse-aqa-8271", NEW = "gcse-edexcel-1mu0";
+  if (state.courses[OLD] && !state.courses[NEW]) state.courses[NEW] = state.courses[OLD];
+  delete state.courses[OLD];
+  if (state.profile.courseId === OLD) state.profile.courseId = NEW;
+})();
+const save = () => ProgressStore.save({ ...state, app: "noteworthy-senior" });
 
 /* Progress for the current course (created on demand). */
 function CP() {
@@ -1583,6 +1992,10 @@ function isUnlocked(path, ti) {
 
 function touchStreak() {
   const t = todayStr(), s = state.streak;
+  state.days = state.days || {};
+  state.days[t] = (state.days[t] || 0) + 1;
+  const keys = Object.keys(state.days).sort();
+  if (keys.length > 60) keys.slice(0, keys.length - 60).forEach(k => delete state.days[k]);
   if (s.last === t) return;
   s.count = s.last && daysBetween(s.last, t) === 1 ? s.count + 1 : 1;
   s.last = t;
@@ -1608,7 +2021,7 @@ const BADGES = [
   { id: "streak-7", icon: "☄️", name: "Unstoppable", desc: "7-day streak", test: () => (state.streak.best || 0) >= 7 },
   { id: "ear-10", icon: "👂", name: "Good ears", desc: "10 correct in the ear trainer", test: cp => earTotal(cp) >= 10 },
   { id: "ear-50", icon: "🎧", name: "Golden ears", desc: "50 correct in the ear trainer", test: cp => earTotal(cp) >= 50 },
-  { id: "explorer", icon: "🧭", name: "Explorer", desc: "Finish a lesson in every area of study", test: cp => pack.paths.filter(p => p.id !== pack.paths[0].id).every(p => p.topics.some(t => t.lessons.some(l => cp.lessons[l.id]))) },
+  { id: "explorer", icon: "🧭", name: "Explorer", desc: "Finish a lesson in every area of study", test: cp => pack.paths.filter(p => /^aos/.test(p.id)).every(p => p.topics.some(t => t.lessons.some(l => cp.lessons[l.id]))) },
   { id: "theory-master", icon: "🎓", name: "Theory master", desc: "Complete every topic on the first path", test: () => pack.paths[0].topics.every(t => t.comingSoon || topicStats(t).completed) }
 ];
 const earTotal = cp => Object.values(cp.ear || {}).reduce((s, m) => s + (m.c || 0), 0);
@@ -1630,7 +2043,7 @@ function toast(msg) {
   setTimeout(() => el.remove(), 3200);
 }
 function confetti(n = 70) {
-  const colors = ["#6c4cf1", "#ffc93c", "#22b35e", "#ff5fa2", "#2f8cff", "#ff8a3d"];
+  const colors = ["#00586f", "#db0032", "#b9d2dc", "#013c4b", "#eea320", "#ffffff"];
   for (let i = 0; i < n; i++) {
     const c = document.createElement("div");
     c.className = "confetti";
@@ -1685,13 +2098,46 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------------------------------------------------------------------------
+   BRANDING + APP SWITCHING
+   The crest and the "Noteworthy" lettering are the same pictures Noteworthy
+   Junior uses. build.py fills them in from src/junior.html, so they are
+   stored once. When this file is opened on its own, text is shown instead.
+   --------------------------------------------------------------------------- */
+const BRAND = {
+  logoSrc: "%%NW_CREST%%",
+  wordmarkSrc: "%%NW_WORDMARK_NOTEWORTHY%%",
+  logoAlt: "St Christopher's School Bahrain logo"
+};
+for (const k of ["logoSrc", "wordmarkSrc"]) if (BRAND[k].startsWith("%%")) BRAND[k] = "";
+function wordmarkSR() {
+  return BRAND.wordmarkSrc
+    ? `<span class="wordmark-sr" role="img" aria-label="Noteworthy Senior"><img src="${BRAND.wordmarkSrc}" alt=""><span class="mark">SR.</span></span>`
+    : `<h1 style="margin:0">Noteworthy <span class="sr">Senior</span></h1>`;
+}
+function paintBrand() {
+  document.querySelectorAll("[data-logo]").forEach(el => {
+    if (!BRAND.logoSrc || el.firstChild) return;
+    el.classList.add("has-logo");
+    el.innerHTML = `<img src="${BRAND.logoSrc}" alt="${esc(BRAND.logoAlt)}">`;
+  });
+  if (BRAND.wordmarkSrc) document.querySelectorAll("[data-wordmark]").forEach(el => { el.innerHTML = wordmarkSR(); el.removeAttribute("data-wordmark"); });
+}
+/* Junior and Senior live in one file; the launcher decides which one runs. */
+function nwChooseApp() {
+  try { sessionStorage.removeItem("nw.activeApp"); } catch (e) {}
+  history.replaceState(null, "", location.pathname + location.search);
+  location.reload();
+}
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-nw-choose]"); if (a) { e.preventDefault(); nwChooseApp(); } });
+
+/* ---------------------------------------------------------------------------
    7. ROUTER + SCREENS
    --------------------------------------------------------------------------- */
 const NAV = [
-  ["home", "🏠", "Home"], ["map", "🗺️", "Learn"], ["ear", "👂", "Ear trainer"], ["pieces", "📖", "Study pieces"],
+  ["home", "🏠", "Home"], ["map", "🗺️", "Learn"], ["ear", "👂", "Ear trainer"], ["keys", "🎹", "Keyboard"], ["pieces", "📖", "Study pieces"],
   ["glossary", "🔎", "Glossary"], ["progress", "🏆", "Progress"], ["settings", "⚙️", "Settings"]
 ];
-const NAV_PARENT = { lesson: "map", quiz: "map" };
+const NAV_PARENT = { lesson: "map", quiz: "map", help: "settings" };
 
 function go(hash) { if (location.hash === "#/" + hash) render(); else location.hash = "#/" + hash; }
 function view(html) { $("#main .wrap").innerHTML = html; }
@@ -1713,6 +2159,7 @@ function render() {
   buildNav(NAV_PARENT[screen] || screen);
   updateTopbar();
   Screens[screen](...args);
+  paintBrand();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", render);
@@ -1748,13 +2195,13 @@ Screens.home = () => {
   const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   view(`
     <div class="card hero fade-in">
-      <div class="deco">♫</div>
+      <div class="hero-head"><span class="logo-slot" data-logo></span><div>${wordmarkSR()}<p class="school">St Christopher's School Bahrain</p></div></div>
       <h1>${hello}${name ? ", " + esc(name) : ""}! 👋</h1>
-      <p>Welcome to <b>Noteworthy</b> – your ${esc(pack.board)} ${esc(pack.title)} (${esc(pack.code)}) practice buddy.</p>
-      ${name ? "" : `<div class="field" style="max-width:340px"><label for="hname" style="color:#fff">What should we call you?</label>
+      <p>Welcome to <b>Noteworthy <span class="sr">Senior</span></b> – your ${esc(pack.board)} ${esc(pack.title)} (${esc(pack.code)}) practice buddy.</p>
+      ${name ? "" : `<div class="field" style="max-width:340px"><label for="hname">What should we call you?</label>
         <input type="text" id="hname" maxlength="30" placeholder="Your first name"></div>`}
-      <button class="btn yellow big" id="continue">▶ Continue learning</button>
-      <p class="small" style="margin-top:10px;opacity:.9">Next up: ${esc(next.label)}</p>
+      <button class="btn big" id="continue">▶ Continue learning</button>
+      <p class="small muted" style="margin-top:10px">Next up: ${esc(next.label)}</p>
     </div>
     <div class="statcards">
       <div class="card statcard"><div class="big" style="color:var(--orange)">🔥 ${currentStreak()}</div><div class="lbl">Day streak</div></div>
@@ -1767,9 +2214,11 @@ Screens.home = () => {
       <a class="quicklink" href="#/map"><span class="ico">🗺️</span>Course map</a>
       <a class="quicklink" href="#/ear"><span class="ico">👂</span>Ear trainer</a>
       <a class="quicklink" href="#/pieces"><span class="ico">📖</span>Study pieces</a>
+      <a class="quicklink" href="#/keys"><span class="ico">🎹</span>Keyboard</a>
       <a class="quicklink" href="#/glossary"><span class="ico">🔎</span>Glossary</a>
       <a class="quicklink" href="#/progress"><span class="ico">🏆</span>Progress</a>
-    </div>`);
+    </div>
+    <p class="small muted" style="text-align:center;margin-top:22px"><a href="#/help">Teachers &amp; parents: how to use and share Noteworthy <span class="sr">Senior</span></a><br>Progress stays on this device, separate from Noteworthy <span class="sr">Junior</span> · <a href="#" data-nw-choose>Choose a different app</a></p>`);
   $("#continue").onclick = () => go(next.hash);
   const hn = $("#hname");
   if (hn) hn.onchange = () => { state.profile.name = hn.value.trim(); save(); render(); };
@@ -2072,6 +2521,7 @@ Screens.ear = () => {
   drawEar(false);
 };
 function drawEar(autoplay) {
+  if (ear.round && ear.round.dictation) return drawDictation(autoplay);
   AudioEngine.stop(); playSpecs = [];
   const mode = EAR_MODES[ear.mode], r = ear.round, s = ear.session;
   const stats = CP().ear[ear.mode] || { c: 0, a: 0 };
@@ -2211,8 +2661,11 @@ Screens.progress = () => {
       ${Object.entries(EAR_MODES).map(([k, m]) => { const e = cp.ear[k] || { c: 0, a: 0 }; const pct = e.a ? Math.round(100 * e.c / e.a) : null;
         return `<div class="topic-score"><span>${m.icon} ${m.title}<br><span class="small muted">${e.c}/${e.a} correct</span></span>
         <div class="bar"><i style="width:${pct ?? 0}%;background:${accColor(pct)}"></i></div><b>${pct === null ? "–" : pct + "%"}</b></div>`; }).join("")}
-    </div>`);
+    </div>
+    ${practiceChartCard()}
+    ${backupCard()}`);
   $$("[data-quiz]").forEach(b => b.onclick = () => go(`quiz/${b.dataset.quiz}`));
+  wireBackup();
 };
 
 /* ----------------------------- SETTINGS ----------------------------- */
@@ -2224,17 +2677,20 @@ Screens.settings = () => {
       <div class="field"><label for="sname">Your name</label><input type="text" id="sname" maxlength="30" value="${esc(p.name)}" placeholder="Your first name"></div>
       <div class="field"><label for="scourse">Course</label>
         <select id="scourse">${Object.values(COURSE_PACKS).map(c => `<option value="${esc(c.id)}" ${c.id === p.courseId ? "selected" : ""}>${esc(c.board)} ${esc(c.title)} (${esc(c.code)})</option>`).join("")}</select>
-        <p class="small muted" style="margin:6px 0 0">More courses (e.g. A-level) can be added later. Progress is saved separately for each course.</p></div>
+        <p class="small muted" style="margin:6px 0 0">Progress is saved separately for each course.</p></div>
       <div class="switch"><div><b>Sound</b><br><span class="small muted">Play examples and ear-training sounds</span></div>
         <button class="toggle ${p.sound ? "on" : ""}" id="ssound" role="switch" aria-checked="${p.sound}" aria-label="Sound"></button></div>
       <div class="switch"><div><b>Unlock all topics</b><br><span class="small muted">Practice mode – explore topics in any order</span></div>
         <button class="toggle ${p.unlockAll ? "on" : ""}" id="sunlock" role="switch" aria-checked="${p.unlockAll}" aria-label="Unlock all topics"></button></div>
       <div class="btn-row"><button class="btn ghost" id="stest">🔊 Test sound</button></div>
     </div>
+    <div class="card"><h3>Help</h3>
+      <p class="muted">How the app works, sharing it, privacy and backups.</p>
+      <div class="btn-row"><a class="btn ghost" href="#/help">❓ Teachers &amp; parents</a><a class="btn ghost" href="#/progress">💾 Back up your progress</a></div></div>
     <div class="card"><h3>Reset progress</h3>
-      <p class="muted">Deletes all points, streaks, badges and scores on this device. This can't be undone.</p>
+      <p class="muted">Deletes all points, streaks, badges and scores on this device. This can't be undone. Save a backup first if you might want it back.</p>
       <button class="btn red" id="sreset">Reset progress</button></div>
-    <p class="small muted" style="text-align:center">Noteworthy v1 · Progress is stored in this browser only.</p>`);
+    <p class="small muted" style="text-align:center">Noteworthy <span class="sr">Senior</span> v1 · Progress is stored in this browser only, separately from Noteworthy <span class="sr">Junior</span>.<br><a href="#" data-nw-choose>Choose a different app</a></p>`);
   $("#sname").onchange = e => { p.name = e.target.value.trim(); save(); toast("✔ Name saved"); };
   $("#scourse").onchange = e => { loadPack(e.target.value); save(); toast("✔ Course changed"); updateTopbar(); };
   $("#ssound").onclick = e => { p.sound = !p.sound; AudioEngine.enabled = p.sound; save(); e.currentTarget.classList.toggle("on", p.sound); e.currentTarget.setAttribute("aria-checked", p.sound); };
@@ -2249,6 +2705,391 @@ Screens.settings = () => {
     save(); toast("Progress reset"); go("home");
   };
 };
+
+/* ---------------------------------------------------------------------------
+   8. FEATURES SHARED WITH NOTEWORTHY JUNIOR
+   Backup and restore, the 14-day practice chart, the help page and the
+   keyboard tool all follow the Junior app's versions.
+   --------------------------------------------------------------------------- */
+
+/* ----------------------------- BACKUP ----------------------------- */
+function downloadText(name, text) {
+  const blob = new Blob([text], { type: "application/json" }), url = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 800);
+}
+const Backup = {
+  exportText() { save(); return JSON.stringify({ ...state, app: "noteworthy-senior" }, null, 1); },
+  /* Replaces the progress on this device with a backup. Returns an error message, or "" if it worked. */
+  importText(text) {
+    let obj;
+    try { obj = JSON.parse(String(text).trim()); } catch (e) { return "That does not look like a Noteworthy Senior backup."; }
+    if (!obj || typeof obj !== "object" || obj.app !== "noteworthy-senior" || typeof obj.courses !== "object" || !obj.courses) return "That file is not a Noteworthy Senior backup.";
+    const base = defaultState();
+    state = { ...base, ...obj, profile: { ...base.profile, ...obj.profile }, streak: { ...base.streak, ...obj.streak },
+      courses: obj.courses, days: (obj.days && typeof obj.days === "object") ? obj.days : {} };
+    loadPack(state.profile.courseId);
+    AudioEngine.enabled = state.profile.sound;
+    save(); updateTopbar();
+    return "";
+  }
+};
+function backupCard() {
+  return `<div class="card" id="backup"><h3>💾 Keeping your progress safe</h3>
+    <p>Your progress is saved <b>only on this device, in this browser</b>. There are no accounts, and nothing is sent over the internet.</p>
+    <p class="small muted">If you move the file, use another browser or device, or clear the browser's data, the progress will not follow. Save a backup now and then, and restore it wherever you need it.</p>
+    <div class="btn-row"><button class="btn" data-bk="export">⬇ Save a backup file</button><button class="btn ghost" data-bk="pick">⬆ Restore from a backup file</button>
+      <input type="file" accept=".json,.txt,application/json,text/plain" hidden id="bkfile"></div>
+    <details style="margin-top:14px"><summary class="btn ghost" style="display:inline-flex">Backup code (if files do not work on this device)</summary>
+      <p class="small muted" style="margin-top:12px">Copy all of this text somewhere safe. To restore, paste a saved code into the box and press "Restore from this code".</p>
+      <textarea class="code" id="bkcode" spellcheck="false" aria-label="Backup code"></textarea>
+      <div class="btn-row"><button class="btn ghost" data-bk="fill">Show my backup code</button><button class="btn ghost" data-bk="copy">Copy</button><button class="btn ghost" data-bk="paste">Restore from this code</button></div>
+    </details>
+    <div class="fb" id="bkfb" role="status"></div></div>`;
+}
+function wireBackup() {
+  const fb = $("#bkfb"), code = $("#bkcode"), file = $("#bkfile");
+  const say = (ok, t) => { fb.className = "fb " + (ok ? "ok" : "bad"); fb.textContent = (ok ? "✔ " : "✖ ") + t; };
+  const restore = text => {
+    if (!String(text).trim()) { say(false, "There is nothing to restore yet."); return; }
+    if (!confirm("Restore this backup? It replaces the progress on this device.")) return;
+    const err = Backup.importText(text);
+    if (err) say(false, err); else { render(); toast("✔ Backup restored"); }
+  };
+  $$("[data-bk]").forEach(b => b.onclick = async () => {
+    const act = b.dataset.bk;
+    if (act === "export") { try { downloadText("noteworthy-senior-progress-" + todayStr() + ".json", Backup.exportText()); say(true, "Backup file saved. Look in your Downloads folder and keep it somewhere safe."); } catch (e) { say(false, "This device could not save a file. Use the backup code instead."); } }
+    if (act === "pick") file.click();
+    if (act === "fill") { code.value = Backup.exportText(); code.focus(); code.select(); }
+    if (act === "copy") {
+      if (!code.value) code.value = Backup.exportText();
+      code.focus(); code.select(); let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      if (!ok && navigator.clipboard) { try { await navigator.clipboard.writeText(code.value); ok = true; } catch (e) {} }
+      say(ok, ok ? "Backup code copied." : "Could not copy automatically. Select the text and copy it yourself.");
+    }
+    if (act === "paste") restore(code.value);
+  });
+  file.onchange = () => {
+    const f0 = file.files && file.files[0]; if (!f0) return;
+    const rd = new FileReader(); rd.onload = () => restore(rd.result); rd.onerror = () => say(false, "That file could not be read."); rd.readAsText(f0); file.value = "";
+  };
+}
+
+/* ----------------------------- PRACTICE CHART ----------------------------- */
+function practiceChartCard() {
+  const days = [];
+  for (let k = 13; k >= 0; k--) { const dt = new Date(); dt.setDate(dt.getDate() - k); days.push({ key: todayStr(dt), label: dt.getDate() }); }
+  const max = Math.max(1, ...days.map(x => state.days[x.key] || 0));
+  return `<div class="card"><h3>📅 My practice over time</h3>
+    <div class="days" role="img" aria-label="Practice on each of the last 14 days">${days.map(x => { const v = state.days[x.key] || 0;
+      return `<div class="d" title="${v} activities"><i class="${v ? "" : "z"}" style="height:${v ? Math.max(8, Math.round(v / max * 100)) : 2}%"></i>${x.label}</div>`; }).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0">The last 14 days. Taller bars mean more lessons, questions and ear-training that day.</p></div>`;
+}
+
+/* ----------------------------- HELP ----------------------------- */
+Screens.help = () => {
+  view(`<div class="card help">
+    <h1>For teachers and parents</h1>
+    <p>Noteworthy <span class="sr">Senior</span> supports <b>Pearson Edexcel GCSE Music (1MU0)</b>, especially Component 3 (Appraising). It is part of one file, <b>Noteworthy.html</b>, which also holds Noteworthy <span class="sr">Junior</span>. It needs no installation or account.</p>
+    <h2>What students can do</h2>
+    <ul>
+      <li><b>Learn</b> – a course map: core theory, the four Areas of Study with all eight set works, and exam skills. Each topic has short lesson cards and a quiz; a quiz score of ${PASS_MARK}% unlocks the next topic.</li>
+      <li><b>Ear trainer</b> – intervals, major/minor, cadences, rhythms, and <b>rhythm and melody dictation</b> in the style of Question 7.</li>
+      <li><b>Keyboard</b> – look up notes, intervals, chords and scales.</li>
+      <li><b>Study pieces</b> and <b>Glossary</b> – revision notes for each set work and a searchable word list.</li>
+      <li><b>Progress</b> – points, streak, badges, scores per topic, a 14-day practice chart and backups.</li>
+    </ul>
+    <h2>Set works and recordings</h2>
+    <p>The set-work lessons describe the recordings named in Pearson's set works list. The short audio examples in the app are illustrations written in the style of each piece, not the recordings themselves – students should listen to the real recordings alongside the app. The recording links open YouTube searches and need an internet connection.</p>
+    <h2>Sharing it with students</h2>
+    <ul><li>Share the single file <b>Noteworthy.html</b> through the learning platform, a shared drive, email or a USB stick.</li>
+      <li>On a computer: save the file and double-click it. It opens in the web browser (Chrome, Edge or Safari).</li>
+      <li>On an iPad, put the file on a school web page or learning platform and open the link in Safari.</li>
+      <li>The file opens on a choice between Junior and Senior. <b>Choose App</b> at the top left goes back to that choice, so you can open the other app; each keeps its own progress.</li></ul>
+    <h2>Progress and privacy</h2>
+    <ul><li>Only an optional first name is asked for, and it stays on the device. Nothing is sent anywhere.</li>
+      <li>Progress is kept in this browser's storage. Private-browsing windows and "clear browsing data" remove it.</li>
+      <li>Use <a href="#/progress">Progress</a> to save a backup file or code and to restore it on another device.</li></ul>
+    <p class="small muted">Noteworthy Senior v2.</p>
+  </div>`);
+};
+
+/* ----------------------------- KEYBOARD ----------------------------- */
+const CHORD_TYPES = { "Major": [0, 4, 7], "Minor": [0, 3, 7], "Diminished": [0, 3, 6], "Augmented": [0, 4, 8], "Dominant 7th": [0, 4, 7, 10], "Major 7th": [0, 4, 7, 11], "Minor 7th": [0, 3, 7, 10] };
+const SCALE_TYPES = { "Major scale": [0, 2, 4, 5, 7, 9, 11, 12], "Natural minor scale": [0, 2, 3, 5, 7, 8, 10, 12], "Harmonic minor scale": [0, 2, 3, 5, 7, 8, 11, 12], "Pentatonic (major)": [0, 2, 4, 7, 9, 12], "Blues scale": [0, 3, 5, 6, 7, 10, 12] };
+const ROOTS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+/* Spell notes with flats in flat keys and sharps in sharp keys, so the stave stays readable. */
+function spellMidi(m, preferFlats) {
+  const SH = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], FL = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+  return (preferFlats ? FL : SH)[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1);
+}
+const keyboard = { mode: "note", first: null, root: "C", type: "Major" };
+Screens.keys = () => {
+  const k = keyboard;
+  const lo = 48, hi = 83;
+  const isBlack = m => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
+  const whites = []; for (let m = lo; m <= hi; m++) if (!isBlack(m)) whites.push(m);
+  const bw = 100 / whites.length * 0.62;
+  const keysHtml = whites.map(m => `<button type="button" class="pk" data-m="${m}" aria-label="${spellMidi(m, false)}">${m % 12 === 0 ? "C" + (Math.floor(m / 12) - 1) : ""}</button>`).join("") +
+    whites.map((m, i) => (m + 1 <= hi && isBlack(m + 1)) ? `<button type="button" class="pk black" data-m="${m + 1}" aria-label="${spellMidi(m + 1, false)}" style="left:${(i + 1) * 100 / whites.length - bw / 2}%;width:${bw}%"></button>` : "").join("");
+  const isChordMode = k.mode === "chord", list = isChordMode ? CHORD_TYPES : SCALE_TYPES;
+  if (!list[k.type]) k.type = Object.keys(list)[0];
+  view(`<h1>Keyboard 🎹</h1>
+    <div class="modes">${[["note", "🎵 Notes"], ["interval", "📏 Intervals"], ["chord", "🎹 Chords"], ["scale", "🎼 Scales"]].map(([id, l]) => `<button class="mode ${k.mode === id ? "active" : ""}" data-kmode="${id}">${l}</button>`).join("")}</div>
+    <div class="card">
+      <p class="muted" style="margin-top:0">${{ note: "Tap a key to hear it and see it on the stave.", interval: "Tap two keys to hear and name the interval between them.", chord: "Choose a root and a chord type, or tap a key to use it as the root.", scale: "Choose a starting note and a scale, or tap a key to start the scale there." }[k.mode]}</p>
+      ${isChordMode || k.mode === "scale" ? `<div class="kb-pickers"><label>Root <select id="kroot">${ROOTS.map(r => `<option ${r === k.root ? "selected" : ""}>${r}</option>`).join("")}</select></label>
+        <label>Type <select id="ktype">${Object.keys(list).map(t => `<option ${t === k.type ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <button class="btn" id="kplay">▶ Play</button></div>` : ""}
+      <div class="kb-result" id="kres" aria-live="polite"></div>
+      <div class="notation" id="kstave"></div>
+      <div class="piano-wrap"><div class="piano" id="kpiano" role="group" aria-label="Piano keyboard">${keysHtml}</div></div>
+      <p class="small muted" style="margin:8px 0 0">The keyboard runs from C3 to B5. Middle C is C4.</p>
+    </div>`);
+  const res = $("#kres"), stave = $("#kstave");
+  const sound = (seq, bpm) => { if (state.profile.sound) AudioEngine.play({ seq, bpm: bpm || 100, timbre: "piano" }); };
+  const highlight = ms => $$(".pk").forEach(b => b.classList.toggle("hl", ms.includes(Number(b.dataset.m))));
+  const draw = (names, chord) => {
+    const low = names.some(n => Music.parsePitch(n).midi < 57);
+    const seq = chord ? `[${names.join(",")}]/4` : names.map(n => n + "/1").join(" ");
+    stave.innerHTML = Notation.render({ clef: low && names.every(n => Music.parsePitch(n).midi < 64) ? "bass" : "treble", seq, labels: chord ? [] : names.map(n => n.replace(/\d+$/, "").replace("#", "♯").replace(/([A-G])b/, "$1♭")) });
+  };
+  const showSet = (rootMidi, pattern, chord, label) => {
+    const flats = /b/.test(k.root) || ["F"].includes(k.root);
+    const ms = pattern.map(i => rootMidi + i), names = ms.map(m => spellMidi(m, flats));
+    highlight(ms); draw(names, chord);
+    res.innerHTML = `<b>${esc(label)}</b>: ${names.map(n => n.replace(/\d+$/, "").replace("#", "♯").replace(/([A-G])b/, "$1♭")).join(" – ")}`;
+    sound(chord ? `${names.map(n => n + "/0.5").join(" ")} [${names.join(",")}]/2` : names.map(n => n + "/0.5").join(" "), chord ? 100 : 140);
+  };
+  const rootMidiFromPicker = () => 60 + ROOTS.indexOf(k.root);
+  const showPicked = () => showSet(rootMidiFromPicker(), list[k.type], isChordMode, `${k.root.replace("b", "♭").replace("#", "♯")} ${k.type}`);
+  $$("[data-kmode]").forEach(b => b.onclick = () => { k.mode = b.dataset.kmode; k.first = null; k.type = b.dataset.kmode === "chord" ? "Major" : "Major scale"; Screens.keys(); });
+  if ($("#kroot")) {
+    $("#kroot").onchange = e => { k.root = e.target.value; showPicked(); };
+    $("#ktype").onchange = e => { k.type = e.target.value; showPicked(); };
+    $("#kplay").onclick = showPicked;
+  }
+  $("#kpiano").addEventListener("pointerdown", e => {
+    const b = e.target.closest(".pk"); if (!b) return;
+    const m = Number(b.dataset.m);
+    b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 180);
+    if (k.mode === "note") {
+      const n = spellMidi(m, false); highlight([m]); draw([n]); sound(n + "/1.5");
+      res.innerHTML = `<b>${n.replace(/\d+$/, "").replace("#", "♯")}</b>${m === 60 ? " (middle C)" : ""} · ${n.replace("#", "♯")}`;
+    } else if (k.mode === "interval") {
+      if (k.first === null) { k.first = m; highlight([m]); draw([spellMidi(m, false)]); sound(spellMidi(m, false) + "/1"); res.innerHTML = "Now tap a second key."; return; }
+      const a = Math.min(k.first, m), z = Math.max(k.first, m), semis = z - a;
+      const name = semis === 0 ? "Unison" : semis > 12 ? (INTERVALS.find(x => x[1] === semis - 12)?.[0] || "") + " + an octave (compound)" : INTERVALS.find(x => x[1] === semis)[0];
+      const names = [spellMidi(a, false), spellMidi(z, false)];
+      highlight([a, z]); draw(names); sound(`${names[0]}/1 ${names[1]}/1 [${names.join(",")}]/2`);
+      res.innerHTML = `<b>${esc(name)}</b> – ${semis} semitone${semis === 1 ? "" : "s"}`;
+      k.first = null;
+    } else {
+      k.root = ROOTS[m % 12]; if ($("#kroot")) $("#kroot").value = k.root;
+      showSet(m, list[k.type], isChordMode, `${k.root.replace("b", "♭").replace("#", "♯")} ${k.type}`);
+    }
+  });
+  keyHandler = null;
+  if (isChordMode || k.mode === "scale") {
+    const ms = list[k.type].map(i => rootMidiFromPicker() + i), flats = /b/.test(k.root) || k.root === "F", names = ms.map(x => spellMidi(x, flats));
+    highlight(ms); draw(names, isChordMode);
+    res.innerHTML = `<b>${esc(k.root.replace("b", "♭").replace("#", "♯") + " " + k.type)}</b>: ${names.map(n => n.replace(/\d+$/, "").replace("#", "♯").replace(/([A-G])b/, "$1♭")).join(" – ")}`;
+  }
+};
+
+/* ----------------------------- DICTATION ----------------------------- */
+/* Two ear-trainer modes in the style of Question 7 of the Appraising paper:
+   fill in the missing rhythm, or the missing pitches, of a short phrase. */
+const DICT_KEYS = { C: { key: 0, tonic: 28 }, G: { key: 1, tonic: 32 }, F: { key: -1, tonic: 31 } };  // tonic as a diatonic step (C4 = 28)
+function stepToName(step, key) {
+  const letter = "CDEFGAB"[((step % 7) + 7) % 7], oct = Math.floor(step / 7);
+  const acc = key === 1 && letter === "F" ? "#" : key === -1 && letter === "B" ? "b" : "";
+  return letter + acc + oct;
+}
+const RHYTHM_CELLS = {
+  easy: [["2"], ["1"], ["0.5", "0.5"]],
+  hard: [["2"], ["1"], ["0.5", "0.5"], ["1.5", "0.5"], ["0.25", "0.25", "0.25", "0.25"], ["0.5", "0.25", "0.25"], ["0.25", "0.25", "0.5"]]
+};
+const CELL_LABEL = { "2": "Minim", "1": "Crotchet", "0.5,0.5": "2 quavers", "1.5,0.5": "Dotted crotchet + quaver", "0.25,0.25,0.25,0.25": "4 semiquavers", "0.5,0.25,0.25": "Quaver + 2 semiquavers", "0.25,0.25,0.5": "2 semiquavers + quaver" };
+function makeRhythmBar(level) {
+  const cells = RHYTHM_CELLS[level]; let out = [], left = 4;
+  while (left > 0) {
+    const fit = cells.filter(c => c.reduce((s, d) => s + Number(d), 0) <= left);
+    const c = pick(fit); out = out.concat(c); left -= c.reduce((s, d) => s + Number(d), 0);
+  }
+  return out;
+}
+function makeMelody(level) {
+  const kName = pick(Object.keys(DICT_KEYS)), k = DICT_KEYS[kName];
+  const n = level === "hard" ? 6 : 5, maxLeap = level === "hard" ? 4 : 2;
+  const steps = [k.tonic + pick([0, 2, 4])];
+  for (let i = 1; i < n; i++) {
+    let s;
+    do { const mv = Math.floor(Math.random() * (2 * maxLeap + 1)) - maxLeap; s = steps[i - 1] + (mv === 0 ? 1 : mv); } while (s < 30 || s > 38);
+    steps.push(s);
+  }
+  steps[n - 1] = Math.abs(steps[n - 2] - k.tonic) <= Math.abs(steps[n - 2] - (k.tonic + 7)) ? k.tonic : k.tonic + 7;  // end on the tonic
+  if (steps[n - 1] < 30) steps[n - 1] += 7;
+  const durs = level === "hard" ? pick([["1", "0.5", "0.5", "1", "1", "4"], ["1.5", "0.5", "1", "1", "2", "2"]]) : ["1", "1", "1", "1", "4"];
+  return { key: k.key, keyName: kName, steps, durs: durs.slice(0, n) };
+}
+EAR_MODES.rhythmDict = {
+  title: "Rhythm dictation", icon: "✏️", levels: { easy: "Easy", hard: "Hard" },
+  help: "You'll hear 4 count-in clicks, then one bar of rhythm. Build the bar you heard from the note buttons.",
+  make(level) { const bar = makeRhythmBar(level); return { dictation: "rhythm", answer: bar, level, spec: { seq: "c/1 c/1 c/1 c/1 " + bar.map(d => "x/" + d).join(" "), bpm: 80 } }; }
+};
+EAR_MODES.melodyDict = {
+  title: "Melody dictation", icon: "🎼", levels: { easy: "Steps", hard: "Leaps" },
+  help: "You'll hear a short melody. The first note and the rhythm are given. Move each other note to the pitch you heard.",
+  make(level) {
+    const m = makeMelody(level);
+    const names = m.steps.map(s => stepToName(s, m.key));
+    return { dictation: "melody", answer: m.steps, mel: m, level, spec: { seq: names.map((n, i) => `${n}/${m.durs[i]}`).join(" "), bpm: 84, timbre: "piano" } };
+  }
+};
+/* Join note tokens, adding a bar line after every 4 beats. */
+function withBars(tokens) {
+  let beats = 0; const out = [];
+  tokens.forEach((t, i) => { out.push(t); beats += Number(t.split("/")[1]); if (beats % 4 === 0 && i < tokens.length - 1) out.push("|"); });
+  return out.join(" ");
+}
+function drawDictation(autoplay) {
+  AudioEngine.stop(); playSpecs = [];
+  const mode = EAR_MODES[ear.mode], r = ear.round, s = ear.session;
+  const stats = CP().ear[ear.mode] || { c: 0, a: 0 };
+  view(`
+    <h1>Ear trainer 👂</h1>
+    <div class="modes">${Object.entries(EAR_MODES).map(([k, m]) => `<button class="mode ${k === ear.mode ? "active" : ""}" data-mode="${k}">${m.icon} ${m.title}</button>`).join("")}</div>
+    <div class="card fade-in" style="text-align:center">
+      <div class="modes" style="justify-content:center">${Object.entries(mode.levels).map(([k, l]) => `<button class="mode ${k === ear.level ? "active" : ""}" data-level="${k}">${l}</button>`).join("")}</div>
+      <p class="muted">${mode.help}</p>
+      <button class="bigplay" id="bigplay" aria-label="Play">▶</button>
+      <p class="small muted">Session: <b>${s.c}/${s.a}</b> · Run: <b>${s.run}🔥</b> · All-time: <b>${stats.c}/${stats.a}</b></p>
+      <div class="notation dict-stave" id="dstave"></div>
+      <div id="dctl"></div>
+      <div id="earfb"></div>
+    </div>`);
+  const big = $("#bigplay");
+  const playRound = () => {
+    if (!state.profile.sound) { toast("🔇 Sound is off – turn it on in Settings"); return; }
+    big.classList.add("playing");
+    AudioEngine.play(r.spec, () => big.classList.remove("playing"));
+  };
+  big.onclick = () => { if (big.classList.contains("playing")) AudioEngine.stop(); else playRound(); };
+  $$("[data-mode]").forEach(b => b.onclick = () => { ear.mode = b.dataset.mode; Screens.ear(); });
+  $$("[data-level]").forEach(b => b.onclick = () => { ear.level = b.dataset.level; Screens.ear(); });
+  let done = false;
+  const finish = (ok, detail) => {
+    done = true;
+    const cp = CP(), m = cp.ear[ear.mode] || (cp.ear[ear.mode] = { c: 0, a: 0 });
+    m.a++; s.a++;
+    if (ok) { m.c++; s.c++; s.run++; addPoints(POINTS.ear * 2); } else { s.run = 0; touchStreak(); save(); }
+    $("#earfb").innerHTML = `<div class="feedback ${ok ? "good" : "bad"}" style="text-align:left">
+      <h3>${ok ? `✅ All correct! +${POINTS.ear * 2}` : "❌ Not quite"}</h3><p style="margin:0">${detail}</p>
+      <div class="btn-row"><button class="btn ghost" id="again">↻ Hear it again</button><button class="btn green" id="nextround">Next ›</button></div></div>`;
+    $("#again").onclick = playRound;
+    $("#nextround").onclick = () => { ear.round = EAR_MODES[ear.mode].make(ear.level); drawEar(true); };
+  };
+
+  if (r.dictation === "rhythm") {
+    const built = [];
+    const cells = RHYTHM_CELLS[r.level];
+    const total = () => built.reduce((t, d) => t + Number(d), 0);
+    const drawBar = (showAnswer) => {
+      const seq = built.length ? built.map(d => "x/" + d).join(" ") + (total() < 4 ? " " + restFill(4 - total()) : "") : restFill(4);
+      $("#dstave").innerHTML = `<p class="small muted" style="margin:0 0 4px">Your bar (${total()} of 4 beats)</p>` + Notation.render({ clef: "perc", time: "4/4", seq }) +
+        (showAnswer ? `<p class="small muted" style="margin:8px 0 4px">The bar you heard</p>` + Notation.render({ clef: "perc", time: "4/4", seq: r.answer.map(d => "x/" + d).join(" ") }) : "");
+    };
+    $("#dctl").innerHTML = `<div class="dict-cells">${cells.map(c => `<button class="opt rhythm-opt" data-cell="${c.join(",")}" aria-label="${CELL_LABEL[c.join(",")]}">${Notation.render({ clef: "perc", seq: c.map(d => "x/" + d).join(" ") })}<span class="small">${CELL_LABEL[c.join(",")]}</span></button>`).join("")}</div>
+      <div class="btn-row" style="justify-content:center"><button class="btn ghost" id="dundo">↶ Undo</button><button class="btn ghost" id="dclear">Clear</button><button class="btn" id="dcheck" disabled>Check</button></div>`;
+    const refresh = () => { drawBar(false); $("#dcheck").disabled = total() !== 4 || done; };
+    $$("[data-cell]").forEach(b => b.onclick = () => {
+      if (done) return;
+      const c = b.dataset.cell.split(","), len = c.reduce((t, d) => t + Number(d), 0);
+      if (total() + len > 4 + 1e-9) { toast("That does not fit – the bar has " + (4 - total()) + " beat" + (4 - total() === 1 ? "" : "s") + " left"); return; }
+      built.push(...c); refresh();
+    });
+    $("#dundo").onclick = () => { if (done || !built.length) return; built.pop(); refresh(); };
+    $("#dclear").onclick = () => { if (done) return; built.length = 0; refresh(); };
+    $("#dcheck").onclick = () => {
+      const ok = built.length === r.answer.length && built.every((d, i) => Number(d) === Number(r.answer[i]));
+      drawBar(!ok);
+      $$("[data-cell], #dundo, #dclear, #dcheck").forEach(b => b.disabled = true);
+      finish(ok, ok ? "You wrote the rhythm exactly." : "Compare your bar with the bar you heard, shown below yours.");
+    };
+    refresh();
+  } else {
+    const mel = r.mel, n = mel.steps.length;
+    const guess = mel.steps.map((st, i) => i === 0 ? st : mel.steps[0]);
+    let sel = 1, checked = null;
+    const nameOf = st => stepToName(st, mel.key);
+    const label = st => nameOf(st).replace(/\d+$/, "").replace("#", "♯").replace(/([A-G])b/, "$1♭");
+    const drawMel = () => {
+      const seq = withBars(guess.map((st, i) => `${nameOf(st)}/${mel.durs[i]}`));
+      const labels = guess.map((st, i) => i === 0 ? "Given" : checked ? (checked[i] ? "✓ " : "✗ ") + label(st) : (i === sel ? "▲ " : "") + label(st));
+      $("#dstave").innerHTML = `<p class="small muted" style="margin:0 0 4px">Key: ${mel.keyName} major · tap a note to choose it, then tap a line or space, or use the buttons</p>` +
+        Notation.render({ clef: "treble", key: mel.key, time: "4/4", seq, labels }) +
+        (checked && checked.includes(false) ? `<p class="small muted" style="margin:8px 0 4px">The melody you heard</p>` + Notation.render({ clef: "treble", key: mel.key, time: "4/4", seq: withBars(mel.steps.map((st, i) => `${nameOf(st)}/${mel.durs[i]}`)), labels: mel.steps.map(label) }) : "");
+      const svg = $("#dstave svg");
+      if (svg && !checked) svg.addEventListener("pointerdown", e => {
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+        const xs = []; svg.querySelectorAll('ellipse[rx="6.2"], ellipse[rx="7.4"]').forEach(el => { const cx = Number(el.getAttribute("cx")); if (!xs.includes(cx)) xs.push(cx); });
+        let nearest = 0; xs.forEach((cx, i) => { if (Math.abs(cx - p.x) < Math.abs(xs[nearest] - p.x)) nearest = i; });
+        if (xs.length === n && Math.abs(xs[nearest] - p.x) < 18) {
+          if (nearest === 0) return;
+          if (nearest !== sel) { sel = nearest; drawMel(); return; }
+        }
+        const st = Math.round(30 + (70 - p.y) / 5);
+        setPitch(Math.max(26, Math.min(42, st)));
+      });
+    };
+    const setPitch = st => { if (checked) return; guess[sel] = st; drawMel(); if (state.profile.sound) AudioEngine.play({ seq: nameOf(st) + "/1", bpm: 120, timbre: "piano" }); };
+    $("#dctl").innerHTML = `<div class="btn-row" style="justify-content:center">
+        <button class="btn ghost" id="dprev" aria-label="Previous note">‹ Note</button>
+        <button class="btn ghost" id="ddown" aria-label="Lower">▼ Lower</button>
+        <button class="btn ghost" id="dup" aria-label="Higher">▲ Higher</button>
+        <button class="btn ghost" id="dnext" aria-label="Next note">Note ›</button></div>
+      <div class="btn-row" style="justify-content:center">${"CDEFGAB".split("").map(L => `<button class="btn ghost dict-name" data-letter="${L}">${L}</button>`).join("")}</div>
+      <div class="btn-row" style="justify-content:center"><button class="btn" id="dcheck">Check</button></div>`;
+    $("#dprev").onclick = () => { if (sel > 1) { sel--; drawMel(); } };
+    $("#dnext").onclick = () => { if (sel < n - 1) { sel++; drawMel(); } };
+    $("#dup").onclick = () => setPitch(Math.min(42, guess[sel] + 1));
+    $("#ddown").onclick = () => setPitch(Math.max(26, guess[sel] - 1));
+    $$("[data-letter]").forEach(b => b.onclick = () => {
+      // choose the octave of that letter nearest the previous note
+      const idx = "CDEFGAB".indexOf(b.dataset.letter), ref = guess[sel - 1];
+      const cands = [3, 4, 5].map(o => o * 7 + idx).filter(st => st >= 26 && st <= 42);
+      setPitch(cands.reduce((a, z) => Math.abs(z - ref) < Math.abs(a - ref) ? z : a));
+    });
+    $("#dcheck").onclick = () => {
+      if (checked) return;
+      checked = guess.map((st, i) => st === mel.steps[i]);
+      const right = checked.slice(1).filter(Boolean).length;
+      $$("#dctl button").forEach(b => b.disabled = true);
+      drawMel();
+      finish(right === n - 1, `${right} of ${n - 1} notes correct.`);
+    };
+    keyHandler = e => {
+      if (e.key === " ") { e.preventDefault(); big.click(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); $("#dup").click(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); $("#ddown").click(); }
+      else if (e.key === "ArrowLeft") $("#dprev").click();
+      else if (e.key === "ArrowRight") $("#dnext").click();
+      else if (e.key === "Enter") ($("#nextround") || $("#dcheck")).click();
+    };
+    drawMel();
+  }
+  if (r.dictation === "rhythm") keyHandler = e => { if (e.key === " ") { e.preventDefault(); big.click(); } else if (e.key === "Enter") $("#nextround")?.click(); };
+  if (autoplay) playRound();
+}
+/* Rests that fill the rest of a 4/4 bar, written as beats the notation can draw. */
+function restFill(beats) {
+  const out = []; let left = beats;
+  for (const d of [2, 1, 0.5, 0.25]) while (left >= d - 1e-9) { out.push("r/" + d); left -= d; }
+  return out.join(" ");
+}
 
 /* ---------------------------------------------------------------------------
    START
